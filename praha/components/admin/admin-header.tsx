@@ -106,17 +106,14 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             <Link href="/admin" className="flex items-center gap-2.5 shrink-0 py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo-transparent.png?v=2"
-                alt="NiVi"
-                className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                src="/praha-luxe-logo.jpg"
+                alt="Praha Luxe"
+                className="h-14 sm:h-16 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/nivi-wordmark.png?v=2"
-                  alt="NiVi"
-                  className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
-                />
+                <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#073C35] leading-none">
+                  PRAHA LUXE
+                </span>
                 <span className="hidden sm:inline-block gold-quote text-[0.88rem] leading-none select-none mt-0.5">
                   Woven with Tradition, Styled for Today.
                 </span>
@@ -129,17 +126,14 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             <Link href="/admin" className="flex items-center gap-3 shrink-0 group py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo-transparent.png?v=2"
-                alt="NiVi"
-                className="h-14 xl:h-16 2xl:h-18 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
+                src="/praha-luxe-logo.jpg"
+                alt="Praha Luxe"
+                className="h-14 xl:h-16 2xl:h-18 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/nivi-wordmark.png?v=2"
-                  alt="NiVi"
-                  className="h-7.5 xl:h-8.5 2xl:h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
-                />
+                <span className="font-serif text-lg xl:text-xl 2xl:text-2xl font-bold tracking-wide text-[#073C35] leading-none">
+                  PRAHA LUXE
+                </span>
                 <div>
                   <span className="gold-quote text-[0.85rem] xl:text-[0.95rem] 2xl:text-[1.05rem] leading-tight select-none mt-0.5 whitespace-nowrap">
                     Woven with Tradition, Styled for Today.
@@ -262,18 +256,13 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/nivi-logo-transparent.png?v=2"
-                    alt="NiVi"
-                    className="h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                    src="/praha-luxe-logo.jpg"
+                    alt="Praha Luxe"
+                    className="h-10 w-auto rounded-lg object-contain select-none pointer-events-none drop-shadow-sm"
                   />
-                  <div className="flex flex-col text-left">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/nivi-wordmark.png?v=2"
-                      alt="NiVi"
-                      className="h-6 w-auto object-contain"
-                    />
-                  </div>
+                  <span className="font-serif text-base font-bold tracking-wide text-[#073C35]">
+                    PRAHA LUXE
+                  </span>
                 </div>
 
                 <Button

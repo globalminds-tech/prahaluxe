@@ -102,17 +102,14 @@ export function Header({ products = [], categories }: HeaderProps) {
             <Link href="/" className="flex items-center gap-2.5 shrink-0 py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo-transparent.png"
-                alt="NiVi"
-                className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                src="/praha-luxe-logo.jpg"
+                alt="Praha Luxe"
+                className="h-14 sm:h-16 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/nivi-wordmark.png"
-                  alt="NiVi"
-                  className="h-8 sm:h-9 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
-                />
+                <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#073C35] leading-none">
+                  PRAHA LUXE
+                </span>
                 <span className="gold-quote text-[0.82rem] sm:text-[0.92rem] leading-tight select-none mt-0.5">
                   Woven with Tradition, Styled for Today.
                 </span>
@@ -125,17 +122,14 @@ export function Header({ products = [], categories }: HeaderProps) {
             <Link href="/" className="flex items-center gap-3.5 shrink-0 py-1 group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/nivi-logo-transparent.png"
-                alt="NiVi"
-                className="h-16 lg:h-18 xl:h-20 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
+                src="/praha-luxe-logo.jpg"
+                alt="Praha Luxe"
+                className="h-16 lg:h-18 xl:h-20 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/nivi-wordmark.png"
-                  alt="NiVi"
-                  className="h-8.5 xl:h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
-                />
+                <span className="font-serif text-xl xl:text-2xl font-bold tracking-wide text-[#073C35] leading-none">
+                  PRAHA LUXE
+                </span>
                 <div className="block">
                   <span className="gold-quote text-[0.92rem] xl:text-[1.05rem] leading-tight select-none mt-0.5">
                     Woven with Tradition, Styled for Today.
@@ -236,11 +230,11 @@ export function Header({ products = [], categories }: HeaderProps) {
               <div className="flex items-center gap-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/nivi-logo-transparent.png"
-                  alt="NiVi"
-                  className="h-9 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                  src="/praha-luxe-logo.jpg"
+                  alt="Praha Luxe"
+                  className="h-9 w-auto rounded-lg object-contain select-none pointer-events-none drop-shadow-sm"
                 />
-                <span className="font-serif text-lg font-bold text-[#023036]">NiVi</span>
+                <span className="font-serif text-lg font-bold text-[#023036]">PRAHA LUXE</span>
               </div>
               <button
                 type="button"

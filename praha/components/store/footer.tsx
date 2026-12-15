@@ -134,21 +134,18 @@ export function Footer() {
                   <Link href="/" className="shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/nivi-logo-transparent.png"
-                      alt="NiVi"
-                      className="h-11 md:h-14 lg:h-18 xl:h-[84px] w-auto object-contain select-none pointer-events-none drop-shadow-md"
+                      src="/praha-luxe-logo.jpg"
+                      alt="Praha Luxe"
+                      className="h-11 md:h-14 lg:h-18 xl:h-[84px] w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-md"
                     />
                   </Link>
 
-                  {/* NiVi Wordmark + Center-Aligned Tagline + Social Icons Aligned under NiVi */}
+                  {/* Brand Wordmark + Center-Aligned Tagline */}
                   <div className="flex flex-col items-center text-center justify-center">
                     <Link href="/" className="inline-block select-none">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/nivi-wordmark.png"
-                        alt="NiVi"
-                        className="h-6 md:h-8 lg:h-10 xl:h-[48px] w-auto object-contain select-none pointer-events-none drop-shadow-md"
-                      />
+                      <span className="font-serif text-lg md:text-2xl lg:text-3xl font-bold tracking-wide text-[#073C35]">
+                        PRAHA LUXE
+                      </span>
                     </Link>
                     <span
                       className="gold-quote text-center whitespace-nowrap text-[0.72rem] md:text-[0.82rem] lg:text-[1rem] xl:text-[1.18rem] mt-1 md:mt-1.5 lg:mt-2.5 select-none"
@@ -388,20 +385,17 @@ export function Footer() {
                   <Link href="/" className="shrink-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/nivi-logo-transparent.png"
-                      alt="NiVi"
-                      className="h-11 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                      src="/praha-luxe-logo.jpg"
+                      alt="Praha Luxe"
+                      className="h-11 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm"
                     />
                   </Link>
 
                   <div className="flex flex-col items-center">
                     <Link href="/" className="inline-block select-none">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="/nivi-wordmark.png"
-                        alt="NiVi"
-                        className="h-6 w-auto object-contain drop-shadow-sm select-none pointer-events-none"
-                      />
+                      <span className="font-serif text-base font-bold tracking-wide text-[#073C35]">
+                        PRAHA LUXE
+                      </span>
                     </Link>
                     <span className="gold-quote text-center whitespace-nowrap text-[0.76rem] mt-0.5 select-none">
                       Woven with Tradition, Styled for Today.
@@ -558,17 +552,14 @@ export function Footer() {
                   <Link href="/" className="inline-block">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/nivi-logo-transparent.png"
-                      alt="NiVi"
-                      className="h-11 md:h-13 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                      src="/praha-luxe-logo.jpg"
+                      alt="Praha Luxe"
+                      className="h-11 md:h-13 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm"
                     />
                   </Link>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/nivi-wordmark.png"
-                    alt="NiVi"
-                    className="h-6 md:h-7.5 w-auto object-contain mt-1 drop-shadow-sm"
-                  />
+                  <span className="font-serif text-lg md:text-xl font-bold tracking-wide text-[#073C35] mt-1">
+                    PRAHA LUXE
+                  </span>
                   <span className="gold-quote text-[0.88rem] md:text-[0.98rem] mt-0.5 select-none">
                     Woven with Tradition, Styled for Today.
                   </span>
