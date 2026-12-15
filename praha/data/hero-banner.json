@@ -1,0 +1,18 @@
+{
+  "imageUrl": "https://pub-603a291ba647417fbd757fbd40d1b708.r2.dev/banners/hero_flagship_1791797443698.png",
+  "active": true,
+  "displayOrder": 0,
+  "tagline": "TIMELESS TRADITIONS",
+  "title": "Sarees for Every Story",
+  "subtitle": "Explore our curated collection of exquisite sarees that blend tradition, elegance and modern grace.",
+  "primaryCtaText": "Shop Collection",
+  "primaryCtaLink": "/collections",
+  "secondaryCtaText": null,
+  "secondaryCtaLink": null,
+  "showOverlay": true,
+  "textPosition": "left",
+  "imagePositionX": 85,
+  "imagePositionY": 15,
+  "objectPosition": "85% 15%",
+  "updatedAt": "2026-12-15T07:20:49.626Z"
+}

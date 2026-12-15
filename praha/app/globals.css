@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-display);
+  --font-serif: var(--font-display);
+  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-success: var(--success);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── NiVi Luxury Boutique Palette ── */
+  --color-nivi-beige: #E4DDCD;
+  --color-nivi-ivory: #FFFCF5;
+  --color-nivi-green: #073C35;
+  --color-nivi-gold: #C9A45C;
+  --color-nivi-rose: #DCAEB6;
+  --color-nivi-blush: #F9F0EC;
+  --color-nivi-dark: #30251F;
+  --color-nivi-muted: #6B5A4A;
+  --color-nivi-border: #D5CCBB;
+
+  /* Legacy aliases for backward compatibility */
+  --color-deep-teal: #073C35;
+  --color-peacock: #0a4d44;
+  --color-ocean: #073C35;
+  --color-turquoise: #0f5a50;
+  --color-seafoam: #208280;
+  --color-jade: #4B9488;
+  --color-copper: #C9A45C;
+  --color-copper-light: #D4956A;
+  --color-copper-shine: #E8C19A;
+}
+
+/* NiVi brand — Deep Green (#073C35) & Antique Gold (#C9A45C) on Warm Beige (#E4DDCD) Canvas */
+:root,
+.dark {
+  --color-beige: #E4DDCD;
+  --color-ivory: #FFFCF5;
+  --color-green: #073C35;
+  --color-gold: #C9A45C;
+  --color-dusty-rose: #DCAEB6;
+  --color-text: #30251F;
+  --color-text-muted: #6B5A4A;
+  --color-border: #D5CCBB;
+  --color-blush: #F9F0EC;
+  --color-white: #FFFFFF;
+
+  --background: #E4DDCD;
+  --foreground: #30251F;
+  --card: #FFFCF5;
+  --card-foreground: #30251F;
+  --popover: #FFFCF5;
+  --popover-foreground: #30251F;
+  --primary: #073C35;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E4DDCD;
+  --secondary-foreground: #073C35;
+  --muted: #EDE6D8;
+  --muted-foreground: #6B5A4A;
+  --accent: #F9F0EC;
+  --accent-foreground: #073C35;
+  --destructive: #b91c1c;
+  --success: #073C35;
+  --brand: #C9A45C;
+  --brand-foreground: #30251F;
+  --border: #D5CCBB;
+  --input: #D5CCBB;
+  --ring: #073C35;
+  --chart-1: #073C35;
+  --chart-2: #C9A45C;
+  --chart-3: #DCAEB6;
+  --chart-4: #208280;
+  --chart-5: #4B9488;
+  --radius: 0.75rem;
+  --sidebar: #FFFCF5;
+  --sidebar-foreground: #30251F;
+  --sidebar-primary: #073C35;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EDE6D8;
+  --sidebar-accent-foreground: #073C35;
+  --sidebar-border: #D5CCBB;
+  --sidebar-ring: #C9A45C;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.font-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive !important;
+}
