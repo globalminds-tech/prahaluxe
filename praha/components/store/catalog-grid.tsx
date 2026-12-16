@@ -143,7 +143,7 @@ export function CatalogGrid({
               placeholder="Search sarees by name or tag..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8.5 pr-7 h-9 text-xs bg-white rounded-full border-neutral-200"
+              className="pl-8.5 pr-7 h-9 text-xs bg-[#1A1612] rounded-full border-neutral-200"
             />
             {searchQuery && (
               <button
@@ -158,7 +158,7 @@ export function CatalogGrid({
 
           {/* Sort Selector */}
           <Select value={sortBy} onValueChange={(val) => setSortBy(val as SortOption)}>
-            <SelectTrigger className="w-[140px] sm:w-[160px] h-9 text-xs bg-white rounded-full border-neutral-200 gap-1">
+            <SelectTrigger className="w-[140px] sm:w-[160px] h-9 text-xs bg-[#1A1612] rounded-full border-neutral-200 gap-1">
               <ArrowUpDown className="h-3 w-3 text-neutral-400" />
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>

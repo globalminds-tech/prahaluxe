@@ -48,12 +48,12 @@ export async function generateMetadata({ params }: CategoryPageProps) {
 
   if (!category) {
     return {
-      title: "Category Not Found — NiVi",
+      title: "Category Not Found — Praha Luxe",
     };
   }
 
   return {
-    title: `${category.name} Sarees — NiVi`,
+    title: `${category.name} Sarees — Praha Luxe`,
     description:
       category.description ||
       `Explore our handcrafted collection of authentic ${category.name} sarees.`,

@@ -106,9 +106,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             <Link href="/admin" className="flex items-center gap-2.5 shrink-0 py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/praha-luxe-logo.jpg"
+                src="/praha-luxe-logo.png"
                 alt="Praha Luxe"
-                className="h-14 sm:h-16 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm"
+                className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
               />
               <div className="flex flex-col text-left justify-center">
                 <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#073C35] leading-none">
@@ -126,9 +126,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             <Link href="/admin" className="flex items-center gap-3 shrink-0 group py-1">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/praha-luxe-logo.jpg"
+                src="/praha-luxe-logo.png"
                 alt="Praha Luxe"
-                className="h-14 xl:h-16 2xl:h-18 w-auto rounded-xl object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
+                className="h-14 xl:h-16 2xl:h-18 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
               <div className="flex flex-col text-left justify-center">
                 <span className="font-serif text-lg xl:text-xl 2xl:text-2xl font-bold tracking-wide text-[#073C35] leading-none">
@@ -256,9 +256,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 <div className="flex items-center gap-2.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/praha-luxe-logo.jpg"
+                    src="/praha-luxe-logo.png"
                     alt="Praha Luxe"
-                    className="h-10 w-auto rounded-lg object-contain select-none pointer-events-none drop-shadow-sm"
+                    className="h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
                   />
                   <span className="font-serif text-base font-bold tracking-wide text-[#073C35]">
                     PRAHA LUXE

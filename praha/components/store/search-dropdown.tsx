@@ -86,7 +86,7 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
         <Link
           href="/search"
           aria-label="Open search page"
-          className="h-10 w-10 rounded-full flex items-center justify-center bg-white/80 border border-[#d2c8b5] text-[#073C35] hover:bg-white hover:text-[#073C35] transition-colors shadow-2xs active:scale-95"
+          className="h-10 w-10 rounded-full flex items-center justify-center bg-[#1A1612]/80 border border-[#332B23] text-[#C9A87C] hover:bg-[#1A1612] hover:text-[#C9A87C] transition-colors shadow-2xs active:scale-95"
         >
           <Search className="h-4.5 w-4.5" />
         </Link>
@@ -94,13 +94,13 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
 
       {/* Desktop Search Bar (>= 1024px) */}
       <div
-        className={`hidden lg:flex items-center gap-2 h-9 sm:h-10 px-3.5 rounded-full border transition-all lg:w-48 xl:w-72 focus-within:lg:w-64 focus-within:xl:w-80 ${
+        className={`hidden lg:flex items-center gap-2 h-9 sm:h-10 px-4 rounded-full border transition-all lg:w-52 xl:w-72 focus-within:lg:w-64 focus-within:xl:w-80 ${
           isOpen
-            ? "bg-white border-[#056677] ring-2 ring-[#056677]/15 shadow-sm text-neutral-900"
-            : "bg-white/70 border-[#d2c8b5] text-[#023036] hover:border-[#056677]/40 hover:bg-white shadow-2xs"
+            ? "bg-[#1A1109] border-[#C9A87C] ring-2 ring-[#C9A87C]/20 shadow-sm text-[#E8C77B]"
+            : "bg-[#1A1109]/80 border-[#C9A87C]/55 text-[#C9A87C] hover:border-[#E8C77B] hover:bg-[#1A1109] shadow-2xs"
         }`}
       >
-        <Search className={`h-3.5 w-3.5 shrink-0 ${isOpen ? "text-[#056677]" : "text-[#056677]/80"}`} />
+        <Search className="h-3.5 w-3.5 shrink-0 text-[#C9A87C]" />
         <input
           ref={inputRef}
           type="search"
@@ -129,8 +129,8 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
               router.push(target);
             }
           }}
-          placeholder="Search..."
-          className="w-full bg-transparent text-xs text-neutral-800 placeholder:text-neutral-500/80 focus:outline-none"
+          placeholder="Search for sarees, collections..."
+          className="w-full bg-transparent text-xs text-[#E8DFD3] placeholder:text-[#A89B8C]/75 focus:outline-none"
         />
         {query && (
           <button
@@ -148,10 +148,10 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
 
       {/* Dropdown Menu attached directly beneath search bar */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm md:w-96 bg-white rounded-2xl border border-[#d2c8b5] shadow-xl overflow-hidden z-50 flex flex-col animate-in fade-in-0 zoom-in-95 duration-150">
+        <div className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm md:w-96 bg-[#1A1612] rounded-2xl border border-[#332B23] shadow-xl overflow-hidden z-50 flex flex-col animate-in fade-in-0 zoom-in-95 duration-150">
           {/* Quick Categories Bar (when query is empty) */}
           {!query.trim() && (
-            <div className="p-3 border-b border-[#d2c8b5]/60 bg-[#faf8f2]">
+            <div className="p-3 border-b border-[#332B23]/60 bg-[#161310]">
               <span className="text-[10px] font-mono text-[#056677] uppercase tracking-wider block mb-2 font-medium">
                 Popular Searches
               </span>
@@ -164,7 +164,7 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
                       setQuery(cat);
                       inputRef.current?.focus();
                     }}
-                    className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white border border-[#d2c8b5]/80 text-[#023036] hover:border-[#056677] hover:text-[#056677] transition-colors shadow-2xs"
+                    className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#1A1612] border border-[#332B23]/80 text-[#C9A87C] hover:border-[#056677] hover:text-[#056677] transition-colors shadow-2xs"
                   >
                     {cat}
                   </button>
@@ -174,7 +174,7 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
           )}
 
           {/* Results List */}
-          <div className="max-h-[340px] overflow-y-auto divide-y divide-[#d2c8b5]/40 p-1.5 scrollbar-thin">
+          <div className="max-h-[340px] overflow-y-auto divide-y divide-[#332B23]/40 p-1.5 scrollbar-thin">
             <div className="px-2 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#056677] font-medium">
               {query.trim()
                 ? `Results (${filteredProducts.length})`
@@ -196,10 +196,10 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
                   key={product.sku}
                   type="button"
                   onClick={() => handleSelect(product.slug)}
-                  className="w-full flex items-center justify-between gap-3 p-2 rounded-xl text-left hover:bg-[#023036]/5 transition-colors group cursor-pointer"
+                  className="w-full flex items-center justify-between gap-3 p-2 rounded-xl text-left hover:bg-[#C9A87C]/5 transition-colors group cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-[#ede7d8] border border-[#d2c8b5]/80 shrink-0">
+                    <div className="relative w-10 h-10 rounded-lg overflow-hidden bg-[#221D17] border border-[#332B23]/80 shrink-0">
                       {product.primaryImageUrl ? (
                         <Image
                           src={product.primaryImageUrl}
@@ -216,7 +216,7 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <span className="text-xs font-semibold text-neutral-800 group-hover:text-[#023036] transition-colors truncate block">
+                      <span className="text-xs font-semibold text-neutral-800 group-hover:text-[#C9A87C] transition-colors truncate block">
                         {product.name}
                       </span>
                       <div className="flex items-center gap-2 mt-0.5">
@@ -233,7 +233,7 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
                   </div>
 
                   <div className="flex flex-col items-end shrink-0 pl-2">
-                    <span className="font-mono text-xs font-semibold text-neutral-900">
+                    <span className="font-mono text-xs font-semibold text-[#E8C77B]">
                       ₹{(product.priceMinor / 100).toLocaleString("en-IN")}
                     </span>
                     {product.offer?.active && (
@@ -248,7 +248,7 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
           </div>
 
           {/* Footer of Dropdown */}
-          <div className="p-2 border-t border-[#d2c8b5]/60 bg-[#faf8f2] flex items-center justify-between text-[11px] text-[#3d5a5e] px-3">
+          <div className="p-2 border-t border-[#332B23]/60 bg-[#161310] flex items-center justify-between text-[11px] text-[#3d5a5e] px-3">
             <span>Press Esc to close</span>
             <Link
               href={query.trim() ? `/collections?q=${encodeURIComponent(query.trim())}` : "/collections"}
@@ -256,7 +256,7 @@ export function SearchDropdown({ products }: SearchDropdownProps) {
                 setIsOpen(false);
                 setQuery("");
               }}
-              className="font-medium text-[#023036] hover:text-[#056677] hover:underline"
+              className="font-medium text-[#C9A87C] hover:text-[#056677] hover:underline"
             >
               {query.trim() ? `View all results for "${query.trim()}" →` : "View all collections →"}
             </Link>

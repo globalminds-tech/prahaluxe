@@ -72,7 +72,7 @@ export function ProductReviews({
               Be the First to Review
             </CardTitle>
             <p className="text-xs text-muted-foreground max-w-md mx-auto">
-              Each Nivi creation is sent with a verified review invitation. Once you receive your saree, you can share your thoughts on its weave, drape, and texture.
+              Each Praha Luxe creation is sent with a verified review invitation. Once you receive your saree, you can share your thoughts on its weave, drape, and texture.
             </p>
           </Card>
         ) : (
@@ -183,7 +183,7 @@ export function ProductReviews({
                   <button
                     type="button"
                     onClick={() => setIsExpanded((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[#073C35] bg-[#073C35]/6 hover:bg-[#073C35]/12 border border-[#073C35]/20 transition-all cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[#C9A87C] bg-[#C9A87C]/6 hover:bg-[#C9A87C]/12 border border-[#C9A87C]/20 transition-all cursor-pointer shadow-2xs"
                   >
                     {isExpanded ? (
                       <>

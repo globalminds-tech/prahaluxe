@@ -238,7 +238,7 @@ export function SareeQuizFlow() {
   return (
     <div className="w-full max-w-2xl mx-auto px-2 sm:px-4">
       {/* Question Card (Compact, Fits Entirely in Viewport) */}
-      <div className="bg-[#FFFCF7] border border-[#D5CCBB] rounded-2xl p-4 sm:p-7 shadow-[0_8px_30px_rgba(78,52,24,0.04)]">
+      <div className="bg-[#FFFCF7] border border-[#332B23] rounded-2xl p-4 sm:p-7 shadow-[0_8px_30px_rgba(78,52,24,0.04)]">
         {/* Card Header & Progress Bar */}
         <div className="space-y-3 mb-4 sm:mb-5">
           <div className="flex items-center justify-between text-xs font-medium text-[#694208]">
@@ -250,23 +250,23 @@ export function SareeQuizFlow() {
                 <button
                   type="button"
                   onClick={handleRestart}
-                  className="inline-flex items-center gap-1 text-[11px] text-[#8C6D37] hover:text-[#073C35] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#8C6D37] hover:text-[#C9A87C] transition-colors cursor-pointer"
                   title="Restart from Question 1"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Restart</span>
                 </button>
               )}
-              <span className="text-[11px] font-mono font-semibold text-[#6B5A4A]">
+              <span className="text-[11px] font-mono font-semibold text-[#C4A25E]">
                 {progressPercent}% Complete
               </span>
             </div>
           </div>
 
-          {/* Progress Bar with NiVi Brand Colors */}
+          {/* Progress Bar with Praha Luxe Brand Colors */}
           <div className="w-full h-1.5 bg-[#E9E1D2] rounded-full overflow-hidden shadow-inner">
             <div
-              className="h-full bg-linear-to-r from-[#073C35] to-[#8C6D37] transition-all duration-300 rounded-full"
+              className="h-full bg-linear-to-r from-[#C9A87C] to-[#8C6D37] transition-all duration-300 rounded-full"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -277,7 +277,7 @@ export function SareeQuizFlow() {
               {currentStep.question}
             </h2>
             {currentStep.subtitle && (
-              <p className="text-xs sm:text-xs text-[#6B5A4A] mt-1 leading-relaxed">
+              <p className="text-xs sm:text-xs text-[#C4A25E] mt-1 leading-relaxed">
                 {currentStep.subtitle}
               </p>
             )}
@@ -296,20 +296,20 @@ export function SareeQuizFlow() {
                 disabled={isSubmitting}
                 className={`group relative flex items-start justify-between p-3.5 sm:p-4 rounded-xl border text-left transition-all cursor-pointer ${
                   isSelected
-                    ? "border-[#073C35] bg-[#073C35]/5 ring-1 ring-[#073C35] shadow-xs"
-                    : "border-[#D5CCBB] bg-white hover:border-[#8C6D37]/50 hover:bg-[#FAF6EE]/50"
+                    ? "border-[#C9A87C] bg-[#C9A87C]/5 ring-1 ring-[#C9A87C] shadow-xs"
+                    : "border-[#332B23] bg-[#1A1612] hover:border-[#8C6D37]/50 hover:bg-[#FAF6EE]/50"
                 }`}
               >
                 <div className="pr-3 space-y-0.5">
                   <p
                     className={`text-xs sm:text-sm font-semibold transition-colors ${
-                      isSelected ? "text-[#073C35]" : "text-[#221811] group-hover:text-[#073C35]"
+                      isSelected ? "text-[#C9A87C]" : "text-[#221811] group-hover:text-[#C9A87C]"
                     }`}
                   >
                     {option.label}
                   </p>
                   {option.description && (
-                    <p className="text-[11px] sm:text-xs text-[#6B5A4A] leading-snug">
+                    <p className="text-[11px] sm:text-xs text-[#C4A25E] leading-snug">
                       {option.description}
                     </p>
                   )}
@@ -319,8 +319,8 @@ export function SareeQuizFlow() {
                 <div
                   className={`h-5 w-5 rounded-full flex items-center justify-center shrink-0 mt-0.5 transition-all ${
                     isSelected
-                      ? "bg-[#073C35] text-white shadow-2xs"
-                      : "border border-[#C8BCAB] bg-white group-hover:border-[#8C6D37]"
+                      ? "bg-[#B8976F] text-[#0F0D0B] shadow-2xs"
+                      : "border border-[#C8BCAB] bg-[#1A1612] group-hover:border-[#8C6D37]"
                   }`}
                 >
                   {isSelected && <Check className="h-3 w-3 stroke-[2.5]" />}
@@ -339,7 +339,7 @@ export function SareeQuizFlow() {
             className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium px-4 py-2 rounded-xl border transition-all ${
               currentStepIndex === 0
                 ? "invisible"
-                : "border-[#D5CCBB] text-[#5C4D3C] hover:bg-[#FAF4EA] cursor-pointer"
+                : "border-[#332B23] text-[#5C4D3C] hover:bg-[#FAF4EA] cursor-pointer"
             }`}
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -357,7 +357,7 @@ export function SareeQuizFlow() {
             className={`inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full shadow-md transition-all cursor-pointer ${
               !selectedAnswer || isSubmitting
                 ? "bg-[#C8BCAB] text-white cursor-not-allowed opacity-50"
-                : "bg-[#073C35] text-[#FAF7F0] hover:bg-[#073C35]/90 hover:shadow-lg active:scale-95"
+                : "bg-[#C9A87C] text-[#FAF7F0] hover:bg-[#C9A87C]/90 hover:shadow-lg active:scale-95"
             }`}
           >
             {isSubmitting ? (

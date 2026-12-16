@@ -160,8 +160,8 @@ export function ProductForm({
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  // Tab Stepper State (4 Steps: Details -> Media -> Quiz & Styling -> Merchandising)
-  const [activeTab, setActiveTab] = useState<"details" | "media" | "attributes" | "tags">("details");
+  // Tab Stepper State (3 Steps: Details -> Media -> Merchandising)
+  const [activeTab, setActiveTab] = useState<"details" | "media" | "tags">("details");
 
   // Form State - Basics
   const [sku, setSku] = useState(initialData?.sku ?? "");
@@ -529,10 +529,10 @@ export function ProductForm({
       {/* Controlled Tabs / Stepper (4 Steps) */}
       <Tabs
         value={activeTab}
-        onValueChange={(val) => setActiveTab(val as "details" | "media" | "attributes" | "tags")}
+        onValueChange={(val) => setActiveTab(val as "details" | "media" | "tags")}
         className="w-full space-y-6"
       >
-        <TabsList className="grid grid-cols-4 w-full h-12 bg-[#FFFCF5] border border-[#D5CCBB] p-1 rounded-2xl shadow-2xs">
+        <TabsList className="grid grid-cols-3 w-full h-12 bg-[#FFFCF5] border border-[#D5CCBB] p-1 rounded-2xl shadow-2xs">
           <TabsTrigger value="details" className="text-xs gap-1.5 data-[state=active]:bg-[#073C35] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
             <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">1</span>
             <span className="truncate">Details</span>
@@ -541,12 +541,8 @@ export function ProductForm({
             <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">2</span>
             <span className="truncate">Media ({totalPhotosCount + (imagePreview ? 1 : 0)})</span>
           </TabsTrigger>
-          <TabsTrigger value="attributes" className="text-xs gap-1.5 data-[state=active]:bg-[#073C35] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">3</span>
-            <span className="truncate">Quiz & Styling</span>
-          </TabsTrigger>
           <TabsTrigger value="tags" className="text-xs gap-1.5 data-[state=active]:bg-[#073C35] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">4</span>
+            <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">3</span>
             <span className="truncate">Tags ({tags.length})</span>
           </TabsTrigger>
         </TabsList>
@@ -986,191 +982,6 @@ export function ProductForm({
             </Button>
             <Button
               type="button"
-              onClick={() => setActiveTab("attributes")}
-              className="gap-2 text-xs shadow-xs"
-            >
-              <span>Next: Saree Quiz & Styling</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-          </div>
-        </TabsContent>
-
-        {/* TAB 3: QUIZ & STYLING ATTRIBUTES */}
-        <TabsContent value="attributes" className="space-y-6">
-          {/* Saree Quiz & Recommendation Attributes */}
-          <Card className="shadow-xs border-border/70">
-            <CardHeader className="pb-3">
-              <div className="flex items-center gap-2">
-                <Compass className="h-4 w-4 text-emerald-600" />
-                <CardTitle className="text-base font-semibold">Saree Quiz & Styling Attributes</CardTitle>
-              </div>
-              <CardDescription>
-                Attributes used to match customer answers in the &quot;Find Your Perfect Saree&quot; styling quiz.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-5">
-              {/* Dropdowns Row: Fabric, Border, Colour Palette, Primary Colour */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <div className="space-y-1.5">
-                  <FieldLabel className="text-xs">Fabric / Saree Type</FieldLabel>
-                  <select
-                    value={fabric}
-                    onChange={(e) => setFabric(e.target.value)}
-                    disabled={isPending}
-                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-                  >
-                    <option value="">Select fabric...</option>
-                    {FABRIC_OPTIONS.map((f) => (
-                      <option key={f} value={f}>
-                        {f}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <FieldLabel className="text-xs">Border Type</FieldLabel>
-                  <select
-                    value={border}
-                    onChange={(e) => setBorder(e.target.value)}
-                    disabled={isPending}
-                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-                  >
-                    <option value="">Select border...</option>
-                    {BORDER_OPTIONS.map((b) => (
-                      <option key={b} value={b}>
-                        {b}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <FieldLabel className="text-xs">Colour Palette</FieldLabel>
-                  <select
-                    value={colourPalette}
-                    onChange={(e) => setColourPalette(e.target.value)}
-                    disabled={isPending}
-                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-                  >
-                    <option value="">Select palette...</option>
-                    {PALETTE_OPTIONS.map((p) => (
-                      <option key={p} value={p}>
-                        {p}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <FieldLabel className="text-xs">Primary Colour</FieldLabel>
-                  <select
-                    value={primaryColour}
-                    onChange={(e) => setPrimaryColour(e.target.value)}
-                    disabled={isPending}
-                    className="w-full h-8 px-2.5 rounded-md border border-input bg-background text-xs focus:outline-none focus:ring-1 focus:ring-ring"
-                  >
-                    <option value="">Select colour...</option>
-                    {PRIMARY_COLOUR_OPTIONS.map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Multi-select: Occasions */}
-              <div className="space-y-1.5 pt-1">
-                <FieldLabel className="text-xs">Suitable Occasions (Multi-select)</FieldLabel>
-                <div className="flex flex-wrap gap-1.5">
-                  {OCCASION_OPTIONS.map((occ) => {
-                    const selected = occasions.includes(occ);
-                    return (
-                      <button
-                        key={occ}
-                        type="button"
-                        onClick={() => toggleOccasion(occ)}
-                        disabled={isPending}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${selected
-                            ? "bg-emerald-800 text-white border-emerald-800 shadow-2xs"
-                            : "bg-muted/40 border-border text-foreground hover:bg-muted"
-                          }`}
-                      >
-                        {selected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3 text-muted-foreground" />}
-                        <span>{occ}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Multi-select: Style Preference */}
-              <div className="space-y-1.5">
-                <FieldLabel className="text-xs">Style Preference (Multi-select)</FieldLabel>
-                <div className="flex flex-wrap gap-1.5">
-                  {STYLE_OPTIONS.map((st) => {
-                    const selected = styles.includes(st);
-                    return (
-                      <button
-                        key={st}
-                        type="button"
-                        onClick={() => toggleStyle(st)}
-                        disabled={isPending}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${selected
-                            ? "bg-emerald-800 text-white border-emerald-800 shadow-2xs"
-                            : "bg-muted/40 border-border text-foreground hover:bg-muted"
-                          }`}
-                      >
-                        {selected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3 text-muted-foreground" />}
-                        <span>{st}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Multi-select: Comfort & Drape Feel */}
-              <div className="space-y-1.5">
-                <FieldLabel className="text-xs">Comfort & Drape Feel (Multi-select)</FieldLabel>
-                <div className="flex flex-wrap gap-1.5">
-                  {COMFORT_OPTIONS.map((comf) => {
-                    const selected = comforts.includes(comf);
-                    return (
-                      <button
-                        key={comf}
-                        type="button"
-                        onClick={() => toggleComfort(comf)}
-                        disabled={isPending}
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition-all ${selected
-                            ? "bg-emerald-800 text-white border-emerald-800 shadow-2xs"
-                            : "bg-muted/40 border-border text-foreground hover:bg-muted"
-                          }`}
-                      >
-                        {selected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3 text-muted-foreground" />}
-                        <span>{comf}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* Stepper Navigation: From Attributes to Tags */}
-          <div className="flex items-center justify-between pt-4 border-t border-border/60">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => setActiveTab("media")}
-              className="gap-2 text-xs"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Media</span>
-            </Button>
-            <Button
-              type="button"
               onClick={() => setActiveTab("tags")}
               className="gap-2 text-xs shadow-xs"
             >
@@ -1180,7 +991,7 @@ export function ProductForm({
           </div>
         </TabsContent>
 
-        {/* TAB 4: MERCHANDISING & DISPLAY TAGS */}
+        {/* TAB 3: MERCHANDISING & DISPLAY TAGS */}
         <TabsContent value="tags" className="space-y-6">
           <Card className="shadow-xs border-border/70">
             <CardHeader className="pb-3">
@@ -1249,11 +1060,11 @@ export function ProductForm({
               type="button"
               variant="outline"
               size="sm"
-              onClick={() => setActiveTab("attributes")}
+              onClick={() => setActiveTab("media")}
               className="gap-2 text-xs"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Quiz & Styling</span>
+              <span>Back to Media</span>
             </Button>
             <Button type="submit" disabled={isPending} className="gap-2 text-xs shadow-xs">
               {isPending ? (

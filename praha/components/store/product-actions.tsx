@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, MessageCircle, Minus, Plus, ShoppingBag } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/hooks/use-cart";
@@ -14,8 +15,9 @@ interface ProductActionsProps {
 }
 
 export function ProductActions({ sku, name, stock }: ProductActionsProps) {
+  const router = useRouter();
   const [qty, setQty] = useState(1);
-  const { addItem } = useCart();
+  const { addItem, items } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
 
   const isFavorited = isInWishlist(sku);
@@ -38,10 +40,14 @@ export function ProductActions({ sku, name, stock }: ProductActionsProps) {
     }
   };
 
-  const whatsappMessage = encodeURIComponent(
-    `Hello NiVi, I would like to inquire about "${name}" (SKU: ${sku}).`,
-  );
-  const whatsappUrl = `https://wa.me/919150992863?text=${whatsappMessage}`;
+  const handleCheckout = () => {
+    if (isOutOfStock) return;
+    const alreadyInCart = items.some((i) => i.sku === sku);
+    if (!alreadyInCart) {
+      addItem(sku, qty, stock);
+    }
+    router.push("/checkout");
+  };
 
   return (
     <div className="space-y-4 pt-4 border-t border-border/60">
@@ -99,16 +105,17 @@ export function ProductActions({ sku, name, stock }: ProductActionsProps) {
         </Button>
       </div>
 
-      {/* WhatsApp Concierge Assistance */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-border/80 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/30 transition-colors"
+      {/* Direct Checkout Button */}
+      <Button
+        type="button"
+        size="lg"
+        disabled={isOutOfStock}
+        onClick={handleCheckout}
+        className="w-full h-11 rounded-full bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] font-semibold text-sm gap-2 shadow-md transition-all"
       >
-        <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-        <span>Inquire or Custom Order via WhatsApp</span>
-      </a>
+        <span>{isOutOfStock ? "Out of Stock" : "Proceed to Checkout"}</span>
+        {!isOutOfStock && <ArrowRight className="h-4 w-4" />}
+      </Button>
     </div>
   );
 }

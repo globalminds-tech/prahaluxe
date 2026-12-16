@@ -5,14 +5,15 @@ import { CollectionsView } from "@/components/store/collections-view";
 import type { StoreProductData } from "@/components/store/product-card";
 import { productSlug } from "@/core/domain/entities/product";
 import { Money } from "@/core/domain/value-objects/money";
+import { CategoryRepository } from "@/infrastructure/categories/category-repository";
 import { container } from "@/infrastructure/di/container";
 
 export const instant = false;
 
 export const metadata = {
-  title: "Handcrafted Collections — NiVi Sarees",
+  title: "Curated Collections — Praha Luxe",
   description:
-    "Explore our complete collection of handcrafted silk sarees, bridal master weaves, and festive handlooms. Delivered nationwide.",
+    "Explore our complete collection of sarees, kurtas, ethnic wear, kids' collections, accessories, and bespoke gifts.",
 };
 
 interface CollectionsPageProps {
@@ -83,8 +84,14 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
     console.error("[CollectionsPage] Failed loading products:", err);
   }
 
+  const categoryRepo = new CategoryRepository();
+  const repoCategories = await categoryRepo.list().catch(() => []);
+
   const availableCategories = Array.from(
-    new Set(storeProducts.map((p) => p.category).filter(Boolean) as string[])
+    new Set([
+      ...repoCategories.map((c) => c.name).filter(Boolean),
+      ...(storeProducts.map((p) => p.category).filter(Boolean) as string[]),
+    ])
   );
   const availableTags = Array.from(
     new Set(storeProducts.flatMap((p) => p.tags).filter(Boolean))
@@ -154,7 +161,7 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
   const initialPaginated = filtered.slice(startIndex, startIndex + limit);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-neutral-900 selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen flex flex-col bg-background text-[#E8C77B] selection:bg-primary/20 selection:text-primary">
       {/* 1. Header with Deep Teal & Gold theme */}
       <Header products={storeProducts} />
 

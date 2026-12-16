@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { StoryVideoCard } from "@/components/store/story-video-card";
 import { CircularCategoryBar } from "@/components/store/circular-category-bar";
 import { FeaturedCarousel } from "@/components/store/featured-carousel";
-import { FloatingSareeMatch } from "@/components/store/floating-saree-match";
 import { Footer } from "@/components/store/footer";
 import { Header } from "@/components/store/header";
 import type { StoreProductData } from "@/components/store/product-card";
@@ -19,7 +19,7 @@ import { offerCampaignRepository } from "@/infrastructure/offers/offer-campaign-
 export const instant = false;
 
 export const metadata = {
-  title: "NiVi — Woven with Tradition, Styled for Today.",
+  title: "Praha Luxe — Woven with Tradition, Styled for Today.",
   description:
     "Curated collection of handcrafted Indian sarees, bespoke festive ensembles and heritage textiles. Delivered across India.",
 };
@@ -134,59 +134,76 @@ export default async function HomePage() {
   }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-neutral-900 selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen flex flex-col bg-background text-[#E8C77B] selection:bg-primary/20 selection:text-primary">
       {/* 1. STORE HEADER */}
       <Header products={storeProducts} categories={categories} />
 
-      <main className="flex-1 pb-20">
+      <main className="flex-1">
         {/* 2. HERO CAROUSEL (Edge-to-edge frame matching reference) */}
         <HeroCarousel campaigns={campaigns} heroBanner={heroBanner} />
 
         {/* 3. CATEGORY SECTION (Immediately attached to the banner with large circles) */}
         <CircularCategoryBar categories={categories} />
 
-        {/* 4. INTERNATIONAL DELIVERY BANNER (Designed Section) */}
-        <section className="w-full px-3.5 sm:px-5 md:px-0 my-3 sm:my-5 md:my-8">
-          <div className="w-full rounded-2xl md:rounded-none overflow-hidden shadow-xs md:shadow-none"
-            style={{ background: "linear-gradient(135deg, #FAF3E8 0%, #F5EBD8 40%, #EDE3D0 100%)" }}>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-10 md:gap-14 px-5 sm:px-10 py-5 sm:py-7 md:py-8">
-              {/* Text */}
-              <div className="text-center sm:text-left">
-                <p className="text-[10px] sm:text-sm tracking-[0.2em] uppercase text-[#8B6914] font-medium mb-0.5 sm:mb-1">For</p>
-                <h2 className="font-serif italic text-xl sm:text-3xl md:text-4xl font-bold text-[#7A1B2D] leading-tight">
-                  International <span className="text-[#8B6914]">✦</span> Delivery
+        {/* 3.5. THE STORY BEHIND PRAHA LUXE (Compact Full-Width Borderless Section) */}
+        <section className="w-full bg-[#0A0806] mt-3 sm:mt-5">
+          <div className="max-w-[1360px] mx-auto px-6 sm:px-10 md:px-14 py-6 sm:py-8">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-6 lg:gap-10 items-center">
+              {/* Left Editorial Copy */}
+              <div className="flex flex-col items-start text-left">
+                <h2 className="font-serif italic text-xl sm:text-2xl lg:text-3xl font-semibold tracking-wide text-[#E8C77B] leading-tight">
+                  The Story Behind{" "}
+                  <span className="not-italic uppercase tracking-[0.06em] text-[#F3D999]">
+                    PRAHA LUXE
+                  </span>
                 </h2>
-                <p className="text-xs sm:text-sm text-[#7A1B2D]/80 font-medium mt-1">
-                  &amp; for any product queries
+
+                {/* Gold Line & Lotus Divider */}
+                <div className="flex items-center gap-3 w-full max-w-xs my-2.5">
+                  <div className="h-px flex-1 bg-gradient-to-r from-[#C9A87C]/60 to-[#C9A87C]/20" />
+                  <svg
+                    viewBox="0 0 32 20"
+                    className="w-6 h-4 text-[#C9A87C] shrink-0"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 2c-2.5 4-2.5 9 0 13 2.5-4 2.5-9 0-13Z" />
+                    <path d="M16 15c-4-1.5-7-5-7-9 3.5 1 5.5 3.5 7 9Z" />
+                    <path d="M16 15c4-1.5 7-5 7-9-3.5 1-5.5 3.5-7 9Z" />
+                    <path d="M16 15c-5.5 0-9.5-2-11-5 3.5 0 7 1.5 11 5Z" />
+                    <path d="M16 15c5.5 0 9.5-2 11-5-3.5 0-7 1.5-11 5Z" />
+                  </svg>
+                  <div className="h-px flex-1 bg-gradient-to-l from-[#C9A87C]/60 to-[#C9A87C]/20" />
+                </div>
+
+                <p className="text-xs sm:text-sm text-[#E8DFD3] leading-relaxed font-sans">
+                  PRAHA LUXE was founded by friends Smitha Rajesh and Sridevi Sriram, united by a passion for fashion, confidence and individuality. Combining experience in logistics, boutique management, marketing and education, they curate collections that celebrate style, culture and personal expression.
                 </p>
+
+                <p className="text-xs sm:text-sm text-[#C4B5A2] leading-relaxed font-sans mt-2.5">
+                  Discover thoughtfully selected ethnic wear, western wear, kids&apos; collections, fashion jewellery, accessories and customised return gifts for special moments.
+                </p>
+
+                <Link
+                  href="/about"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#C9A87C]/65 bg-transparent hover:bg-[#C9A87C] px-5 py-2 text-xs font-medium text-[#E8C77B] hover:text-[#0F0D0B] transition-all duration-300"
+                >
+                  <span>Discover Our Story</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
 
-              {/* Divider */}
-              <div className="hidden sm:block w-px h-12 bg-[#C9A84C]/40" />
-
-              {/* WhatsApp CTA */}
-              <a
-                href="https://wa.me/919150993463?text=Hello%20NiVi%2C%20I%20would%20like%20to%20inquire%20about%20international%20delivery."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 sm:gap-4 px-4 sm:px-7 py-2 sm:py-3 rounded-full text-white transition-all hover:scale-[1.03] active:scale-[0.98] shadow-md"
-                style={{ background: "linear-gradient(135deg, #7A1B2D 0%, #5C1420 100%)" }}
-              >
-                <svg viewBox="0 0 24 24" className="w-5 h-5 sm:w-7 sm:h-7 fill-[#25D366] shrink-0">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-                </svg>
-                <div className="flex flex-col leading-tight">
-                  <span className="text-[9px] sm:text-xs font-medium tracking-wide opacity-80">Contact WhatsApp</span>
-                  <span className="text-sm sm:text-lg font-bold tracking-wide">+91 9150992863</span>
-                </div>
-                <ArrowRight className="w-3.5 h-3.5 sm:w-5 sm:h-5 ml-0.5 opacity-70" />
-              </a>
+              {/* Right Framed Video */}
+              <StoryVideoCard />
             </div>
           </div>
         </section>
 
         {/* 5. PRODUCT SHOWCASE SECTIONS */}
-        <div className="space-y-5 sm:space-y-8 mt-4 sm:mt-8">
+        {(newArrivals.length > 0 || featured.length > 0 || bestSellers.length > 0 || dynamicTagSections.length > 0) && (
+          <div className="space-y-5 sm:space-y-8 py-6 sm:py-8">
           {/* NEW ARRIVALS */}
           {newArrivals.length > 0 && (
             <section className="container mx-auto px-4 sm:px-6">
@@ -230,11 +247,9 @@ export default async function HomePage() {
               />
             </section>
           ))}
-        </div>
+          </div>
+        )}
       </main>
-
-      {/* FLOATING ACTION BUTTON & POPUP: Find Your Perfect Saree */}
-      <FloatingSareeMatch />
 
       {/* FOOTER */}
       <Footer />

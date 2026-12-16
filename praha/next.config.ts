@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
     ],
     remotePatterns: [
       ...(r2Host ? [{ protocol: "https" as const, hostname: r2Host }] : []),
+      // Cloudflare R2 public buckets
+      { protocol: "https", hostname: "**.r2.dev" },
       // Zoho-hosted primary item images
       { protocol: "https", hostname: "**.zoho.in" },
       { protocol: "https", hostname: "**.zohoapis.in" },

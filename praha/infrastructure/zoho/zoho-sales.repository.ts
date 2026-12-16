@@ -190,7 +190,7 @@ export class ZohoSalesRepository implements SalesRepository {
       shipping_charge: shippingMajor > 0 ? shippingMajor : undefined,
       line_items: lineItems,
       notes: [
-        "Thank you for shopping with NiVi!",
+        "Thank you for shopping with Praha Luxe!",
         `Shipping Charge: ${shippingMethodLabel} (${shippingMajor > 0 ? `₹${shippingMajor}` : "FREE"})`,
       ].join("\n"),
     };
@@ -276,7 +276,7 @@ export class ZohoSalesRepository implements SalesRepository {
       shipping_charge: shippingMajor > 0 ? shippingMajor : undefined,
       line_items: lineItems,
       notes: [
-        "Order placed via NiVi Storefront.",
+        "Order placed via Praha Luxe Storefront.",
         `Payment Ref: ${input.referenceNumber}`,
         `Shipping: ${shippingMethodLabel} (${shippingMajor > 0 ? `₹${shippingMajor}` : "Free"})`,
         `Deliver to: ${input.snapshot.customer.name}, ${input.snapshot.customer.phone}`,

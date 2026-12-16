@@ -28,9 +28,9 @@ export function LoginForm() {
         <div className="flex flex-col items-center justify-center pt-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/praha-luxe-logo.jpg"
+            src="/praha-luxe-logo.png"
             alt="Praha Luxe"
-            className="h-28 sm:h-32 w-auto rounded-2xl object-contain select-none pointer-events-none drop-shadow-md"
+            className="h-28 sm:h-32 w-auto object-contain select-none pointer-events-none drop-shadow-md"
           />
         </div>
 

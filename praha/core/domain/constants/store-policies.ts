@@ -1,5 +1,5 @@
 /**
- * Official Store Policies for NiVi
+ * Official Store Policies for Praha Luxe
  * Sourced directly from brand guidelines.
  */
 
@@ -58,7 +58,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
         callouts: [
           {
             type: "warning",
-            title: "NiVi does not accept returns or exchanges for:",
+            title: "Praha Luxe does not accept returns or exchanges for:",
             text: "• Change of mind\n• Colour preference\n• Size issues\n• Fabric feel or texture preference\n• Minor colour variations",
           },
           {
@@ -98,7 +98,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
       {
         heading: "Claim Period",
         paragraphs: [
-          "1. Any damage or wrong-product issue must be reported to NiVi within 12-18 hours of delivery.",
+          "1. Any damage or wrong-product issue must be reported to Praha Luxe within 12-18 hours of delivery.",
           "The following must be provided with the claim thru email and whatsapp:",
         ],
         bulletPoints: [
@@ -110,7 +110,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
       {
         heading: "Refund / Exchange",
         paragraphs: [
-          "If the claim is approved, NiVi may provide a replacement, exchange, or refund, depending on product availability and the circumstances of the case.",
+          "If the claim is approved, Praha Luxe may provide a replacement, exchange, or refund, depending on product availability and the circumstances of the case.",
           "Return shipping arrangements and applicable charges will be communicated when the return is approved.",
           "Refunds, where applicable, will be processed after the returned product is received and successfully verified.",
         ],
@@ -124,15 +124,15 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
           { text: "Deal-of-the-Day / special-offer products" },
           { text: "Customized or stitched products" },
           { text: "Products that have been used, washed, altered, or damaged after delivery" },
-          { text: "Items without original packaging or NiVi tags, where applicable" },
+          { text: "Items without original packaging or Praha Luxe tags, where applicable" },
         ],
       },
       {
         heading: "Shop With Confidence",
         paragraphs: [
-          "At NiVi, every saree is carefully checked and packed before dispatch.",
+          "At Praha Luxe, every saree is carefully checked and packed before dispatch.",
           "We request our customers to review the product details, photographs, colour, measurements, and other information carefully before confirming the order.",
-          "Thank you for choosing NiVi - Woven with Tradition, Styled for Today.",
+          "Thank you for choosing Praha Luxe - Woven with Tradition, Styled for Today.",
         ],
       },
     ],
@@ -150,7 +150,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
         bulletPoints: [
           { text: "Once an order is confirmed and payment is received, cancellation is not allowed." },
           { text: "Please carefully confirm the product, colour, size, and other details before making payment." },
-          { text: "All orders placed via our website or WhatsApp concierge are bound by NiVi's standard terms of purchase and delivery." },
+          { text: "All orders placed via our website or WhatsApp concierge are bound by Praha Luxe's standard terms of purchase and delivery." },
           { text: "Prices, offers, and inventory are subject to availability at the time of final confirmation." },
         ],
       },
@@ -195,7 +195,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
           {
             type: "info",
             title: "Artisan Craftsmanship",
-            text: "Every handloom saree is unique. Thank you for appreciating and supporting our traditional weavers through NiVi - Woven with Tradition, Styled for Today.",
+            text: "Every handloom saree is unique. Thank you for appreciating and supporting our traditional weavers through Praha Luxe - Woven with Tradition, Styled for Today.",
           },
         ],
       },
@@ -230,7 +230,7 @@ export const STORE_POLICIES: Record<string, PolicySection> = {
       {
         heading: "CUSTOMER PRIVACY & DATA PROTECTION",
         paragraphs: [
-          "At NiVi, your privacy is deeply respected and protected.",
+          "At Praha Luxe, your privacy is deeply respected and protected.",
         ],
         bulletPoints: [
           {

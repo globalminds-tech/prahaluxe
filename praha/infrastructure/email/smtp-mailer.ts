@@ -30,7 +30,7 @@ export class SmtpMailer implements Mailer {
   async sendOrderConfirmation(input: SendOrderConfirmationInput): Promise<void> {
     const config = env();
     const transporter = this.getTransporter();
-    const from = config.MAIL_FROM || `"Nivi Sarees" <${config.MAIL_USERNAME || "orders@nivi.in"}>`;
+    const from = config.MAIL_FROM || `"Praha Luxe" <${config.MAIL_USERNAME || "namaste@prahaluxe.com"}>`;
 
     const formatInr = (m: Money) =>
       `₹${Money.toMajor(m).toLocaleString("en-IN", {
@@ -51,13 +51,13 @@ export class SmtpMailer implements Mailer {
     const html = `
       <div style="font-family: serif; color: #2a2323; max-width: 600px; margin: 0 auto; padding: 24px;">
         <div style="text-align: center; margin-bottom: 24px;">
-          <h1 style="color: #0a3d31; font-size: 28px; margin: 0; letter-spacing: 0.1em;">N I V I</h1>
-          <p style="color: #c5a059; font-size: 13px; text-transform: uppercase; margin: 4px 0 0 0; letter-spacing: 0.2em;">Heritage Silk &amp; Festive Elegance</p>
+          <h1 style="color: #0a3d31; font-size: 28px; margin: 0; letter-spacing: 0.12em;">PRAHA LUXE</h1>
+          <p style="color: #c5a059; font-size: 13px; text-transform: uppercase; margin: 4px 0 0 0; letter-spacing: 0.2em;">Woven with Tradition, Styled for Today</p>
         </div>
         <div style="background: #fffdfc; border: 1px solid #f0e6e6; border-radius: 8px; padding: 24px;">
           <h2 style="font-size: 20px; color: #0a3d31; margin-top: 0;">Order Confirmed</h2>
           <p>Dear ${input.customerName},</p>
-          <p>Thank you for choosing Nivi. We have received your order and are preparing it with the utmost care.</p>
+          <p>Thank you for choosing Praha Luxe. We have received your order and are preparing it with the utmost care.</p>
           <p><strong>Invoice Number:</strong> ${input.invoiceNumber}</p>
 
           <table style="width: 100%; border-collapse: collapse; margin: 20px 0; font-family: sans-serif; font-size: 14px;">
@@ -134,7 +134,7 @@ export class SmtpMailer implements Mailer {
           <p style="font-size: 13px; color: #735c5c;">Your official tax invoice from Zoho Books is attached as a PDF to this email.</p>
         </div>
         <div style="text-align: center; margin-top: 24px; font-size: 12px; color: #a19090;">
-          <p>&copy; ${new Date().getFullYear()} Nivi Sarees. Handcrafted elegance.</p>
+          <p>&copy; ${new Date().getFullYear()} Praha Luxe. Handcrafted elegance.</p>
         </div>
       </div>
     `;
@@ -142,7 +142,7 @@ export class SmtpMailer implements Mailer {
     await transporter.sendMail({
       from,
       to: input.to,
-      subject: `Your Nivi Order Confirmation — Invoice ${input.invoiceNumber}`,
+      subject: `Your Praha Luxe Order Confirmation — Invoice ${input.invoiceNumber}`,
       html,
       attachments: [
         {

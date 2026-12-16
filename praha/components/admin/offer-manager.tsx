@@ -102,7 +102,6 @@ const STORE_PAGES = [
   { label: "Collections (All Sarees)", url: "/collections" },
   { label: "Special Offers", url: "/offers" },
   { label: "Home Page", url: "/" },
-  { label: "Saree Finder Quiz", url: "/quiz" },
   { label: "About Us", url: "/about" },
   { label: "Store Policies", url: "/policies" },
   { label: "Wishlist", url: "/wishlist" },
@@ -612,9 +611,9 @@ export function OfferManager({
     });
   };
 
-  // Reset Initial Hero Banner to Default NiVi Photo
+  // Reset Initial Hero Banner to Default Praha Luxe Photo
   const handleResetHeroBanner = () => {
-    if (!confirm("Reset initial hero banner to default NiVi settings?")) return;
+    if (!confirm("Reset initial hero banner to default Praha Luxe settings?")) return;
 
     startTransition(async () => {
       const res = await resetHeroBannerAction();
@@ -624,7 +623,7 @@ export function OfferManager({
         setHeroPositionX(res.data.heroBanner.imagePositionX);
         setHeroPositionY(res.data.heroBanner.imagePositionY);
         setHeroDialogOpen(false);
-        toast.success("Reset to default NiVi hero banner.");
+        toast.success("Reset to default Praha Luxe hero banner.");
       } else {
         toast.error(res.error || "Failed to reset hero banner.");
       }
@@ -1019,7 +1018,7 @@ export function OfferManager({
                 onClick={handleResetHeroBanner}
                 variant="outline"
                 className="gap-1.5 shadow-2xs border-[#D5CCBB] bg-[#FFFCF5] text-[#30251F] hover:bg-[#073C35]/8 hover:text-[#073C35] rounded-xl font-medium cursor-pointer"
-                title="Reset to default NiVi banner"
+                title="Reset to default Praha Luxe banner"
                 disabled={isPending}
               >
                 <RotateCcw className="h-4 w-4" />
@@ -1244,7 +1243,7 @@ export function OfferManager({
                       variant="outline"
                       size="sm"
                       className="gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-                      title="Reset to default NiVi banner"
+                      title="Reset to default Praha Luxe banner"
                       disabled={isPending}
                     >
                       <RotateCcw className="h-3.5 w-3.5" />

@@ -16,7 +16,7 @@ import { offerCampaignRepository } from "@/infrastructure/offers/offer-campaign-
 export const instant = false;
 
 export const metadata = {
-  title: "Special Offers & Festive Discounts · NiVi",
+  title: "Special Offers & Festive Discounts · Praha Luxe",
   description: "Browse limited-time offers and seasonal discounts on curated handcrafted Indian ensembles.",
 };
 
@@ -83,7 +83,7 @@ export default async function OffersPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-neutral-900 selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen flex flex-col bg-background text-[#E8C77B] selection:bg-primary/20 selection:text-primary">
       <Header products={allProducts} />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8 sm:space-y-10">

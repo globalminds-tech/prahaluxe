@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps) {
 
   if (!campaign) {
     return {
-      title: "Campaign Not Found · NiVi",
+      title: "Campaign Not Found · Praha Luxe",
     };
   }
 
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps) {
       : `₹${campaign.value} OFF`;
 
   return {
-    title: `${campaign.bannerTitle || campaign.name} (${discountLabel}) · NiVi`,
+    title: `${campaign.bannerTitle || campaign.name} (${discountLabel}) · Praha Luxe`,
     description:
       campaign.bannerSubtitle ||
       campaign.label ||
@@ -123,7 +123,7 @@ export default async function CampaignOffersPage({ params }: PageProps) {
   const bannerImg = campaign.bannerImageUrl;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-neutral-900 selection:bg-primary/20 selection:text-primary">
+    <div className="min-h-screen flex flex-col bg-background text-[#E8C77B] selection:bg-primary/20 selection:text-primary">
       <Header products={allProducts} />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
