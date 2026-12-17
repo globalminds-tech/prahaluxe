@@ -1,7 +1,7 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -27,40 +27,43 @@ interface AdminHeaderProps {
   hideZohoBooks?: boolean;
 }
 
-export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderProps) {
+export function AdminHeader({
+  adminEmail,
+  hideZohoBooks = false,
+}: AdminHeaderProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [storefrontHref, setStorefrontHref] = useState("/");
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const host = window.location.host;
-      if (host.startsWith("admin.")) {
-        const rootHost = host.replace(/^admin\./, "");
-        setStorefrontHref(`${window.location.protocol}//${rootHost}/`);
-      } else {
-        setStorefrontHref("/");
-      }
+    const host = window.location.host;
+
+    if (host.startsWith("admin.")) {
+      const rootHost = host.replace(/^admin\./, "");
+      setStorefrontHref(`${window.location.protocol}//${rootHost}/`);
+    } else {
+      setStorefrontHref("/");
     }
   }, []);
 
-  const handleStorefrontClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof window !== "undefined") {
-      const host = window.location.host;
-      if (host.startsWith("admin.")) {
-        e.preventDefault();
-        const rootHost = host.replace(/^admin\./, "");
-        const targetUrl = `${window.location.protocol}//${rootHost}/`;
-        if (e.metaKey || e.ctrlKey) {
-          window.open(targetUrl, "_blank");
-        } else {
-          window.location.href = targetUrl;
-        }
+  const handleStorefrontClick = (
+    e: React.MouseEvent<HTMLAnchorElement>
+  ) => {
+    const host = window.location.host;
+
+    if (host.startsWith("admin.")) {
+      e.preventDefault();
+      const rootHost = host.replace(/^admin\./, "");
+      const targetUrl = `${window.location.protocol}//${rootHost}/`;
+
+      if (e.metaKey || e.ctrlKey) {
+        window.open(targetUrl, "_blank");
+      } else {
+        window.location.href = targetUrl;
       }
     }
   };
 
-  // 4 Primary Section Navigation Tabs for the desktop header
   const desktopNavItems = [
     { label: "Products", href: "/admin", exact: true, icon: Package },
     { label: "Categories", href: "/admin/categories", exact: false, icon: Layers },
@@ -69,98 +72,145 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
     { label: "Shipping", href: "/admin/shipping", exact: false, icon: Truck },
   ];
 
-  // Mobile Drawer gets all items including quick Add Product
   const drawerNavItems = [
     ...desktopNavItems,
-    { label: "Add Product", href: "/admin/products/new", exact: true, icon: PlusCircle },
+    {
+      label: "Add Product",
+      href: "/admin/products/new",
+      exact: true,
+      icon: PlusCircle,
+    },
   ];
 
   const isNavActive = (href: string, exact: boolean) => {
-    if (exact) {
-      return pathname === href;
-    }
+    if (exact) return pathname === href;
     return pathname.startsWith(href);
   };
 
   return (
     <>
       <header
-        className="sticky top-0 z-40 border-b border-[#D5CCBB]/80 shadow-[0_2px_12px_rgba(7,60,53,0.04)] backdrop-blur-md"
+        className="sticky top-0 z-40 overflow-hidden border-b border-[#C9A87C]/35 shadow-[0_4px_24px_rgba(0,0,0,0.55)] backdrop-blur-md"
         style={{
           background:
-            "linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(249, 244, 235, 0.96) 60%, rgba(228, 221, 205, 0.94) 100%)",
+            "radial-gradient(ellipse at 5% 0%, rgba(184,130,54,0.16), transparent 32%), radial-gradient(ellipse at 95% 0%, rgba(184,130,54,0.16), transparent 32%), linear-gradient(180deg, #1A1007 0%, #120B05 100%)",
         }}
       >
-        <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-3 lg:gap-6">
-          {/* MOBILE/TABLET ONLY: Hamburger & Logo (< 1280px / xl) */}
+        {/* LEFT GOLD FLORAL ORNAMENT */}
+        <svg
+          viewBox="0 0 180 120"
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-0 left-0 h-24 sm:h-28 w-auto text-[#C9963B]/20"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse at 0% 0%, black 22%, transparent 76%)",
+          }}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.9"
+        >
+          {Array.from({ length: 14 }).map((_, i) => (
+            <g key={i} transform={`rotate(${i * 13} 0 0)`}>
+              <path d="M0 0 C22 8 34 22 46 8 C58 -6 46 -22 0 0 Z" />
+              <path d="M38 0 C56 10 72 22 86 6 C98 -8 78 -22 38 0 Z" />
+              <circle cx="62" cy="8" r="2" fill="currentColor" opacity="0.5" />
+              <path d="M74 0 C96 14 114 24 130 6 C140 -6 118 -20 74 0 Z" />
+              <circle cx="106" cy="10" r="1.6" fill="currentColor" opacity="0.4" />
+            </g>
+          ))}
+          <circle cx="0" cy="0" r="36" strokeDasharray="3 3" opacity="0.55" />
+          <circle cx="0" cy="0" r="72" strokeDasharray="2 4" opacity="0.4" />
+          <circle cx="0" cy="0" r="112" strokeDasharray="3 5" opacity="0.3" />
+        </svg>
+
+        {/* RIGHT GOLD FLORAL ORNAMENT */}
+        <svg
+          viewBox="0 0 180 120"
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-0 right-0 h-24 sm:h-28 w-auto text-[#C9963B]/20 -scale-x-100"
+          style={{
+            maskImage:
+              "radial-gradient(ellipse at 0% 0%, black 22%, transparent 76%)",
+          }}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="0.9"
+        >
+          {Array.from({ length: 14 }).map((_, i) => (
+            <g key={i} transform={`rotate(${i * 13} 0 0)`}>
+              <path d="M0 0 C22 8 34 22 46 8 C58 -6 46 -22 0 0 Z" />
+              <path d="M38 0 C56 10 72 22 86 6 C98 -8 78 -22 38 0 Z" />
+              <circle cx="62" cy="8" r="2" fill="currentColor" opacity="0.5" />
+              <path d="M74 0 C96 14 114 24 130 6 C140 -6 118 -20 74 0 Z" />
+              <circle cx="106" cy="10" r="1.6" fill="currentColor" opacity="0.4" />
+            </g>
+          ))}
+          <circle cx="0" cy="0" r="36" strokeDasharray="3 3" opacity="0.55" />
+          <circle cx="0" cy="0" r="72" strokeDasharray="2 4" opacity="0.4" />
+          <circle cx="0" cy="0" r="112" strokeDasharray="3 5" opacity="0.3" />
+        </svg>
+
+        <div className="relative z-10 w-full max-w-[1800px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-3 lg:gap-5">
+
+          {/* MOBILE / TABLET LOGO */}
           <div className="flex xl:hidden items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open Navigation Menu"
-              className="h-10 w-10 flex items-center justify-center text-[#073C35] hover:text-[#073C35] hover:bg-[#073C35]/10 active:bg-[#073C35]/15 rounded-xl -ml-1 transition-colors cursor-pointer select-none touch-manipulation"
+              className="h-10 w-10 flex items-center justify-center text-[#E8C77B] hover:bg-[#C9A87C]/10 rounded-xl -ml-1 transition-colors cursor-pointer"
             >
               <Menu className="h-6 w-6 stroke-[2.2px]" />
             </button>
 
-            <Link href="/admin" className="flex items-center gap-2.5 shrink-0 py-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            <Link href="/admin" className="flex items-center shrink-0 py-1">
               <img
                 src="/praha-luxe-logo.png"
                 alt="Praha Luxe"
-                className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none"
               />
-              <div className="flex flex-col text-left justify-center">
-                <span className="font-serif text-lg sm:text-xl font-bold tracking-wide text-[#073C35] leading-none">
-                  PRAHA LUXE
-                </span>
-                <span className="hidden sm:inline-block gold-quote text-[0.88rem] leading-none select-none mt-0.5">
-                  Woven with Tradition, Styled for Today.
-                </span>
-              </div>
             </Link>
           </div>
 
-          {/* DESKTOP (>= 1280px / xl): Dual Logo + Tagline + Navigation */}
-          <div className="hidden xl:flex items-center gap-4 2xl:gap-8 min-w-0">
-            <Link href="/admin" className="flex items-center gap-3 shrink-0 group py-1">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* DESKTOP LOGO + DIVIDER + ADMIN NAVIGATION */}
+          <div className="hidden xl:flex items-center gap-4 2xl:gap-6 min-w-0">
+            <Link href="/admin" className="flex items-center shrink-0 py-1 group">
               <img
                 src="/praha-luxe-logo.png"
                 alt="Praha Luxe"
-                className="h-14 xl:h-16 2xl:h-18 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
+                className="h-16 xl:h-[72px] 2xl:h-[78px] w-auto object-contain select-none pointer-events-none transition-transform group-hover:scale-[1.02]"
               />
-              <div className="flex flex-col text-left justify-center">
-                <span className="font-serif text-lg xl:text-xl 2xl:text-2xl font-bold tracking-wide text-[#073C35] leading-none">
-                  PRAHA LUXE
-                </span>
-                <div>
-                  <span className="gold-quote text-[0.85rem] xl:text-[0.95rem] 2xl:text-[1.05rem] leading-tight select-none mt-0.5 whitespace-nowrap">
-                    Woven with Tradition, Styled for Today.
-                  </span>
-                </div>
-              </div>
             </Link>
 
-            {/* Desktop Navigation: 5 Section Tabs */}
+            <span
+              className="h-10 w-px bg-[#C9A87C]/45 shrink-0"
+              aria-hidden="true"
+            />
+
             <nav className="flex items-center gap-1 2xl:gap-1.5 shrink-0">
               {desktopNavItems.map((item) => {
                 const active = isNavActive(item.href, item.exact);
                 const Icon = item.icon;
+
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs 2xl:text-[13px] font-medium tracking-wide transition-all duration-200 relative shrink-0 whitespace-nowrap ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs 2xl:text-[13px] font-medium tracking-wide transition-all duration-200 relative shrink-0 whitespace-nowrap ${
                       active
-                        ? "text-[#073C35] bg-[#073C35]/8 font-semibold"
-                        : "text-[#30251F]/75 hover:text-[#073C35] hover:bg-[#073C35]/5"
+                        ? "text-[#E8C77B] bg-[#C9A87C]/10 font-semibold"
+                        : "text-[#F2E8D5] hover:text-[#E8C77B] hover:bg-[#C9A87C]/10"
                     }`}
                   >
-                    <Icon className={`h-3.5 w-3.5 2xl:h-4 2xl:w-4 ${active ? "text-[#073C35]" : "text-[#30251F]/60"}`} />
+                    <Icon
+                      className={`h-3.5 w-3.5 2xl:h-4 2xl:w-4 ${
+                        active ? "text-[#E8C77B]" : "text-[#C9A87C]"
+                      }`}
+                    />
                     <span>{item.label}</span>
+
                     {active && (
-                      <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#073C35] rounded-full" />
+                      <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#E8C77B] rounded-full" />
                     )}
                   </Link>
                 );
@@ -171,7 +221,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
           {/* RIGHT ACTIONS */}
           <div className="flex items-center gap-1.5 xl:gap-2.5 shrink-0">
 
-            {/* View Storefront */}
+            {/* STOREFRONT */}
             <Link
               href={storefrontHref}
               onClick={handleStorefrontClick}
@@ -180,7 +230,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 variant: "outline",
                 size: "sm",
                 className:
-                  "gap-1.5 text-xs text-[#073C35] bg-[#FFFCF5]/70 border-[#D5CCBB] hover:bg-[#073C35]/10 hover:border-[#073C35]/30 rounded-lg shadow-2xs font-medium px-2.5 sm:px-3 cursor-pointer",
+                  "gap-1.5 text-xs !text-[#E8C77B] !bg-[#22180F]/80 !border-[#C9A87C]/50 hover:!bg-[#C9A87C]/15 hover:!border-[#E8C77B] rounded-lg font-medium px-2.5 sm:px-3 cursor-pointer",
               })}
             >
               <Store className="h-3.5 w-3.5" />
@@ -188,7 +238,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               <ExternalLink className="h-3 w-3 opacity-60 hidden xl:inline" />
             </Link>
 
-            {/* Zoho Books (Visible on 2xl screens, hidden for restricted manager) */}
+            {/* ZOHO BOOKS */}
             {!hideZohoBooks && (
               <a
                 href="https://books.zoho.in"
@@ -199,7 +249,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                   variant: "ghost",
                   size: "sm",
                   className:
-                    "hidden 2xl:inline-flex gap-1.5 text-xs text-[#30251F]/70 hover:text-[#073C35] hover:bg-[#073C35]/8 rounded-lg",
+                    "hidden 2xl:inline-flex gap-1.5 text-xs text-[#F2E8D5] hover:text-[#E8C77B] hover:bg-[#C9A87C]/10 rounded-lg",
                 })}
               >
                 <span>Zoho Books</span>
@@ -207,23 +257,25 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               </a>
             )}
 
-            {/* Admin Badge: Full pill on 2xl, compact user icon on xl */}
+            {/* ADMIN */}
             <div
               title={adminEmail}
-              className="hidden xl:flex items-center gap-1.5 text-xs text-[#30251F]/85 font-mono bg-[#073C35]/8 border border-[#073C35]/15 px-2.5 py-1 rounded-full shadow-2xs cursor-default"
+              className="hidden xl:flex items-center gap-1.5 text-xs text-[#F2E8D5] font-mono bg-[#22180F]/80 border border-[#C9A87C]/40 px-2.5 py-1.5 rounded-full cursor-default"
             >
-              <User className="h-3.5 w-3.5 text-[#073C35]" />
-              <span className="hidden 2xl:inline truncate max-w-[140px] font-medium">{adminEmail}</span>
+              <User className="h-3.5 w-3.5 text-[#E8C77B]" />
+              <span className="hidden 2xl:inline truncate max-w-[140px] font-medium">
+                {adminEmail}
+              </span>
             </div>
 
-            {/* Sign Out */}
+            {/* SIGN OUT */}
             <form action={logoutAdminAction}>
               <Button
                 type="submit"
                 variant="ghost"
                 size="sm"
                 title="Sign Out"
-                className="text-xs text-[#30251F]/70 hover:text-red-700 hover:bg-red-50 gap-1.5 rounded-lg px-2 sm:px-2.5"
+                className="text-xs text-[#F2E8D5] hover:text-[#E8C77B] hover:bg-[#C9A87C]/10 gap-1.5 rounded-lg px-2 sm:px-2.5"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden xl:inline">Sign Out</span>
@@ -233,78 +285,81 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
         </div>
       </header>
 
-      {/* MOBILE DRAWER (< 1280px / xl) */}
+      {/* MOBILE NAVIGATION DRAWER */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden flex">
-          {/* Backdrop */}
+        <div className="fixed inset-0 z-50 xl:hidden flex animate-in fade-in-0 duration-200">
+
+          {/* BACKDROP */}
           <div
-            className="fixed inset-0 bg-[#073C35]/40 backdrop-blur-xs transition-opacity animate-in fade-in-50"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
 
-          {/* Drawer Content */}
+          {/* DRAWER */}
           <div
-            className="relative w-4/5 max-w-sm h-full flex flex-col justify-between shadow-2xl z-10 animate-in slide-in-from-left duration-200 border-r border-[#D5CCBB]"
+            className="relative w-4/5 max-w-sm h-full flex flex-col justify-between shadow-2xl z-10 animate-in slide-in-from-left duration-200 border-r border-[#C9A87C]/35"
             style={{
               background:
-                "linear-gradient(180deg, #FFFCF5 0%, #F9F4EB 60%, #E4DDCD 100%)",
+                "radial-gradient(ellipse at 5% 0%, rgba(184,130,54,0.12), transparent 40%), linear-gradient(180deg, #1A1007 0%, #120B05 100%)",
             }}
           >
-            {/* Drawer Header */}
             <div>
-              <div className="p-4 flex items-center justify-between border-b border-[#D5CCBB]">
+              {/* DRAWER HEADER */}
+              <div className="p-4 flex items-center justify-between border-b border-[#C9A87C]/25">
                 <div className="flex items-center gap-2.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="/praha-luxe-logo.png"
                     alt="Praha Luxe"
-                    className="h-10 w-auto object-contain select-none pointer-events-none drop-shadow-sm"
+                    className="h-11 w-auto object-contain select-none pointer-events-none"
                   />
-                  <span className="font-serif text-base font-bold tracking-wide text-[#073C35]">
-                    PRAHA LUXE
-                  </span>
                 </div>
 
                 <Button
                   variant="ghost"
                   size="icon-sm"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-[#073C35] hover:bg-[#073C35]/8 rounded-lg"
+                  className="text-[#E8C77B] hover:bg-[#C9A87C]/10 rounded-lg"
                 >
                   <X className="h-5 w-5" />
                 </Button>
               </div>
 
-              {/* Navigation Links (Includes all items + Add Product) */}
-              <div className="p-4 space-y-1">
+              {/* DRAWER NAVIGATION */}
+              <div className="p-4 space-y-1.5">
                 {drawerNavItems.map((item) => {
                   const active = isNavActive(item.href, item.exact);
                   const Icon = item.icon;
+
                   return (
                     <Link
                       key={item.href}
                       href={item.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all ${
+                      className={`flex items-center gap-3 px-3 py-3 rounded-xl border transition-all ${
                         active
-                          ? "bg-[#073C35] text-white font-semibold shadow-xs"
-                          : "text-[#30251F]/80 hover:bg-[#073C35]/8 hover:text-[#073C35]"
+                          ? "bg-[#C9A87C]/15 text-[#E8C77B] border-[#C9A87C]/50 font-semibold"
+                          : "border-transparent text-[#F2E8D5] hover:bg-[#C9A87C]/10 hover:text-[#E8C77B]"
                       }`}
                     >
-                      <Icon className={`h-4 w-4 ${active ? "text-white" : "text-[#073C35]"}`} />
+                      <Icon
+                        className={`h-4 w-4 ${
+                          active ? "text-[#E8C77B]" : "text-[#C9A87C]"
+                        }`}
+                      />
                       <span className="text-sm">{item.label}</span>
                     </Link>
                   );
                 })}
 
-                <div className="pt-3 border-t border-[#D5CCBB] mt-3 space-y-1">
+                {/* EXTERNAL LINKS */}
+                <div className="pt-3 border-t border-[#C9A87C]/25 mt-3 space-y-1.5">
                   <Link
                     href={storefrontHref}
                     onClick={(e) => {
                       setMobileMenuOpen(false);
                       handleStorefrontClick(e);
                     }}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#073C35] hover:bg-[#073C35]/8 cursor-pointer"
+                    className="flex items-center justify-between px-3 py-3 rounded-xl text-sm font-medium text-[#E8C77B] hover:bg-[#C9A87C]/10"
                   >
                     <div className="flex items-center gap-3">
                       <Store className="h-4 w-4" />
@@ -318,7 +373,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                       href="https://books.zoho.in"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#30251F]/80 hover:bg-[#073C35]/8"
+                      className="flex items-center justify-between px-3 py-3 rounded-xl text-sm font-medium text-[#F2E8D5] hover:bg-[#C9A87C]/10"
                     >
                       <span>Open Zoho Books</span>
                       <ExternalLink className="h-3.5 w-3.5 opacity-60" />
@@ -328,10 +383,10 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               </div>
             </div>
 
-            {/* Drawer Footer with Admin Email & Sign Out */}
-            <div className="p-4 border-t border-[#D5CCBB] space-y-3 bg-[#FFFCF5]/80">
-              <div className="flex items-center gap-2 text-xs text-[#30251F]/80 font-mono bg-[#073C35]/8 border border-[#073C35]/15 px-3 py-2 rounded-xl">
-                <User className="h-4 w-4 text-[#073C35] shrink-0" />
+            {/* DRAWER FOOTER */}
+            <div className="p-4 border-t border-[#C9A87C]/25 space-y-3 bg-[#120B05]/80">
+              <div className="flex items-center gap-2 text-xs text-[#F2E8D5] font-mono bg-[#22180F] border border-[#C9A87C]/35 px-3 py-2.5 rounded-xl">
+                <User className="h-4 w-4 text-[#E8C77B] shrink-0" />
                 <span className="truncate">{adminEmail}</span>
               </div>
 
@@ -339,7 +394,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 <Button
                   type="submit"
                   variant="outline"
-                  className="w-full justify-center text-xs text-red-700 border-red-200 hover:bg-red-50 hover:border-red-300 gap-2 py-2"
+                  className="w-full justify-center text-xs text-[#E8C77B] border-[#C9A87C]/45 bg-[#22180F] hover:bg-[#C9A87C]/10 hover:border-[#E8C77B] gap-2 py-2"
                 >
                   <LogOut className="h-4 w-4" />
                   <span>Sign Out of Console</span>

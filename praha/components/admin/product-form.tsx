@@ -485,19 +485,19 @@ export function ProductForm({
   return (
     <form onSubmit={handleSubmit} autoComplete="off" className="space-y-6 max-w-4xl mx-auto pb-16">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D5CCBB]/80 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#806638]/50 pb-5">
         <div className="flex items-center gap-3">
           <Link
             href="/admin"
-            className={buttonVariants({ variant: "outline", size: "sm", className: "h-9 w-9 p-0 rounded-xl border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#073C35]/8 text-[#073C35]" })}
+            className={buttonVariants({ variant: "outline", size: "sm", className: "h-9 w-9 p-0 rounded-xl border-[#806638]/60 bg-[#1D1D1D] hover:bg-[#29251D] hover:border-[#D6B56D] text-[#D6B56D]" })}
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#073C35]">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#D6B56D]">
               {isEditing ? `Edit: ${initialData?.name ?? "Product"}` : "Add New Saree"}
             </h1>
-            <p className="text-xs sm:text-sm text-[#6B5A4A] mt-0.5 font-sans">
+            <p className="text-xs sm:text-sm text-[#B8B0A0] mt-0.5 font-sans">
               Manage product details, pricing, stock ledger, and media gallery
             </p>
           </div>
@@ -506,11 +506,11 @@ export function ProductForm({
         <div className="flex items-center gap-2">
           <Link
             href="/admin"
-            className={buttonVariants({ variant: "outline", size: "sm", className: "text-xs border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#073C35]/8 text-[#30251F] rounded-xl" })}
+            className={buttonVariants({ variant: "outline", size: "sm", className: "text-xs border-[#806638]/60 bg-[#1D1D1D] hover:bg-[#29251D] hover:text-[#E3C477] text-[#D8CFBD] rounded-xl" })}
           >
             Cancel
           </Link>
-          <Button type="submit" disabled={isPending} className="gap-2 text-xs shadow-xs bg-[#073C35] hover:bg-[#0a4d44] text-[#FFFCF5] font-semibold rounded-xl cursor-pointer">
+          <Button type="submit" disabled={isPending} className="gap-2 text-xs shadow-xs bg-[#D6B56D] hover:bg-[#E3C477] text-[#111111] font-semibold rounded-xl cursor-pointer border border-[#D6B56D]">
             {isPending ? (
               <>
                 <Spinner className="h-3.5 w-3.5" />
@@ -532,68 +532,69 @@ export function ProductForm({
         onValueChange={(val) => setActiveTab(val as "details" | "media" | "tags")}
         className="w-full space-y-6"
       >
-        <TabsList className="grid grid-cols-3 w-full h-12 bg-[#FFFCF5] border border-[#D5CCBB] p-1 rounded-2xl shadow-2xs">
-          <TabsTrigger value="details" className="text-xs gap-1.5 data-[state=active]:bg-[#073C35] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">1</span>
+        <TabsList className="grid grid-cols-3 w-full h-12 bg-[#171717] border border-[#806638]/50 p-1 rounded-2xl shadow-2xs">
+          <TabsTrigger value="details" className="text-xs gap-1.5 data-[state=active]:bg-[#D6B56D] data-[state=active]:text-[#111111] data-[state=active]:shadow-xs rounded-xl font-semibold text-[#B8B0A0] hover:text-[#E3C477] transition-all">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold bg-[#D6B56D] text-[#111111]">1</span>
             <span className="truncate">Details</span>
           </TabsTrigger>
-          <TabsTrigger value="media" className="text-xs gap-1.5 data-[state=active]:bg-[#073C35] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">2</span>
+          <TabsTrigger value="media" className="text-xs gap-1.5 data-[state=active]:bg-[#D6B56D] data-[state=active]:text-[#111111] data-[state=active]:shadow-xs rounded-xl font-semibold text-[#B8B0A0] hover:text-[#E3C477] transition-all">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold bg-[#D6B56D] text-[#111111]">2</span>
             <span className="truncate">Media ({totalPhotosCount + (imagePreview ? 1 : 0)})</span>
           </TabsTrigger>
-          <TabsTrigger value="tags" className="text-xs gap-1.5 data-[state=active]:bg-[#073C35] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#073C35]/15 data-[state=active]:bg-white/20 text-[#073C35] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">3</span>
+          <TabsTrigger value="tags" className="text-xs gap-1.5 data-[state=active]:bg-[#D6B56D] data-[state=active]:text-[#111111] data-[state=active]:shadow-xs rounded-xl font-semibold text-[#B8B0A0] hover:text-[#E3C477] transition-all">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold bg-[#D6B56D] text-[#111111]">3</span>
             <span className="truncate">Tags ({tags.length})</span>
           </TabsTrigger>
         </TabsList>
 
         {/* TAB 1: DETAILS */}
         <TabsContent value="details" className="space-y-6">
-          <Card className="shadow-[0_4px_20px_rgba(7,60,53,0.04)] border-[#D5CCBB] bg-[#FFFCF5] rounded-2xl overflow-hidden">
-            <CardHeader className="pb-3">
+          <Card className="shadow-[0_4px_20px_rgba(0,0,0,0.25)] border border-[#806638]/50 bg-[#1D1D1D] rounded-2xl overflow-hidden">
+            <CardHeader className="pb-3 bg-[#171717]">
               <CardTitle className="text-base font-semibold">General Information</CardTitle>
               <CardDescription>Primary identification, weave name, category, and pricing.</CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 bg-[#1D1D1D]">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field>
-                  <FieldLabel htmlFor="sku">SKU Code *</FieldLabel>
+                  <FieldLabel htmlFor="sku" className="text-[#E3C477] font-semibold">SKU Code *</FieldLabel>
                   <Input
                     id="sku"
                     required
                     value={sku}
                     onChange={(e) => handleSkuChange(e.target.value)}
                     placeholder="e.g. SC-001"
-                    className="font-mono text-sm uppercase"
+                    className="font-mono text-sm uppercase bg-[#171717] text-[#F5EAD2] placeholder:text-[#8F887B] border-[#806638]/60 focus-visible:ring-[#D6B56D]"
                     disabled={isPending || isEditing}
                   />
-                  <FieldDescription>Unique inventory code (letters, numbers, hyphens)</FieldDescription>
+                  <FieldDescription className="text-[#918B80] text-xs">Unique inventory code (letters, numbers, hyphens)</FieldDescription>
                 </Field>
 
                 <Field>
-                  <FieldLabel htmlFor="name">Product Title *</FieldLabel>
+                  <FieldLabel htmlFor="name" className="text-[#E3C477] font-semibold">Product Title *</FieldLabel>
                   <Input
                     id="name"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Peacock Blue Handwoven Silk Cotton Saree"
+                    className="bg-[#171717] text-[#F5EAD2] placeholder:text-[#8F887B] border-[#806638]/60 focus-visible:ring-[#D6B56D]"
                     disabled={isPending}
                   />
-                  <FieldDescription>Displayed across storefront banners and catalog cards</FieldDescription>
+                  <FieldDescription className="text-[#918B80] text-xs">Displayed across storefront banners and catalog cards</FieldDescription>
                 </Field>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field>
-                  <FieldLabel htmlFor="category">Weave Category</FieldLabel>
+                  <FieldLabel htmlFor="category" className="text-[#E3C477] font-semibold">Weave Category</FieldLabel>
                   <div className="flex items-center gap-2">
                     <select
                       id="category"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
                       disabled={isPending}
-                      className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                      className="flex h-9 w-full rounded-md border border-[#806638]/60 bg-[#171717] text-[#F5EAD2] px-3 py-1 text-sm shadow-xs placeholder:text-[#8F887B] focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-[#D6B56D] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       <option value="">-- Select Weave Category --</option>
                       {availableCategories.map((cat) => (
@@ -611,11 +612,11 @@ export function ProductForm({
                       <FolderPlus className="h-4 w-4" />
                     </Link>
                   </div>
-                  <FieldDescription>Assign this saree to a collection category</FieldDescription>
+                  <FieldDescription className="text-[#918B80] text-xs">Assign this saree to a collection category</FieldDescription>
                 </Field>
 
                 <Field>
-                  <FieldLabel>Store Visibility</FieldLabel>
+                  <FieldLabel className="text-[#E3C477] font-semibold">Store Visibility</FieldLabel>
                   <div className="flex items-center gap-2 pt-1">
                     <button
                       type="button"
@@ -644,7 +645,7 @@ export function ProductForm({
               {/* Price, Cost Price, Preferred Vendor & Stock Grid */}
               <div className={`grid grid-cols-1 sm:grid-cols-2 ${hideCostPriceAndVendor ? "lg:grid-cols-2" : "lg:grid-cols-4"} gap-4 pt-2`}>
                 <Field>
-                  <FieldLabel htmlFor="price">Selling Price (INR) *</FieldLabel>
+                  <FieldLabel htmlFor="price" className="text-[#E3C477] font-semibold">Selling Price (INR) *</FieldLabel>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm font-semibold">
                       ₹
@@ -658,17 +659,17 @@ export function ProductForm({
                       value={price}
                       onChange={(e) => setPrice(e.target.value)}
                       placeholder="3850"
-                      className="pl-7 font-mono text-sm"
+                      className="bg-[#171717] text-[#F5EAD2] placeholder:text-[#8F887B] border-[#806638]/60 focus-visible:ring-[#D6B56D]"
                       disabled={isPending}
                     />
                   </div>
-                  <FieldDescription>Customer retail price (incl. GST)</FieldDescription>
+                  <FieldDescription className="text-[#918B80] text-xs">Customer retail price (incl. GST)</FieldDescription>
                 </Field>
 
                 {!hideCostPriceAndVendor && (
                   <>
                     <Field>
-                      <FieldLabel htmlFor="costPrice">Cost Price (INR)</FieldLabel>
+                      <FieldLabel htmlFor="costPrice" className="text-[#E3C477] font-semibold">Cost Price (INR)</FieldLabel>
                       <div className="relative">
                         <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm font-semibold">
                           ₹
@@ -681,21 +682,21 @@ export function ProductForm({
                           value={costPrice}
                           onChange={(e) => setCostPrice(e.target.value)}
                           placeholder="2600"
-                          className="pl-7 font-mono text-sm"
+                          className="bg-[#171717] text-[#F5EAD2] placeholder:text-[#8F887B] border-[#806638]/60 focus-visible:ring-[#D6B56D]"
                           disabled={isPending}
                         />
                       </div>
-                      <FieldDescription>Internal cost for margin tracking</FieldDescription>
+                      <FieldDescription className="text-[#918B80] text-xs">Internal cost for margin tracking</FieldDescription>
                     </Field>
 
                     <Field>
-                      <FieldLabel htmlFor="vendorId">Preferred Vendor</FieldLabel>
+                      <FieldLabel htmlFor="vendorId" className="text-[#E3C477] font-semibold">Preferred Vendor</FieldLabel>
                       <select
                         id="vendorId"
                         value={vendorId}
                         onChange={(e) => setVendorId(e.target.value)}
                         disabled={isPending}
-                        className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-xs transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex h-9 w-full rounded-md border border-[#806638]/60 bg-[#171717] text-[#F5EAD2] px-3 py-1 text-sm shadow-xs placeholder:text-[#8F887B] focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-[#D6B56D] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <option value="">-- None (Optional) --</option>
                         {availableVendors.map((v) => (
@@ -704,13 +705,13 @@ export function ProductForm({
                           </option>
                         ))}
                       </select>
-                      <FieldDescription>Zoho Books supplier (optional)</FieldDescription>
+                      <FieldDescription className="text-[#918B80] text-xs">Zoho Books supplier (optional)</FieldDescription>
                     </Field>
                   </>
                 )}
 
                 <Field>
-                  <FieldLabel htmlFor="stock">Available Stock *</FieldLabel>
+                  <FieldLabel htmlFor="stock" className="text-[#E3C477] font-semibold">Available Stock *</FieldLabel>
                   <Input
                     id="stock"
                     type="number"
@@ -720,15 +721,17 @@ export function ProductForm({
                     value={stock}
                     onChange={(e) => setStock(e.target.value)}
                     placeholder="8"
-                    className="font-mono text-sm"
+                    className="bg-[#171717] text-[#F5EAD2] placeholder:text-[#8F887B] border-[#806638]/60 focus-visible:ring-[#D6B56D]"
                     disabled={isPending}
                   />
-                  <FieldDescription>Available units in stock</FieldDescription>
+                  <FieldDescription className="text-[#918B80] text-xs">Available units in stock</FieldDescription>
                 </Field>
               </div>
 
               <Field>
-                <FieldLabel htmlFor="description">Product Description</FieldLabel>
+                <FieldLabel htmlFor="sku" className="text-[#E3C477] font-semibold">
+  SKU Code *
+</FieldLabel>
                 <Textarea
                   id="description"
                   rows={4}
@@ -736,11 +739,12 @@ export function ProductForm({
                   onChange={(e) => setDescription(e.target.value)}
                   disabled={isPending}
                   placeholder="Describe the weave, fabric purity, zari details, pallu design, length, blouse piece, and care instructions..."
+                  className="font-mono text-sm uppercase bg-[#171717] text-[#F5EAD2] placeholder:text-[#8F887B] border-[#806638]/60 focus-visible:ring-[#D6B56D]"
                 />
               </Field>
 
               {/* Stepper Navigation */}
-              <div className="flex justify-end pt-4 border-t border-border/60">
+              <div className="flex justify-end pt-4 border-t border-[#806638]/40">
                 <Button
                   type="button"
                   onClick={() => setActiveTab("media")}
@@ -758,7 +762,7 @@ export function ProductForm({
         <TabsContent value="media" className="space-y-6">
           {/* Primary Photo */}
           <Card className="shadow-xs border-border/70">
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-3 bg-[#171717]">
               <CardTitle className="text-base font-semibold">Primary Product Photo</CardTitle>
               <CardDescription>
                 Main catalog showcase image displayed across the storefront.
@@ -887,7 +891,7 @@ export function ProductForm({
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 bg-[#1D1D1D]">
               {totalPhotosCount === 0 ? (
                 <div
                   onDragOver={(e) => {
@@ -994,13 +998,13 @@ export function ProductForm({
         {/* TAB 3: MERCHANDISING & DISPLAY TAGS */}
         <TabsContent value="tags" className="space-y-6">
           <Card className="shadow-xs border-border/70">
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-3 bg-[#171717]">
               <CardTitle className="text-base font-semibold">Display Tags</CardTitle>
               <CardDescription>
                 Tag products for homepage spotlights, new arrivals section, and curated collections.
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 bg-[#1D1D1D]">
               <div className="flex flex-wrap gap-2">
                 {COMMON_TAGS.map((tag) => {
                   const selected = tags.includes(tag);
@@ -1024,7 +1028,7 @@ export function ProductForm({
 
               {/* Custom Tag Input */}
               <div className="pt-2">
-                <FieldLabel className="text-xs">Add Custom Tag</FieldLabel>
+                <FieldLabel className="text-[#E3C477] font-semibold">Add Custom Tag</FieldLabel>
                 <div className="flex items-center gap-2 max-w-sm mt-1">
                   <Input
                     value={customTagInput}

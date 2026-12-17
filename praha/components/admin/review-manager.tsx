@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, useTransition } from "react";
@@ -68,16 +69,13 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
   // Filtered reviews
   const filteredReviews = useMemo(() => {
     return reviews.filter((r) => {
-      // 1. Status Filter
       if (statusFilter === "visible" && r.hidden) return false;
       if (statusFilter === "hidden" && !r.hidden) return false;
 
-      // 2. Rating Filter
       if (ratingFilter !== "all" && r.rating !== parseInt(ratingFilter, 10)) {
         return false;
       }
 
-      // 3. Search query
       if (search.trim()) {
         const q = search.trim().toLowerCase();
         const pInfo = productsMap[r.sku.toLowerCase()];
@@ -103,7 +101,6 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
   const handleToggle = (review: SerializedReviewItem) => {
     const nextHidden = !review.hidden;
 
-    // Optimistic UI update
     setReviews((prev) =>
       prev.map((r) => (r.id === review.id ? { ...r, hidden: nextHidden } : r)),
     );
@@ -117,7 +114,6 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
             : `Review made visible on storefront`,
         );
       } else {
-        // Rollback on failure
         setReviews((prev) =>
           prev.map((r) => (r.id === review.id ? { ...r, hidden: review.hidden } : r)),
         );
@@ -131,10 +127,10 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
       {/* Top Banner / Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#30251F]">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#E3C477]">
             Customer Reviews & Moderation
           </h1>
-          <p className="text-xs sm:text-sm text-[#786960] mt-1">
+          <p className="text-xs sm:text-sm text-[#B8B0A0] mt-1">
             All reviews are stored in Cloudflare R2 and visible by default. You can hide inappropriate or unverified reviews from the storefront at any time.
           </p>
         </div>
@@ -142,59 +138,59 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
 
       {/* KPI Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <Card className="border border-[#D5CCBB]/80 bg-white shadow-xs">
+        <Card className="group transform-gpu [transform-style:preserve-3d] shadow-[0_4px_20px_rgba(0,0,0,0.25)] border border-[#806638]/50 bg-[#1D1D1D] rounded-2xl transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:[transform:perspective(1000px)_rotateX(3deg)_rotateY(-2deg)_translateY(-6px)] hover:border-[#D6B56D]/80 hover:shadow-[0_16px_35px_rgba(214,181,109,0.16)] motion-reduce:transform-none motion-reduce:transition-none">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-medium text-[#786960]">Total Reviews</CardTitle>
-            <MessageSquare className="h-4 w-4 text-[#073C35]" />
+            <CardTitle className="text-xs font-medium text-[#B8B0A0]">Total Reviews</CardTitle>
+            <MessageSquare className="h-4 w-4 text-[#E3C477] transition-all duration-300 group-hover:scale-125 group-hover:-translate-y-1 group-hover:drop-shadow-[0_0_7px_rgba(214,181,109,0.65)]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#30251F]">{totalCount}</div>
-            <p className="text-[11px] text-[#786960] mt-0.5">Across all catalog sarees</p>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#F5EAD2]">{totalCount}</div>
+            <p className="text-[11px] text-[#918B80] mt-0.5">Across all catalog sarees</p>
           </CardContent>
         </Card>
 
-        <Card className="border border-[#D5CCBB]/80 bg-white shadow-xs">
+        <Card className="group transform-gpu [transform-style:preserve-3d] shadow-[0_4px_20px_rgba(0,0,0,0.25)] border border-[#806638]/50 bg-[#1D1D1D] rounded-2xl transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:[transform:perspective(1000px)_rotateX(3deg)_rotateY(-2deg)_translateY(-6px)] hover:border-[#D6B56D]/80 hover:shadow-[0_16px_35px_rgba(214,181,109,0.16)] motion-reduce:transform-none motion-reduce:transition-none">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-medium text-emerald-800">Publicly Visible</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+            <CardTitle className="text-xs font-medium text-[#E3C477]">Publicly Visible</CardTitle>
+            <CheckCircle2 className="h-4 w-4 text-[#D6B56D] transition-all duration-300 group-hover:scale-125 group-hover:-translate-y-1 group-hover:drop-shadow-[0_0_7px_rgba(214,181,109,0.65)]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-emerald-700">{visibleCount}</div>
-            <p className="text-[11px] text-emerald-600/80 mt-0.5">Live on customer product pages</p>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#E3C477]">{visibleCount}</div>
+            <p className="text-[11px] text-[#B8B0A0] mt-0.5">Live on customer product pages</p>
           </CardContent>
         </Card>
 
-        <Card className="border border-[#D5CCBB]/80 bg-white shadow-xs">
+        <Card className="group transform-gpu [transform-style:preserve-3d] shadow-[0_4px_20px_rgba(0,0,0,0.25)] border border-[#806638]/50 bg-[#1D1D1D] rounded-2xl transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:[transform:perspective(1000px)_rotateX(3deg)_rotateY(-2deg)_translateY(-6px)] hover:border-[#D6B56D]/80 hover:shadow-[0_16px_35px_rgba(214,181,109,0.16)] motion-reduce:transform-none motion-reduce:transition-none">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-medium text-amber-800">Hidden Reviews</CardTitle>
-            <EyeOff className="h-4 w-4 text-amber-600" />
+            <CardTitle className="text-xs font-medium text-[#D6B56D]">Hidden Reviews</CardTitle>
+            <EyeOff className="h-4 w-4 text-[#B89A65] transition-all duration-300 group-hover:scale-125 group-hover:-translate-y-1 group-hover:drop-shadow-[0_0_7px_rgba(214,181,109,0.65)]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-amber-700">{hiddenCount}</div>
-            <p className="text-[11px] text-amber-600/80 mt-0.5">Hidden by store admin</p>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#D6B56D]">{hiddenCount}</div>
+            <p className="text-[11px] text-[#B8B0A0] mt-0.5">Hidden by store admin</p>
           </CardContent>
         </Card>
 
-        <Card className="border border-[#D5CCBB]/80 bg-white shadow-xs">
+        <Card className="group transform-gpu [transform-style:preserve-3d] shadow-[0_4px_20px_rgba(0,0,0,0.25)] border border-[#806638]/50 bg-[#1D1D1D] rounded-2xl transition-all duration-300 ease-out hover:-translate-y-2 hover:scale-[1.02] hover:[transform:perspective(1000px)_rotateX(3deg)_rotateY(-2deg)_translateY(-6px)] hover:border-[#D6B56D]/80 hover:shadow-[0_16px_35px_rgba(214,181,109,0.16)] motion-reduce:transform-none motion-reduce:transition-none">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-medium text-[#786960]">Average Rating</CardTitle>
-            <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+            <CardTitle className="text-xs font-medium text-[#B8B0A0]">Average Rating</CardTitle>
+            <Star className="h-4 w-4 fill-[#D6B56D] text-[#D6B56D] transition-all duration-300 group-hover:scale-125 group-hover:-translate-y-1 group-hover:drop-shadow-[0_0_7px_rgba(214,181,109,0.65)]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#30251F]">
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#F5EAD2]">
               {averageRating > 0 ? averageRating.toFixed(1) : "—"}
             </div>
-            <p className="text-[11px] text-[#786960] mt-0.5">Calculated from visible reviews</p>
+            <p className="text-[11px] text-[#918B80] mt-0.5">Calculated from visible reviews</p>
           </CardContent>
         </Card>
       </div>
 
       {/* Filter and Search Bar */}
-      <Card className="border border-[#D5CCBB]/80 bg-[#FFFCF7] p-3 sm:p-4 space-y-3 shadow-xs">
+      <Card className="border border-[#806638]/50 bg-[#1D1D1D] p-3 sm:p-4 space-y-3 shadow-xs">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
           {/* Search Box */}
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#786960]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#B8B0A0]" />
             <input
               type="text"
               value={search}
@@ -203,7 +199,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 setCurrentPage(1);
               }}
               placeholder="Search by customer name, comment, or SKU..."
-              className="w-full pl-9 pr-8 py-2 text-xs bg-white border border-[#D5CCBB] rounded-xl text-[#30251F] placeholder:text-[#786960]/60 focus:outline-none focus:ring-2 focus:ring-[#073C35]/20 focus:border-[#073C35]"
+              className="w-full pl-9 pr-8 py-2 text-xs bg-[#171717] border border-[#806638]/60 rounded-xl text-[#F5EAD2] placeholder:text-[#8F887B] focus:outline-none focus:ring-2 focus:ring-[#D6B56D]/30 focus:border-[#D6B56D]"
             />
             {search && (
               <button
@@ -212,7 +208,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                   setSearch("");
                   setCurrentPage(1);
                 }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#B8B0A0] hover:text-[#E3C477]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -222,7 +218,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
           {/* Filter Controls */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Status Pills */}
-            <div className="inline-flex rounded-xl bg-white border border-[#D5CCBB] p-0.5 text-xs font-medium">
+            <div className="inline-flex rounded-xl bg-[#171717] border border-[#806638]/60 p-0.5 text-xs font-medium">
               <button
                 type="button"
                 onClick={() => {
@@ -231,8 +227,8 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 }}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   statusFilter === "all"
-                    ? "bg-[#073C35] text-white font-semibold"
-                    : "text-[#786960] hover:text-[#073C35]"
+                    ? "bg-[#D6B56D] text-[#111111] font-semibold"
+                    : "text-[#B8B0A0] hover:text-[#E3C477]"
                 }`}
               >
                 All ({totalCount})
@@ -245,8 +241,8 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 }}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   statusFilter === "visible"
-                    ? "bg-emerald-700 text-white font-semibold"
-                    : "text-[#786960] hover:text-emerald-700"
+                    ? "bg-[#D6B56D] text-[#111111] font-semibold"
+                    : "text-[#B8B0A0] hover:text-[#E3C477]"
                 }`}
               >
                 Visible ({visibleCount})
@@ -259,8 +255,8 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 }}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   statusFilter === "hidden"
-                    ? "bg-amber-700 text-white font-semibold"
-                    : "text-[#786960] hover:text-amber-700"
+                    ? "bg-[#D6B56D] text-[#111111] font-semibold"
+                    : "text-[#B8B0A0] hover:text-[#E3C477]"
                 }`}
               >
                 Hidden ({hiddenCount})
@@ -274,7 +270,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 setRatingFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="text-xs bg-white border border-[#D5CCBB] text-[#30251F] rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#073C35]/20 font-medium"
+              className="text-xs bg-[#171717] border border-[#806638]/60 text-[#F5EAD2] rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#D6B56D]/30 font-medium"
             >
               <option value="all">All Star Ratings</option>
               <option value="5">5 Stars only</option>
@@ -289,12 +285,12 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
 
       {/* Reviews List */}
       {paginatedReviews.length === 0 ? (
-        <Card className="border border-[#D5CCBB]/80 bg-white p-12 text-center">
-          <div className="w-12 h-12 rounded-full bg-[#073C35]/10 text-[#073C35] flex items-center justify-center mx-auto mb-3">
-            <MessageSquare className="w-6 h-6 opacity-60" />
+        <Card className="border border-[#806638]/50 bg-[#1D1D1D] p-12 text-center">
+          <div className="w-12 h-12 rounded-full bg-[#D6B56D]/10 text-[#E3C477] flex items-center justify-center mx-auto mb-3">
+            <MessageSquare className="w-6 h-6 opacity-80" />
           </div>
-          <p className="font-serif text-base font-semibold text-[#30251F]">No reviews match your filters</p>
-          <p className="text-xs text-[#786960] mt-1 max-w-sm mx-auto">
+          <p className="font-serif text-base font-semibold text-[#E3C477]">No reviews match your filters</p>
+          <p className="text-xs text-[#B8B0A0] mt-1 max-w-sm mx-auto">
             {search || statusFilter !== "all" || ratingFilter !== "all"
               ? "Try adjusting your search terms or filter selection."
               : "When customers complete a purchase and submit feedback via their review invitation link, reviews will show here."}
@@ -309,10 +305,10 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
             return (
               <Card
                 key={r.id}
-                className={`border transition-all bg-white shadow-2xs ${
+                className={`border transition-all bg-[#1D1D1D] shadow-2xs ${
                   isHidden
-                    ? "border-amber-300/80 bg-amber-50/20"
-                    : "border-[#D5CCBB]/80 hover:border-[#073C35]/40"
+                    ? "border-[#B89A65]/60"
+                    : "border-[#806638]/50 hover:border-[#D6B56D]/80"
                 }`}
               >
                 <CardContent className="p-4 sm:p-5">
@@ -320,7 +316,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                     {/* Left: Product & Review details */}
                     <div className="flex gap-3 sm:gap-4 items-start min-w-0 flex-1">
                       {/* Product Thumbnail */}
-                      <div className="relative w-12 h-14 sm:w-14 sm:h-16 rounded-xl bg-[#FAF4EA] overflow-hidden shrink-0 border border-[#D5CCBB]">
+                      <div className="relative w-12 h-14 sm:w-14 sm:h-16 rounded-xl bg-[#171717] overflow-hidden shrink-0 border border-[#806638]/50">
                         {product?.imageUrl ? (
                           /* eslint-disable-next-line @next/next/no-img-element */
                           <img
@@ -329,8 +325,8 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                             className="w-full h-full object-cover object-top"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[#B0A292]">
-                            <Package className="w-5 h-5 text-[#7AA79D]" />
+                          <div className="w-full h-full flex items-center justify-center">
+                            <Package className="w-5 h-5 text-[#B8B0A0]" />
                           </div>
                         )}
                       </div>
@@ -343,36 +339,38 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                             <Link
                               href={`/products/${product.slug}`}
                               target="_blank"
-                              className="font-medium text-xs sm:text-sm text-[#073C35] hover:underline"
+                              className="font-medium text-xs sm:text-sm text-[#E3C477] hover:text-[#F5EAD2] hover:underline"
                             >
                               {product.name}
                             </Link>
                           ) : (
-                            <span className="font-medium text-xs sm:text-sm text-[#30251F]">{product?.name || r.sku}</span>
+                            <span className="font-medium text-xs sm:text-sm text-[#F5EAD2]">{product?.name || r.sku}</span>
                           )}
-                          <span className="text-[10px] font-mono text-[#786960] bg-[#073C35]/6 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-mono text-[#B8B0A0] bg-[#171717] border border-[#806638]/40 px-1.5 py-0.5 rounded">
                             SKU: {r.sku}
                           </span>
                         </div>
 
                         {/* Rating Stars + Customer Details */}
                         <div className="flex items-center gap-2 flex-wrap text-xs">
-                          <div className="flex items-center text-amber-400">
+                          <div className="flex items-center text-[#D6B56D]">
                             {[1, 2, 3, 4, 5].map((star) => (
                               <Star
                                 key={star}
                                 className={`w-3.5 h-3.5 ${
-                                  star <= r.rating ? "fill-amber-400 text-amber-400" : "text-neutral-200"
+                                  star <= r.rating
+                                    ? "fill-[#D6B56D] text-[#D6B56D]"
+                                    : "text-[#655F55]"
                                 }`}
                               />
                             ))}
                           </div>
-                          <span className="font-semibold text-[#30251F]">{r.authorName}</span>
-                          <span className="text-[10px] text-emerald-800 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200/60 inline-flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                          <span className="font-semibold text-[#F5EAD2]">{r.authorName}</span>
+                          <span className="text-[10px] text-[#E3C477] bg-[#D6B56D]/10 px-1.5 py-0.5 rounded border border-[#806638]/50 inline-flex items-center gap-1">
+                            <ShieldCheck className="w-3 h-3 text-[#D6B56D]" />
                             Verified
                           </span>
-                          <span className="text-[11px] text-[#786960]">
+                          <span className="text-[11px] text-[#B8B0A0]">
                             {new Date(r.createdAt).toLocaleDateString("en-IN", {
                               day: "numeric",
                               month: "short",
@@ -383,35 +381,35 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
 
                         {/* Review Title */}
                         {r.title && (
-                          <p className="font-serif font-semibold text-xs sm:text-sm text-[#30251F] pt-0.5">
+                          <p className="font-serif font-semibold text-xs sm:text-sm text-[#E3C477] pt-0.5">
                             {r.title}
                           </p>
                         )}
 
                         {/* Review Comment */}
-                        <p className="text-xs text-[#5C4D3C] leading-relaxed whitespace-pre-line bg-[#FAF8F5] p-2.5 rounded-xl border border-[#D5CCBB]/50">
+                        <p className="text-xs text-[#E5DED1] leading-relaxed whitespace-pre-line bg-[#171717] p-2.5 rounded-xl border border-[#806638]/40">
                           {r.comment}
                         </p>
                       </div>
                     </div>
 
                     {/* Right: Status badge & Toggle Button */}
-                    <div className="flex lg:flex-col items-center lg:items-end justify-between lg:justify-start gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-[#D5CCBB]/40">
+                    <div className="flex lg:flex-col items-center lg:items-end justify-between lg:justify-start gap-2.5 shrink-0 pt-2 lg:pt-0 border-t lg:border-t-0 border-[#806638]/40">
                       {/* Status Badge */}
                       {isHidden ? (
                         <Badge
                           variant="outline"
-                          className="text-[10px] px-2 py-0.5 bg-amber-50 text-amber-800 border-amber-300 font-medium inline-flex items-center gap-1"
+                          className="text-[10px] px-2 py-0.5 bg-[#B89A65]/10 text-[#D6B56D] border-[#B89A65]/60 font-medium inline-flex items-center gap-1"
                         >
-                          <EyeOff className="w-3 h-3 text-amber-600" />
+                          <EyeOff className="w-3 h-3 text-[#D6B56D]" />
                           <span>Hidden from Store</span>
                         </Badge>
                       ) : (
                         <Badge
                           variant="outline"
-                          className="text-[10px] px-2 py-0.5 bg-emerald-50 text-emerald-800 border-emerald-300 font-medium inline-flex items-center gap-1"
+                          className="text-[10px] px-2 py-0.5 bg-[#D6B56D]/10 text-[#E3C477] border-[#806638]/60 font-medium inline-flex items-center gap-1"
                         >
-                          <Eye className="w-3 h-3 text-emerald-600" />
+                          <Eye className="w-3 h-3 text-[#D6B56D]" />
                           <span>Visible on Store</span>
                         </Badge>
                       )}
@@ -425,8 +423,8 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                         onClick={() => handleToggle(r)}
                         className={`text-xs h-8 px-3 rounded-xl gap-1.5 font-medium transition-all cursor-pointer ${
                           isHidden
-                            ? "bg-[#073C35] hover:bg-[#073C35]/90 text-white"
-                            : "text-amber-800 border-amber-300 hover:bg-amber-50 hover:text-amber-900"
+                            ? "bg-[#D6B56D] hover:bg-[#E3C477] text-[#111111] border border-[#D6B56D]"
+                            : "text-[#E3C477] border border-[#806638]/70 bg-[#171717] hover:bg-[#D6B56D]/10 hover:text-[#F5EAD2]"
                         }`}
                       >
                         {isHidden ? (
@@ -450,13 +448,13 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
 
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className="flex items-center justify-between pt-3 px-1 text-xs text-[#786960]">
+            <div className="flex items-center justify-between pt-3 px-1 text-xs text-[#B8B0A0]">
               <div>
-                Showing <span className="font-semibold text-[#30251F]">{startIndex + 1}</span> to{" "}
-                <span className="font-semibold text-[#30251F]">
+                Showing <span className="font-semibold text-[#F5EAD2]">{startIndex + 1}</span> to{" "}
+                <span className="font-semibold text-[#F5EAD2]">
                   {Math.min(startIndex + pageSize, filteredReviews.length)}
                 </span>{" "}
-                of <span className="font-semibold text-[#30251F]">{filteredReviews.length}</span> reviews
+                of <span className="font-semibold text-[#F5EAD2]">{filteredReviews.length}</span> reviews
               </div>
 
               <div className="flex items-center gap-1.5">
@@ -465,13 +463,13 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                   size="sm"
                   disabled={safeCurrentPage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className="h-8 px-2.5 rounded-lg border-[#D5CCBB] text-[#30251F]"
+                  className="h-8 px-2.5 rounded-lg border-[#806638]/60 bg-[#171717] text-[#E3C477] hover:bg-[#D6B56D]/10 hover:text-[#F5EAD2]"
                 >
                   <ChevronLeft className="h-3.5 w-3.5 mr-1" />
                   <span>Prev</span>
                 </Button>
 
-                <span className="px-2 font-mono font-medium text-[#30251F]">
+                <span className="px-2 font-mono font-medium text-[#E3C477]">
                   {safeCurrentPage} / {totalPages}
                 </span>
 
@@ -480,7 +478,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                   size="sm"
                   disabled={safeCurrentPage >= totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-                  className="h-8 px-2.5 rounded-lg border-[#D5CCBB] text-[#30251F]"
+                  className="h-8 px-2.5 rounded-lg border-[#806638]/60 bg-[#171717] text-[#E3C477] hover:bg-[#D6B56D]/10 hover:text-[#F5EAD2]"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-3.5 w-3.5 ml-1" />
@@ -493,4 +491,3 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
     </div>
   );
 }
-

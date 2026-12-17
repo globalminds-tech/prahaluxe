@@ -989,439 +989,506 @@ export function OfferManager({
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-16">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D5CCBB]/80 pb-5">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#073C35]">
-              Offers & Banners
-            </h1>
-            <span className="text-[10px] uppercase tracking-wider font-mono bg-[#073C35]/10 text-[#073C35] border border-[#073C35]/25 font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
-              {activeCampaigns.length} Active Offers
-            </span>
-          </div>
-          <p className="text-sm text-[#6B5A4A] mt-1 font-sans">
-            Manage homepage visual hero banners, image focal positions, and promotional discount campaigns.
-          </p>
-        </div>
+      
+<div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#806638]/50 pb-5">
+  <div>
+    <div className="flex items-center gap-2.5">
+      <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#D6B56D]">
+        Offers & Banners
+      </h1>
+      <span className="text-[10px] uppercase tracking-wider font-mono bg-[#29251D] text-[#E3C477] border border-[#806638]/60 font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
+        {activeCampaigns.length} Active Offers
+      </span>
+    </div>
+    <p className="text-sm text-[#B8B0A0] mt-1 font-sans">
+      Manage homepage visual hero banners, image focal positions, and promotional discount campaigns.
+    </p>
+  </div>
 
-        <div className="flex items-center gap-2.5">
-          {activeTab === "banners" ? (
-            <>
+  <div className="flex items-center gap-2.5">
+    {activeTab === "banners" ? (
+      <>
+        <Button
+          onClick={openHeroDialog}
+          className="gap-2 shadow-xs bg-[#D6B56D] hover:bg-[#E3C477] text-[#111111] rounded-xl font-semibold cursor-pointer border border-[#D6B56D]"
+        >
+          <Sliders className="h-4 w-4" />
+          <span>Adjust Initial Banner</span>
+        </Button>
+        <Button
+          onClick={handleResetHeroBanner}
+          variant="outline"
+          className="gap-1.5 shadow-2xs border-[#806638]/60 bg-[#1D1D1D] text-[#D8CFBD] hover:bg-[#29251D] hover:text-[#E3C477] rounded-xl font-medium cursor-pointer"
+          title="Reset to default Praha Luxe banner"
+          disabled={isPending}
+        >
+          <RotateCcw className="h-4 w-4" />
+          <span className="hidden sm:inline">Reset Default</span>
+        </Button>
+      </>
+    ) : (
+      <Button
+        onClick={openCreateDialog}
+        className="gap-2 shadow-xs bg-[#D6B56D] hover:bg-[#E3C477] text-[#111111] rounded-xl font-semibold cursor-pointer border border-[#D6B56D]"
+      >
+        <Plus className="h-4 w-4" />
+        <span>New Offer Campaign</span>
+      </Button>
+    )}
+  </div>
+</div>
+
+
+      {/* Segmented Pill Navigation Tabs */}
+      
+<div className="flex flex-wrap items-center gap-2 bg-[#171717] p-1.5 rounded-2xl border border-[#806638]/50 w-fit shadow-[0_3px_12px_rgba(0,0,0,0.25)]">
+  <button
+    type="button"
+    onClick={() => setActiveTab("banners")}
+    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+      activeTab === "banners"
+        ? "bg-[#D6B56D] text-[#111111] shadow-xs border border-[#E3C477]"
+        : "bg-transparent text-[#B8B0A0] border border-transparent hover:text-[#E3C477] hover:bg-[#29251D]"
+    }`}
+  >
+    <ImageIcon className={`h-4 w-4 ${activeTab === "banners" ? "text-[#111111]" : "text-[#D6B56D]"}`} />
+    <span>Homepage Banners & Carousel</span>
+    <Badge
+      variant="outline"
+      className={`text-[10px] px-1.5 py-0 font-mono ml-0.5 ${
+        activeTab === "banners"
+          ? "bg-[#111111]/10 text-[#111111] border-[#111111]/20"
+          : "bg-[#29251D] text-[#E3C477] border-[#806638]/50"
+      }`}
+    >
+      {carouselSlides.length}
+    </Badge>
+  </button>
+
+  <button
+    type="button"
+    onClick={() => setActiveTab("offers")}
+    className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${
+      activeTab === "offers"
+        ? "bg-[#D6B56D] text-[#111111] shadow-xs border border-[#E3C477]"
+        : "bg-transparent text-[#B8B0A0] border border-transparent hover:text-[#E3C477] hover:bg-[#29251D]"
+    }`}
+  >
+    <Tag className={`h-4 w-4 ${activeTab === "offers" ? "text-[#111111]" : "text-[#D6B56D]"}`} />
+    <span>Promotional Offers & Discounts</span>
+    <Badge
+      variant="outline"
+      className={`text-[10px] px-1.5 py-0 font-mono ml-0.5 ${
+        activeTab === "offers"
+          ? "bg-[#111111]/10 text-[#111111] border-[#111111]/20"
+          : "bg-[#29251D] text-[#E3C477] border-[#806638]/50"
+      }`}
+    >
+      {campaignList.length}
+    </Badge>
+  </button>
+</div>
+
+
+      
+{/* TAB 1: BANNERS & CAROUSEL */}
+{activeTab === "banners" && (
+  <div className="space-y-6 animate-in fade-in-50 duration-200">
+    {/* SECTION 1: INITIAL HOMEPAGE HERO BANNER CARD */}
+    <Card className="border border-[#806638]/50 bg-[#1D1D1D] shadow-[0_4px_24px_rgba(0,0,0,0.35)] rounded-2xl overflow-hidden">
+      <CardHeader className="p-5 pb-3 border-b border-[#806638]/40 bg-[#171717]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <CardTitle className="font-serif text-xl flex items-center gap-2.5 text-[#D6B56D]">
+              <Tag className="h-5 w-5 text-[#D6B56D]" />
+              <span>Flagship Homepage Hero Banner</span>
+              <Badge
+                variant="outline"
+                className={`text-[10px] px-2 py-0 ml-1 ${
+                  heroBanner.active
+                    ? "bg-[#29251D] text-[#E3C477] border-[#806638]/70"
+                    : "bg-[#252525] text-[#B8B0A0] border-[#55504A]"
+                }`}
+              >
+                {heroBanner.active ? "Active on Homepage" : "Paused"}
+              </Badge>
+            </CardTitle>
+            <CardDescription className="text-xs text-[#B8B0A0] mt-1">
+              This is the primary initial banner customers see at the top of your homepage. You can upload any image to Cloudflare R2 and adjust its focal position coordinates.
+            </CardDescription>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={openHeroDialog}
+              className="gap-1.5 text-xs shadow-xs border-[#806638]/60 bg-[#1D1D1D] text-[#E3C477] hover:bg-[#29251D] hover:text-[#F1D99B]"
+            >
+              <Sliders className="h-3.5 w-3.5 text-[#D6B56D]" />
+              <span>Adjust Image & Position</span>
+            </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={handleToggleHeroActive}
+              className={`h-8 w-8 border-[#806638]/50 bg-[#171717] ${
+                heroBanner.active
+                  ? "text-[#E3C477] hover:text-[#F1D99B] hover:bg-[#29251D]"
+                  : "text-[#B8B0A0] hover:text-[#E3C477] hover:bg-[#29251D]"
+              }`}
+              title={heroBanner.active ? "Pause initial banner" : "Activate initial banner"}
+              disabled={isPending}
+            >
+              <Power className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent className="p-5 bg-[#1D1D1D]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          {/* Live Visual Card */}
+          <div className="lg:col-span-7">
+            <div
+              className="relative rounded-2xl overflow-hidden border border-[#806638]/50 shadow-lg bg-neutral-950 aspect-[21/9] sm:aspect-[24/9] group cursor-pointer"
+              onClick={openHeroDialog}
+              title="Click to edit banner image & adjust position"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={heroBanner.imageUrl || "/nivi-hero-banner-v2.jpg"}
+                alt={heroBanner.title || "Initial Hero Banner"}
+                className="w-full h-full object-cover brightness-[0.92] transition-transform duration-500 group-hover:scale-[1.02]"
+                style={{
+                  objectPosition:
+                    heroBanner.objectPosition ||
+                    `${heroBanner.imagePositionX ?? 85}% ${heroBanner.imagePositionY ?? 15}%`,
+                }}
+              />
+
+              {heroBanner.showOverlay !== false && (
+                <>
+                  <div
+                    className={`absolute inset-0 ${
+                      heroBanner.textPosition === "right"
+                        ? "bg-gradient-to-l from-black/85 via-black/50 to-transparent right-0 left-auto w-[65%]"
+                        : heroBanner.textPosition === "center"
+                          ? "bg-black/45"
+                          : "bg-gradient-to-r from-black/85 via-black/50 to-transparent w-[65%]"
+                    }`}
+                  />
+
+                  <div
+                    className={`absolute inset-0 p-4 sm:p-6 flex flex-col justify-center text-white ${
+                      heroBanner.textPosition === "center"
+                        ? "items-center text-center"
+                        : heroBanner.textPosition === "right"
+                          ? "items-end text-right"
+                          : "items-start text-left"
+                    }`}
+                  >
+                    {heroBanner.tagline && (
+                      <span className="text-[10px] sm:text-xs font-serif tracking-wider uppercase text-[#E3C477] border border-[#D6B56D]/50 px-2 py-0.5 rounded-full bg-black/50 mb-1.5">
+                        {heroBanner.tagline}
+                      </span>
+                    )}
+
+                    <h3 className="font-serif text-sm sm:text-lg md:text-xl font-bold leading-tight max-w-sm drop-shadow-sm">
+                      {heroBanner.title || "Curated Elegance, Handcrafted with Soul."}
+                    </h3>
+
+                    {heroBanner.subtitle && (
+                      <p className="text-[10px] sm:text-xs text-neutral-200 line-clamp-1 max-w-xs mt-1">
+                        {heroBanner.subtitle}
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
+
+              <div className="absolute top-2 right-2 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+                <Badge
+                  variant="secondary"
+                  className="text-[10px] bg-black/75 text-[#E3C477] border border-[#806638]/60 backdrop-blur-xs font-mono"
+                >
+                  Position: {heroBanner.imagePositionX ?? 85}% X, {heroBanner.imagePositionY ?? 15}% Y
+                </Badge>
+              </div>
+            </div>
+          </div>
+
+          {/* Banner Specs & Quick Details */}
+          <div className="lg:col-span-5 space-y-3.5 text-xs">
+            <div className="rounded-xl border border-[#806638]/50 bg-[#171717] p-4 space-y-2.5">
+              <div className="flex items-center justify-between pb-2 border-b border-[#806638]/30">
+                <span className="font-semibold text-[#D8CFBD] flex items-center gap-1.5">
+                  <Move className="h-3.5 w-3.5 text-[#D6B56D]" />
+                  <span>Focal Position:</span>
+                </span>
+                <span className="font-mono font-bold text-[#E3C477]">
+                  X: {heroBanner.imagePositionX ?? 85}% | Y: {heroBanner.imagePositionY ?? 15}%
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between pb-2 border-b border-[#806638]/30">
+                <span className="font-semibold text-[#D8CFBD]">Overlay Mode:</span>
+                <Badge
+                  variant="outline"
+                  className="text-[10px] text-[#E3C477] border-[#806638]/60 bg-[#29251D]"
+                >
+                  {heroBanner.showOverlay !== false
+                    ? `Text Overlay (${heroBanner.textPosition || "left"})`
+                    : "Pure Graphic Mode"}
+                </Badge>
+              </div>
+
+              <div className="flex items-center justify-between pb-2 border-b border-[#806638]/30">
+                <span className="font-semibold text-[#D8CFBD]">Primary CTA Link:</span>
+                <span className="font-mono text-[#B8B0A0] truncate max-w-[180px]">
+                  {heroBanner.primaryCtaLink || "/collections"}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-[#D8CFBD]">Slide Order in Carousel:</span>
+                <Badge
+                  variant="outline"
+                  className="font-mono text-[10px] text-[#E3C477] border-[#806638]/60 bg-[#29251D]"
+                >
+                  Slide #{((heroBanner.displayOrder ?? 0) + 1)}
+                </Badge>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2">
               <Button
                 onClick={openHeroDialog}
-                className="gap-2 shadow-xs bg-[#073C35] hover:bg-[#0a4d44] text-[#FFFCF5] rounded-xl font-semibold cursor-pointer"
+                size="sm"
+                className="flex-1 gap-1.5 text-xs shadow-xs bg-[#D6B56D] text-[#111111] hover:bg-[#E3C477] border border-[#D6B56D]"
               >
-                <Sliders className="h-4 w-4" />
-                <span>Adjust Initial Banner</span>
+                <Edit2 className="h-3.5 w-3.5" />
+                <span>Upload & Adjust Banner</span>
               </Button>
+
               <Button
                 onClick={handleResetHeroBanner}
                 variant="outline"
-                className="gap-1.5 shadow-2xs border-[#D5CCBB] bg-[#FFFCF5] text-[#30251F] hover:bg-[#073C35]/8 hover:text-[#073C35] rounded-xl font-medium cursor-pointer"
+                size="sm"
+                className="gap-1.5 text-xs border-[#806638]/50 bg-[#171717] text-[#B8B0A0] hover:bg-[#29251D] hover:text-[#E3C477]"
                 title="Reset to default Praha Luxe banner"
                 disabled={isPending}
               >
-                <RotateCcw className="h-4 w-4" />
-                <span className="hidden sm:inline">Reset Default</span>
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Reset Default</span>
               </Button>
-            </>
-          ) : (
-            <Button
-              onClick={openCreateDialog}
-              className="gap-2 shadow-xs bg-[#073C35] hover:bg-[#0a4d44] text-[#FFFCF5] rounded-xl font-semibold cursor-pointer"
-            >
-              <Plus className="h-4 w-4" />
-              <span>New Offer Campaign</span>
-            </Button>
-          )}
+            </div>
+          </div>
         </div>
-      </div>
+      </CardContent>
+    </Card>
 
-      {/* Segmented Pill Navigation Tabs */}
-      <div className="flex flex-wrap items-center gap-2 bg-[#FFFCF5] p-1.5 rounded-2xl border border-[#D5CCBB] w-fit shadow-2xs">
-        <button
-          type="button"
-          onClick={() => setActiveTab("banners")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${activeTab === "banners"
-            ? "bg-[#073C35] text-[#FFFCF5] shadow-xs border border-[#C9A45C]/40"
-            : "text-[#6B5A4A] hover:text-[#073C35] hover:bg-[#073C35]/5"
-            }`}
-        >
-          <ImageIcon className="h-4 w-4 text-[#C9A45C]" />
-          <span>Homepage Banners & Carousel</span>
-          <Badge
-            variant={activeTab === "banners" ? "secondary" : "outline"}
-            className={`text-[10px] px-1.5 py-0 font-mono ml-0.5 ${activeTab === "banners" ? "bg-white/15 text-white" : ""
-              }`}
-          >
-            {carouselSlides.length}
-          </Badge>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab("offers")}
-          className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${activeTab === "offers"
-            ? "bg-[#073C35] text-[#FFFCF5] shadow-xs border border-[#C9A45C]/40"
-            : "text-[#6B5A4A] hover:text-[#073C35] hover:bg-[#073C35]/5"
-            }`}
-        >
-          <Tag className="h-4 w-4 text-[#C9A45C]" />
-          <span>Promotional Offers & Discounts</span>
-          <Badge
-            variant={activeTab === "offers" ? "secondary" : "outline"}
-            className={`text-[10px] px-1.5 py-0 font-mono ml-0.5 ${activeTab === "offers" ? "bg-white/15 text-white" : ""
-              }`}
-          >
-            {campaignList.length}
-          </Badge>
-        </button>
-      </div>
-
-      {/* TAB 1: BANNERS & CAROUSEL */}
-      {activeTab === "banners" && (
-        <div className="space-y-6 animate-in fade-in-50 duration-200">
-          {/* SECTION 1: INITIAL HOMEPAGE HERO BANNER CARD */}
-          <Card className="border-[#D5CCBB] bg-[#FFFCF5] shadow-[0_4px_20px_rgba(7,60,53,0.05)] rounded-2xl overflow-hidden">
-            <CardHeader className="p-5 pb-3 border-b border-[#D5CCBB]/60 bg-[#E4DDCD]/30">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <CardTitle className="font-serif text-xl flex items-center gap-2.5">
-                    <Tag className="h-5 w-5 text-primary" />
-                    <span>Flagship Homepage Hero Banner</span>
-                    <Badge
-                      variant={heroBanner.active ? "default" : "outline"}
-                      className="text-[10px] px-2 py-0 ml-1"
-                    >
-                      {heroBanner.active ? "Active on Homepage" : "Paused"}
-                    </Badge>
-                  </CardTitle>
-                  <CardDescription className="text-xs">
-                    This is the primary initial banner customers see at the top of your homepage. You can upload any image to Cloudflare R2 and adjust its focal position coordinates.
-                  </CardDescription>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={openHeroDialog}
-                    className="gap-1.5 text-xs shadow-xs"
-                  >
-                    <Sliders className="h-3.5 w-3.5 text-primary" />
-                    <span>Adjust Image & Position</span>
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="icon"
-                    onClick={handleToggleHeroActive}
-                    className={`h-8 w-8 ${heroBanner.active
-                      ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50"
-                      : "text-primary hover:bg-primary/10"
-                      }`}
-                    title={heroBanner.active ? "Pause initial banner" : "Activate initial banner"}
-                    disabled={isPending}
-                  >
-                    <Power className="h-3.5 w-3.5" />
-                  </Button>
-                </div>
-              </div>
-            </CardHeader>
-            <CardContent className="p-5">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                {/* Live Visual Card */}
-                <div className="lg:col-span-7">
-                  <div
-                    className="relative rounded-2xl overflow-hidden border border-neutral-300 shadow-md bg-neutral-950 aspect-[21/9] sm:aspect-[24/9] group cursor-pointer"
-                    onClick={openHeroDialog}
-                    title="Click to edit banner image & adjust position"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={heroBanner.imageUrl || "/nivi-hero-banner-v2.jpg"}
-                      alt={heroBanner.title || "Initial Hero Banner"}
-                      className="w-full h-full object-cover brightness-[0.92] transition-transform duration-500 group-hover:scale-[1.02]"
-                      style={{
-                        objectPosition:
-                          heroBanner.objectPosition ||
-                          `${heroBanner.imagePositionX ?? 85}% ${heroBanner.imagePositionY ?? 15}%`,
-                      }}
-                    />
-
-                    {heroBanner.showOverlay !== false && (
-                      <>
-                        <div
-                          className={`absolute inset-0 ${heroBanner.textPosition === "right"
-                            ? "bg-gradient-to-l from-black/85 via-black/50 to-transparent right-0 left-auto w-[65%]"
-                            : heroBanner.textPosition === "center"
-                              ? "bg-black/45"
-                              : "bg-gradient-to-r from-black/85 via-black/50 to-transparent w-[65%]"
-                            }`}
-                        />
-                        <div
-                          className={`absolute inset-0 p-4 sm:p-6 flex flex-col justify-center text-white ${heroBanner.textPosition === "center"
-                            ? "items-center text-center"
-                            : heroBanner.textPosition === "right"
-                              ? "items-end text-right"
-                              : "items-start text-left"
-                            }`}
-                        >
-                          {heroBanner.tagline && (
-                            <span className="text-[10px] sm:text-xs font-serif tracking-wider uppercase text-amber-200 border border-brand/40 px-2 py-0.5 rounded-full bg-black/40 mb-1.5">
-                              {heroBanner.tagline}
-                            </span>
-                          )}
-                          <h3 className="font-serif text-sm sm:text-lg md:text-xl font-bold leading-tight max-w-sm drop-shadow-sm">
-                            {heroBanner.title || "Curated Elegance, Handcrafted with Soul."}
-                          </h3>
-                          {heroBanner.subtitle && (
-                            <p className="text-[10px] sm:text-xs text-neutral-200 line-clamp-1 max-w-xs mt-1">
-                              {heroBanner.subtitle}
-                            </p>
-                          )}
-                        </div>
-                      </>
-                    )}
-
-                    <div className="absolute top-2 right-2 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
-                      <Badge variant="secondary" className="text-[10px] bg-black/70 text-white border-white/20 backdrop-blur-xs font-mono">
-                        Position: {heroBanner.imagePositionX ?? 85}% X, {heroBanner.imagePositionY ?? 15}% Y
-                      </Badge>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Banner Specs & Quick Details */}
-                <div className="lg:col-span-5 space-y-3.5 text-xs">
-                  <div className="rounded-xl border border-border/70 bg-muted/20 p-4 space-y-2.5">
-                    <div className="flex items-center justify-between pb-2 border-b border-border/50">
-                      <span className="font-semibold text-foreground flex items-center gap-1.5">
-                        <Move className="h-3.5 w-3.5 text-primary" />
-                        <span>Focal Position:</span>
-                      </span>
-                      <span className="font-mono font-bold text-primary">
-                        X: {heroBanner.imagePositionX ?? 85}% | Y: {heroBanner.imagePositionY ?? 15}%
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between pb-2 border-b border-border/50">
-                      <span className="font-semibold text-foreground">Overlay Mode:</span>
-                      <Badge variant="outline" className="text-[10px]">
-                        {heroBanner.showOverlay !== false
-                          ? `Text Overlay (${heroBanner.textPosition || "left"})`
-                          : "Pure Graphic Mode"}
-                      </Badge>
-                    </div>
-
-                    <div className="flex items-center justify-between pb-2 border-b border-border/50">
-                      <span className="font-semibold text-foreground">Primary CTA Link:</span>
-                      <span className="font-mono text-muted-foreground truncate max-w-[180px]">
-                        {heroBanner.primaryCtaLink || "/collections"}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-foreground">Slide Order in Carousel:</span>
-                      <Badge variant="secondary" className="font-mono text-[10px]">
-                        Slide #{((heroBanner.displayOrder ?? 0) + 1)}
-                      </Badge>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <Button
-                      onClick={openHeroDialog}
-                      size="sm"
-                      className="flex-1 gap-1.5 text-xs shadow-xs"
-                    >
-                      <Edit2 className="h-3.5 w-3.5" />
-                      <span>Upload & Adjust Banner</span>
-                    </Button>
-                    <Button
-                      onClick={handleResetHeroBanner}
-                      variant="outline"
-                      size="sm"
-                      className="gap-1.5 text-xs text-muted-foreground hover:text-foreground"
-                      title="Reset to default Praha Luxe banner"
-                      disabled={isPending}
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>Reset Default</span>
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
 
           {/* SECTION 2: HOMEPAGE HERO CAROUSEL KANBAN DRAG & DROP BOARD */}
-          <Card className="border-[#d2c8b5] bg-card shadow-[0_2px_12px_rgba(70,50,20,0.05)] overflow-hidden">
-            <CardHeader className="p-5 pb-3 border-b border-border/50 bg-[#ede7d8]/40">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <CardTitle className="font-serif text-xl flex items-center gap-2">
-                    <Kanban className="h-5 w-5 text-primary" />
-                    <span>Homepage Hero Carousel Kanban Board</span>
-                  </CardTitle>
-                  <CardDescription className="text-xs">
-                    Drag and drop slide cards to rearrange their order live on the homepage. Slide #1 displays immediately on initial page load.
-                  </CardDescription>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  {/* View Switcher: Kanban vs List */}
-                  <div className="flex items-center bg-background/90 rounded-lg p-0.5 border border-border/60 shadow-2xs">
-                    <Button
-                      type="button"
-                      variant={carouselViewMode === "kanban" ? "default" : "ghost"}
-                      size="sm"
-                      className="h-7 px-2.5 text-xs gap-1.5"
-                      onClick={() => setCarouselViewMode("kanban")}
-                      title="Kanban Cards Board"
-                    >
-                      <Kanban className="h-3.5 w-3.5" />
-                      <span>Kanban</span>
-                    </Button>
-                    <Button
-                      type="button"
-                      variant={carouselViewMode === "list" ? "default" : "ghost"}
-                      size="sm"
-                      className="h-7 px-2.5 text-xs gap-1.5"
-                      onClick={() => setCarouselViewMode("list")}
-                      title="Compact List View"
-                    >
-                      <LayoutList className="h-3.5 w-3.5" />
-                      <span>List</span>
-                    </Button>
+          
+<Card className="border border-[#806638]/50 bg-[#1D1D1D] shadow-[0_4px_20px_rgba(0,0,0,0.3)] overflow-hidden rounded-2xl">
+  <CardHeader className="p-5 pb-3 border-b border-[#806638]/40 bg-[#171717]">
+    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <CardTitle className="font-serif text-xl flex items-center gap-2 text-[#D6B56D]">
+          <Kanban className="h-5 w-5 text-[#D6B56D]" />
+          <span>Homepage Hero Carousel Kanban Board</span>
+        </CardTitle>
+        <CardDescription className="text-xs text-[#B8B0A0]">
+          Drag and drop slide cards to rearrange their order live on the homepage. Slide #1 displays immediately on initial page load.
+        </CardDescription>
+      </div>
+
+      <div className="flex items-center gap-2.5">
+        {/* View Switcher: Kanban vs List */}
+        <div className="flex items-center bg-[#101010] rounded-lg p-0.5 border border-[#806638]/50 shadow-2xs">
+          <Button
+            type="button"
+            variant={carouselViewMode === "kanban" ? "default" : "ghost"}
+            size="sm"
+            className={`h-7 px-2.5 text-xs gap-1.5 ${
+              carouselViewMode === "kanban"
+                ? "bg-[#D6B56D] text-[#111111] hover:bg-[#E3C477]"
+                : "text-[#B8B0A0] hover:bg-[#29251D] hover:text-[#E3C477]"
+            }`}
+            onClick={() => setCarouselViewMode("kanban")}
+            title="Kanban Cards Board"
+          >
+            <Kanban className="h-3.5 w-3.5" />
+            <span>Kanban</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant={carouselViewMode === "list" ? "default" : "ghost"}
+            size="sm"
+            className={`h-7 px-2.5 text-xs gap-1.5 ${
+              carouselViewMode === "list"
+                ? "bg-[#D6B56D] text-[#111111] hover:bg-[#E3C477]"
+                : "text-[#B8B0A0] hover:bg-[#29251D] hover:text-[#E3C477]"
+            }`}
+            onClick={() => setCarouselViewMode("list")}
+            title="Compact List View"
+          >
+            <LayoutList className="h-3.5 w-3.5" />
+            <span>List</span>
+          </Button>
+        </div>
+
+        <Badge
+          variant="outline"
+          className="font-mono text-xs px-2.5 py-1 border-[#806638]/60 text-[#E3C477] bg-[#29251D] shrink-0"
+        >
+          {carouselSlides.length} Slide{carouselSlides.length === 1 ? "" : "s"}
+        </Badge>
+      </div>
+    </div>
+  </CardHeader>
+
+  <CardContent className="p-5 bg-[#1D1D1D]">
+    {carouselViewMode === "kanban" ? (
+      /* ========================================================
+         KANBAN VIEW: Drag and Drop Responsive Cards Board
+         ======================================================== */
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {carouselSlides.map((slide, idx) => {
+          const isHero = slide.type === "hero";
+          const isDragging = draggedSlideIndex === idx;
+          const isDragOver = dragOverSlideIndex === idx;
+
+          return (
+            <div
+              key={slide.id}
+              draggable={!isPending}
+              onDragStart={(e) => handleDragStart(e, idx)}
+              onDragOver={(e) => handleDragOver(e, idx)}
+              onDragLeave={handleDragLeave}
+              onDrop={(e) => handleDrop(e, idx)}
+              onDragEnd={handleDragEnd}
+              className={`group relative flex flex-col rounded-2xl border p-4 transition-all duration-200 select-none ${
+                isDragging
+                  ? "opacity-30 scale-[0.97] border-dashed border-[#D6B56D] bg-[#29251D] shadow-inner"
+                  : isDragOver
+                    ? "ring-2 ring-[#D6B56D] border-[#D6B56D] bg-[#29251D] shadow-lg -translate-y-1"
+                    : slide.active
+                      ? "border-[#806638]/50 bg-[#171717] hover:border-[#D6B56D]/70 hover:shadow-md"
+                      : "border-[#806638]/25 bg-[#151515] opacity-75"
+              }`}
+            >
+              {/* Top Bar: Drag Handle, Slide Order Badge & Power Toggle */}
+              <div className="flex items-center justify-between pb-3 border-b border-[#806638]/30 gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div
+                    className="cursor-grab active:cursor-grabbing p-1 -ml-1 rounded-md hover:bg-[#29251D] text-[#817969] hover:text-[#E3C477] transition-colors shrink-0"
+                    title="Click and drag to reorder slide in carousel"
+                  >
+                    <GripVertical className="h-4 w-4" />
                   </div>
 
                   <Badge
                     variant="outline"
-                    className="font-mono text-xs px-2.5 py-1 border-primary/40 text-primary bg-primary/5 shrink-0"
+                    className={`font-mono text-[10px] px-2 py-0.5 truncate ${
+                      idx === 0
+                        ? "bg-[#D6B56D] text-[#111111] border-[#D6B56D]"
+                        : "bg-[#29251D] text-[#E3C477] border-[#806638]/60"
+                    }`}
                   >
-                    {carouselSlides.length} Slide{carouselSlides.length === 1 ? "" : "s"}
+                    {idx === 0 ? "#1 (Initial Load)" : `#${idx + 1}`}
+                  </Badge>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Badge
+                    variant="outline"
+                    className={`text-[10px] px-1.5 py-0 ${
+                      slide.active
+                        ? "bg-[#29251D] text-[#E3C477] border-[#806638]/60"
+                        : "bg-[#252525] text-[#B8B0A0] border-[#55504A]"
+                    }`}
+                  >
+                    {slide.active ? "Active" : "Paused"}
+                  </Badge>
+
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => (isHero ? handleToggleHeroActive() : handleToggleCampaign(slide.id))}
+                    className={`h-7 w-7 ${
+                      slide.active
+                        ? "text-[#E3C477] hover:text-[#F1D99B] hover:bg-[#29251D]"
+                        : "text-[#817969] hover:text-[#E3C477] hover:bg-[#29251D]"
+                    }`}
+                    title={slide.active ? "Pause slide" : "Activate slide"}
+                    disabled={isPending}
+                  >
+                    <Power className="h-3 w-3" />
+                  </Button>
+                </div>
+              </div>
+
+              {/* Image Preview with Focal Point Overlay */}
+              <div
+                className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-[#806638]/40 bg-neutral-950 my-3 group/thumb cursor-pointer shadow-2xs"
+                onClick={() => (isHero ? openHeroDialog() : openEditDialog(slide.campaign))}
+                title="Click to edit banner image & focal position"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={slide.imageUrl}
+                  alt={slide.title}
+                  draggable={false}
+                  className="h-full w-full object-cover group-hover/thumb:scale-105 transition-transform duration-300 pointer-events-none select-none"
+                  style={{
+                    objectPosition: isHero
+                      ? heroBanner.objectPosition ||
+                        `${heroBanner.imagePositionX ?? 85}% ${heroBanner.imagePositionY ?? 15}%`
+                      : slide.campaign.imagePosition || "center",
+                  }}
+                />
+
+                <div className="absolute bottom-2 left-2 flex items-center gap-1">
+                  <Badge
+                    variant="secondary"
+                    className="text-[9px] bg-black/75 text-[#E3C477] border border-[#806638]/50 backdrop-blur-xs font-mono"
+                  >
+                    {isHero
+                      ? `${heroBanner.imagePositionX ?? 85}% X, ${heroBanner.imagePositionY ?? 15}% Y`
+                      : slide.campaign.imagePosition || "50% 50%"}
+                  </Badge>
+                </div>
+
+                <div className="absolute top-2 right-2">
+                  <Badge
+                    variant="outline"
+                    className="text-[9px] bg-[#171717]/90 text-[#E3C477] border-[#806638]/60 shadow-2xs backdrop-blur-xs"
+                  >
+                    {slide.badge}
                   </Badge>
                 </div>
               </div>
-            </CardHeader>
-            <CardContent className="p-5">
-              {carouselViewMode === "kanban" ? (
-                /* ========================================================
-                   KANBAN VIEW: Drag and Drop Responsive Cards Board
-                   ======================================================== */
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {carouselSlides.map((slide, idx) => {
-                    const isHero = slide.type === "hero";
-                    const isDragging = draggedSlideIndex === idx;
-                    const isDragOver = dragOverSlideIndex === idx;
 
-                    return (
-                      <div
-                        key={slide.id}
-                        draggable={!isPending}
-                        onDragStart={(e) => handleDragStart(e, idx)}
-                        onDragOver={(e) => handleDragOver(e, idx)}
-                        onDragLeave={handleDragLeave}
-                        onDrop={(e) => handleDrop(e, idx)}
-                        onDragEnd={handleDragEnd}
-                        className={`group relative flex flex-col rounded-2xl border p-4 transition-all duration-200 select-none ${isDragging
-                          ? "opacity-30 scale-[0.97] border-dashed border-primary bg-primary/5 shadow-inner"
-                          : isDragOver
-                            ? "ring-2 ring-primary border-primary bg-primary/10 shadow-lg -translate-y-1"
-                            : slide.active
-                              ? "border-border/80 bg-card hover:border-brand/70 hover:shadow-md"
-                              : "border-border/40 bg-muted/20 opacity-75"
-                          }`}
-                      >
-                        {/* Top Bar: Drag Handle, Slide Order Badge & Power Toggle */}
-                        <div className="flex items-center justify-between pb-3 border-b border-border/40 gap-2">
-                          <div className="flex items-center gap-2 min-w-0">
-                            <div
-                              className="cursor-grab active:cursor-grabbing p-1 -ml-1 rounded-md hover:bg-muted/80 text-muted-foreground hover:text-foreground transition-colors shrink-0"
-                              title="Click and drag to reorder slide in carousel"
-                            >
-                              <GripVertical className="h-4 w-4" />
-                            </div>
-                            <Badge
-                              variant={idx === 0 ? "default" : "secondary"}
-                              className="font-mono text-[10px] px-2 py-0.5 truncate"
-                            >
-                              {idx === 0 ? "#1 (Initial Load)" : `#${idx + 1}`}
-                            </Badge>
-                          </div>
+              {/* Slide Title & Subtitle */}
+              <div className="flex-1 min-w-0 space-y-1 mb-3">
+                <h4
+                  className="font-serif font-bold text-sm text-[#E3C477] truncate"
+                  title={slide.title}
+                >
+                  {slide.title}
+                </h4>
+                <p className="text-[11px] text-[#B8B0A0] line-clamp-1">
+                  {slide.subtitle || (isHero ? "Initial Brand Banner" : "Promotional Discount Banner")}
+                </p>
+              </div>
 
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <Badge
-                              variant={slide.active ? "default" : "outline"}
-                              className="text-[10px] px-1.5 py-0"
-                            >
-                              {slide.active ? "Active" : "Paused"}
-                            </Badge>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon"
-                              onClick={() => (isHero ? handleToggleHeroActive() : handleToggleCampaign(slide.id))}
-                              className={`h-7 w-7 ${slide.active
-                                ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50"
-                                : "text-primary hover:bg-primary/10"
-                                }`}
-                              title={slide.active ? "Pause slide" : "Activate slide"}
-                              disabled={isPending}
-                            >
-                              <Power className="h-3 w-3" />
-                            </Button>
-                          </div>
-                        </div>
-
-                        {/* Image Preview with Focal Point Overlay */}
-                        <div
-                          className="relative aspect-[16/9] w-full rounded-xl overflow-hidden border border-border/80 bg-neutral-950 my-3 group/thumb cursor-pointer shadow-2xs"
-                          onClick={() => (isHero ? openHeroDialog() : openEditDialog(slide.campaign))}
-                          title="Click to edit banner image & focal position"
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={slide.imageUrl}
-                            alt={slide.title}
-                            draggable={false}
-                            className="h-full w-full object-cover group-hover/thumb:scale-105 transition-transform duration-300 pointer-events-none select-none"
-                            style={{
-                              objectPosition: isHero
-                                ? heroBanner.objectPosition ||
-                                `${heroBanner.imagePositionX ?? 85}% ${heroBanner.imagePositionY ?? 15}%`
-                                : slide.campaign.imagePosition || "center",
-                            }}
-                          />
-                          <div className="absolute bottom-2 left-2 flex items-center gap-1">
-                            <Badge
-                              variant="secondary"
-                              className="text-[9px] bg-black/75 text-white border-white/20 backdrop-blur-xs font-mono"
-                            >
-                              {isHero
-                                ? `${heroBanner.imagePositionX ?? 85}% X, ${heroBanner.imagePositionY ?? 15}% Y`
-                                : slide.campaign.imagePosition || "50% 50%"}
-                            </Badge>
-                          </div>
-                          <div className="absolute top-2 right-2">
-                            <Badge
-                              variant={isHero ? "default" : "outline"}
-                              className="text-[9px] bg-background/90 text-foreground border-border/60 shadow-2xs backdrop-blur-xs"
-                            >
-                              {slide.badge}
-                            </Badge>
-                          </div>
-                        </div>
-
-                        {/* Slide Title & Subtitle */}
-                        <div className="flex-1 min-w-0 space-y-1 mb-3">
-                          <h4 className="font-serif font-bold text-sm text-foreground truncate" title={slide.title}>
-                            {slide.title}
-                          </h4>
-                          <p className="text-[11px] text-muted-foreground line-clamp-1">
-                            {slide.subtitle || (isHero ? "Initial Brand Banner" : "Promotional Discount Banner")}
-                          </p>
-                        </div>
 
                         {/* Footer: Edit Button & Fallback Reorder Arrows */}
                         <div className="flex items-center justify-between pt-2.5 border-t border-border/40 gap-2">
@@ -1432,7 +1499,7 @@ export function OfferManager({
                             onClick={() => (isHero ? openHeroDialog() : openEditDialog(slide.campaign))}
                             className="text-xs h-7 px-2.5 gap-1.5 shadow-2xs flex-1"
                           >
-                            <Sliders className="h-3 w-3 text-primary" />
+                            <Sliders className="h-3 w-3 text-[#D6B56D]" />
                             <span>Edit & Position</span>
                           </Button>
 
@@ -1578,7 +1645,7 @@ export function OfferManager({
                               {isHero && (
                                 <>
                                   <span>•</span>
-                                  <span className="font-mono text-primary">
+                                  <span className="font-mono text-[#D6B56D]">
                                     Focal: {heroBanner.imagePositionX ?? 85}% X, {heroBanner.imagePositionY ?? 15}% Y
                                   </span>
                                 </>
@@ -1596,7 +1663,7 @@ export function OfferManager({
                             onClick={() => (isHero ? openHeroDialog() : openEditDialog(slide.campaign))}
                             className="text-xs h-8 px-3 gap-1.5"
                           >
-                            <Sliders className="h-3.5 w-3.5 text-primary" />
+                            <Sliders className="h-3.5 w-3.5 text-[#D6B56D]" />
                             <span>Edit & Position</span>
                           </Button>
                           <Button
@@ -1606,7 +1673,7 @@ export function OfferManager({
                             onClick={() => (isHero ? handleToggleHeroActive() : handleToggleCampaign(slide.id))}
                             className={`h-8 w-8 ${slide.active
                               ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50"
-                              : "text-primary hover:bg-primary/10"
+                              : "text-[#D6B56D] hover:bg-primary/10"
                               }`}
                             title={slide.active ? "Pause slide" : "Activate slide"}
                             disabled={isPending}
@@ -1684,7 +1751,7 @@ export function OfferManager({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <CardTitle className="font-serif text-xl flex items-center gap-2">
-                    <Tag className="h-5 w-5 text-primary" />
+                    <Tag className="h-5 w-5 text-[#D6B56D]" />
                     <span>All Promotional Offers</span>
                   </CardTitle>
                   <CardDescription className="text-xs">
@@ -1696,7 +1763,7 @@ export function OfferManager({
                     variant="outline"
                     className={`font-mono text-xs px-2.5 py-1 ${activeCarouselOffers.length >= 5
                       ? "border-amber-500/60 text-amber-700 bg-amber-50"
-                      : "border-primary/40 text-primary bg-primary/5"
+                      : "border-primary/40 text-[#D6B56D] bg-primary/5"
                       }`}
                   >
                     {activeCarouselOffers.length} / 5 Offers in Carousel
@@ -1839,7 +1906,7 @@ export function OfferManager({
                             variant="outline"
                             size="icon"
                             onClick={() => handleToggleCampaign(camp.id)}
-                            className={`h-8 w-8 ${camp.active ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50" : "text-primary hover:bg-primary/10"
+                            className={`h-8 w-8 ${camp.active ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50" : "text-[#D6B56D] hover:bg-primary/10"
                               }`}
                             title={camp.active ? "Pause offer" : "Activate offer"}
                             disabled={isPending}
@@ -1874,9 +1941,9 @@ export function OfferManager({
       <Dialog open={heroDialogOpen} onOpenChange={setHeroDialogOpen}>
         <DialogContent className="max-w-[620px] w-[calc(100%-2rem)] max-h-[86vh] flex flex-col p-0 overflow-hidden">
           <form onSubmit={handleSaveHeroBanner} className="flex flex-col h-full max-h-[86vh] overflow-hidden">
-            <DialogHeader className="p-4 sm:p-5 pb-3 border-b border-border/50 shrink-0 bg-popover">
+            <DialogHeader className="p-4 sm:p-5 pb-3 border-b border-[#806638]/40 shrink-0 bg-[#171717]">
               <DialogTitle className="font-serif text-xl flex items-center gap-2">
-                <ImageIcon className="h-5 w-5 text-primary" />
+                <ImageIcon className="h-5 w-5 text-[#D6B56D]" />
                 <span>Edit Initial Homepage Hero Banner</span>
               </DialogTitle>
               <DialogDescription className="text-xs">
@@ -1912,7 +1979,7 @@ export function OfferManager({
 
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background text-foreground text-xs font-medium shadow-sm hover:bg-muted transition-colors">
-                        <UploadCloud className="h-3.5 w-3.5 text-primary" />
+                        <UploadCloud className="h-3.5 w-3.5 text-[#D6B56D]" />
                         <span>Upload New Image</span>
                         <input
                           type="file"
@@ -1934,7 +2001,7 @@ export function OfferManager({
                   <div className="border border-dashed border-border rounded-xl p-5 text-center bg-muted/20 hover:bg-muted/30 transition-colors">
                     <label className="cursor-pointer flex flex-col items-center justify-center gap-2">
                       {isUploadingHero ? (
-                        <Spinner className="h-6 w-6 text-primary my-2" />
+                        <Spinner className="h-6 w-6 text-[#D6B56D] my-2" />
                       ) : (
                         <UploadCloud className="h-6 w-6 text-muted-foreground" />
                       )}
@@ -1963,10 +2030,10 @@ export function OfferManager({
               <div className="rounded-xl border border-border/80 bg-muted/30 p-3.5 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                    <Move className="h-4 w-4 text-primary" />
+                    <Move className="h-4 w-4 text-[#D6B56D]" />
                     <span>Adjust Image Position (Focal Point)</span>
                   </span>
-                  <Badge variant="outline" className="font-mono text-[10px] text-primary">
+                  <Badge variant="outline" className="font-mono text-[10px] text-[#D6B56D]">
                     {heroPositionX}% X, {heroPositionY}% Y
                   </Badge>
                 </div>
@@ -1984,7 +2051,7 @@ export function OfferManager({
                           setHeroPositionY(preset.y);
                         }}
                         className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors ${heroPositionX === preset.x && heroPositionY === preset.y
-                          ? "bg-primary text-primary-foreground border-primary shadow-2xs"
+                          ? "bg-primary text-[#D6B56D]-foreground border-primary shadow-2xs"
                           : "bg-background text-foreground border-border hover:bg-muted"
                           }`}
                       >
@@ -2052,7 +2119,7 @@ export function OfferManager({
                       type="button"
                       onClick={() => setHeroShowOverlay(true)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors ${heroShowOverlay
-                        ? "bg-primary text-primary-foreground border-primary"
+                        ? "bg-primary text-[#D6B56D]-foreground border-primary"
                         : "border-border text-muted-foreground hover:bg-muted"
                         }`}
                     >
@@ -2062,7 +2129,7 @@ export function OfferManager({
                       type="button"
                       onClick={() => setHeroShowOverlay(false)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors ${!heroShowOverlay
-                        ? "bg-primary text-primary-foreground border-primary"
+                        ? "bg-primary text-[#D6B56D]-foreground border-primary"
                         : "border-border text-muted-foreground hover:bg-muted"
                         }`}
                     >
@@ -2082,7 +2149,7 @@ export function OfferManager({
                             type="button"
                             onClick={() => setHeroTextPosition(pos)}
                             className={`flex-1 py-1 rounded-md text-[11px] font-medium capitalize border transition-colors ${heroTextPosition === pos
-                              ? "bg-primary text-primary-foreground border-primary"
+                              ? "bg-primary text-[#D6B56D]-foreground border-primary"
                               : "border-border text-muted-foreground hover:bg-muted"
                               }`}
                           >
@@ -2256,7 +2323,7 @@ export function OfferManager({
               </div>
             </div>
 
-            <DialogFooter className="p-3 sm:p-4 border-t border-border/50 shrink-0 bg-muted/40 gap-2 sm:gap-0">
+            <DialogFooter className="border-[#806638]/50 bg-[#1D1D1D] text-[#D8CFBD] hover:bg-[#29251D] hover:text-[#E3C477]">
               <Button
                 type="button"
                 variant="outline"
@@ -2266,7 +2333,7 @@ export function OfferManager({
               >
                 Cancel
               </Button>
-              <Button type="submit" size="sm" disabled={isPending || isUploadingHero} className="gap-1.5 shadow-xs">
+              <Button type="submit" size="sm" disabled={isPending || isUploadingHero} className="gap-1.5 shadow-xs bg-[#D6B56D] text-[#111111] hover:bg-[#E3C477] border border-[#D6B56D]">
                 {isPending && <Spinner className="h-3.5 w-3.5" />}
                 <span>Save Banner & Position</span>
               </Button>
@@ -2279,7 +2346,7 @@ export function OfferManager({
       <Dialog open={campaignDialogOpen} onOpenChange={setCampaignDialogOpen}>
         <DialogContent className="max-w-[540px] w-[calc(100%-2rem)] max-h-[86vh] flex flex-col p-0 overflow-hidden">
           <form onSubmit={handleSaveCampaign} className="flex flex-col h-full max-h-[86vh] overflow-hidden">
-            <DialogHeader className="p-4 sm:p-5 pb-3 border-b border-border/50 shrink-0 bg-popover">
+            <DialogHeader className="p-4 sm:p-5 pb-3 border-b border-[#806638]/40 shrink-0 bg-[#171717]">
               <DialogTitle className="font-serif text-xl">
                 {editingCampaignId ? "Edit Offer Campaign" : "Create New Offer Campaign"}
               </DialogTitle>
@@ -2357,10 +2424,10 @@ export function OfferManager({
                     <div className="rounded-lg border border-border/70 bg-muted/30 p-2.5 space-y-2">
                       <div className="flex items-center justify-between text-[11px]">
                         <span className="font-semibold text-foreground flex items-center gap-1">
-                          <Move className="h-3 w-3 text-primary" />
+                          <Move className="h-3 w-3 text-[#D6B56D]" />
                           <span>Image Position:</span>
                         </span>
-                        <span className="font-mono text-primary font-bold">
+                        <span className="font-mono text-[#D6B56D] font-bold">
                           {bannerPositionX}% X, {bannerPositionY}% Y
                         </span>
                       </div>
@@ -2394,7 +2461,7 @@ export function OfferManager({
                   <div className="border border-dashed border-border rounded-xl p-4 text-center bg-muted/20 hover:bg-muted/30 transition-colors">
                     <label className="cursor-pointer flex flex-col items-center justify-center gap-1.5">
                       {isUploadingBanner ? (
-                        <Spinner className="h-6 w-6 text-primary my-2" />
+                        <Spinner className="h-6 w-6 text-[#D6B56D] my-2" />
                       ) : (
                         <UploadCloud className="h-6 w-6 text-muted-foreground" />
                       )}
@@ -2430,7 +2497,7 @@ export function OfferManager({
                       type="button"
                       onClick={() => setBannerShowOverlay(true)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors ${bannerShowOverlay
-                        ? "bg-primary text-primary-foreground border-primary"
+                        ? "bg-primary text-[#D6B56D]-foreground border-primary"
                         : "border-border text-muted-foreground hover:bg-muted"
                         }`}
                     >
@@ -2440,7 +2507,7 @@ export function OfferManager({
                       type="button"
                       onClick={() => setBannerShowOverlay(false)}
                       className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors ${!bannerShowOverlay
-                        ? "bg-primary text-primary-foreground border-primary"
+                        ? "bg-primary text-[#D6B56D]-foreground border-primary"
                         : "border-border text-muted-foreground hover:bg-muted"
                         }`}
                     >
@@ -2516,20 +2583,22 @@ export function OfferManager({
                       <button
                         type="button"
                         onClick={() => setOfferType("percent")}
-                        className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${offerType === "percent"
-                          ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                          : "border-border text-muted-foreground hover:bg-muted"
-                          }`}
+                        className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+  offerType === "percent"
+    ? "bg-[#D6B56D] text-[#111111] border-[#D6B56D] shadow-xs"
+    : "border-[#806638]/50 text-[#B8B0A0] bg-[#171717] hover:bg-[#29251D] hover:text-[#E3C477]"
+}`}
                       >
                         Percentage (%)
                       </button>
                       <button
                         type="button"
                         onClick={() => setOfferType("flat")}
-                        className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${offerType === "flat"
-                          ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                          : "border-border text-muted-foreground hover:bg-muted"
-                          }`}
+                        className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+  offerType === "flat"
+    ? "bg-[#D6B56D] text-[#111111] border-[#D6B56D] shadow-xs"
+    : "border-[#806638]/50 text-[#B8B0A0] bg-[#171717] hover:bg-[#29251D] hover:text-[#E3C477]"
+}`}
                       >
                         Flat (₹)
                       </button>
@@ -2550,7 +2619,7 @@ export function OfferManager({
                       onChange={(e) => setOfferValue(e.target.value)}
                       required
                       disabled={isPending}
-                      className="font-mono text-sm"
+                      className="font-mono text-sm bg-[#171717] border-[#806638]/50 text-[#F1E8D5] focus-visible:ring-[#D6B56D]"
                     />
                   </Field>
                 </div>
@@ -2563,7 +2632,7 @@ export function OfferManager({
                     value={offerExpiry}
                     onChange={(e) => setOfferExpiry(e.target.value)}
                     disabled={isPending}
-                    className="text-xs"
+                    className="text-xs bg-[#171717] border-[#806638]/50 text-[#F1E8D5] focus-visible:ring-[#D6B56D]"
                   />
                   <FieldDescription className="text-[10px]">
                     Discount ends on this date
@@ -2571,14 +2640,14 @@ export function OfferManager({
                 </Field>
               </div>
 
-              <div className="rounded-lg bg-muted/40 p-3 text-[11px] text-muted-foreground">
+              <div className="rounded-lg bg-[#1D1D1D] border border-[#806638]/40 p-3 text-[11px] text-[#B8B0A0]">
                 <span className="font-semibold text-foreground">💡 Flexible Saree Linking: </span>
                 You don&apos;t need products right now. Once created, you can link or unlink sarees
                 to this offer whenever you like using the &quot;Manage Sarees&quot; button.
               </div>
             </div>
 
-            <DialogFooter className="p-3 sm:p-4 border-t border-border/50 shrink-0 bg-muted/40 gap-2 sm:gap-0">
+            <DialogFooter className="p-3 sm:p-4 border-t border-[#806638]/40 shrink-0 bg-[#171717] gap-2 sm:gap-0">
               <Button
                 type="button"
                 variant="outline"
@@ -2588,7 +2657,7 @@ export function OfferManager({
               >
                 Cancel
               </Button>
-              <Button type="submit" size="sm" disabled={isPending} className="gap-1.5 shadow-xs">
+              <Button type="submit" size="sm" disabled={isPending} className="gap-1.5 shadow-xs bg-[#D6B56D] text-[#111111] hover:bg-[#E3C477] border border-[#D6B56D]">
                 {isPending && <Spinner className="h-3.5 w-3.5" />}
                 <span>{editingCampaignId ? "Save Changes" : "Create Offer"}</span>
               </Button>
@@ -2600,9 +2669,9 @@ export function OfferManager({
       {/* DIALOG 3: Manage Sarees for Campaign */}
       <Dialog open={manageDialogOpen} onOpenChange={setManageDialogOpen}>
         <DialogContent className="max-w-2xl w-[calc(100%-2rem)] max-h-[88vh] flex flex-col p-0 overflow-hidden">
-          <DialogHeader className="p-4 sm:p-5 pb-3 border-b border-border/50 shrink-0 bg-popover">
+          <DialogHeader className="p-4 sm:p-5 pb-3 border-b border-[#806638]/40 shrink-0 bg-[#171717]">
             <DialogTitle className="font-serif text-xl flex items-center gap-2">
-              <Tag className="h-5 w-5 text-primary" />
+              <Tag className="h-5 w-5 text-[#D6B56D]" />
               <span>Manage Sarees for &ldquo;{activeManagingCampaign?.name}&rdquo;</span>
             </DialogTitle>
             <DialogDescription className="text-xs">
@@ -2619,7 +2688,7 @@ export function OfferManager({
                 placeholder="Search by saree name or SKU..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 text-xs h-8"
+                className="pl-8 text-xs h-8 bg-[#171717] border-[#806638]/50 text-[#F1E8D5] placeholder:text-[#817969] focus-visible:ring-[#D6B56D]"
               />
             </div>
 
@@ -2627,7 +2696,7 @@ export function OfferManager({
               <select
                 value={selectedCategoryFilter}
                 onChange={(e) => setSelectedCategoryFilter(e.target.value)}
-                className="h-8 rounded-lg border border-border bg-background px-2.5 text-xs text-foreground focus:outline-hidden focus:ring-1 focus:ring-primary"
+                className="h-8 rounded-lg border border-[#806638]/50 bg-[#171717] px-2.5 text-xs text-[#F1E8D5] focus:outline-hidden focus:ring-1 focus:ring-[#D6B56D]"
               >
                 <option value="all">All Categories</option>
                 {categories.map((c) => (
@@ -2642,7 +2711,7 @@ export function OfferManager({
                 variant="outline"
                 size="sm"
                 onClick={selectAllFiltered}
-                className="h-8 text-[11px] px-2.5"
+                className="h-8 text-[11px] px-2.5 border-[#806638]/50 bg-[#1D1D1D] text-[#D8CFBD] hover:bg-[#29251D] hover:text-[#E3C477]"
                 disabled={filteredPickerProducts.length === 0}
               >
                 Select All
@@ -2652,7 +2721,7 @@ export function OfferManager({
                 variant="ghost"
                 size="sm"
                 onClick={clearSelection}
-                className="h-8 text-[11px] px-2 text-muted-foreground hover:text-foreground"
+                className="h-8 text-[11px] px-2 text-[#B8B0A0] hover:text-[#E3C477] hover:bg-[#29251D]"
                 disabled={selectedProductIds.length === 0}
               >
                 Clear
@@ -2681,21 +2750,22 @@ export function OfferManager({
                     onClick={() => {
                       if (!isLockedOther) toggleProductSelect(p.id);
                     }}
-                    className={`flex items-center justify-between p-2.5 rounded-lg transition-colors pt-2.5 ${isLockedOther
-                      ? "opacity-55 cursor-not-allowed bg-muted/20"
-                      : isSelected
-                        ? "bg-primary/5 border border-primary/20 cursor-pointer"
-                        : "hover:bg-muted/40 cursor-pointer"
-                      }`}
+                    className={`flex items-center justify-between p-2.5 rounded-lg transition-colors pt-2.5 ${
+  isLockedOther
+    ? "opacity-55 cursor-not-allowed bg-[#171717] border border-[#806638]/20"
+    : isSelected
+      ? "bg-[#29251D] border border-[#D6B56D]/50 cursor-pointer"
+      : "bg-[#1D1D1D] border border-transparent hover:border-[#806638]/40 hover:bg-[#29251D] cursor-pointer"
+}`}
                   >
                     <div className="flex items-center gap-3 min-w-0 flex-1">
-                      <div className="shrink-0 text-primary">
+                      <div className="shrink-0 text-[#D6B56D]">
                         {isLockedOther ? (
                           <Lock className="h-4 w-4 text-muted-foreground" />
                         ) : isSelected ? (
-                          <CheckSquare className="h-4 w-4 text-primary" />
+                          <CheckSquare className="h-4 w-4 text-[#D6B56D]" />
                         ) : (
-                          <Square className="h-4 w-4 text-muted-foreground/60" />
+                          <Square className="h-4 w-4 text-[#817969]" />
                         )}
                       </div>
 
@@ -2736,7 +2806,7 @@ export function OfferManager({
                             </>
                           )}
                           <span>•</span>
-                          <span className={p.stock > 0 ? "text-green-600 font-medium" : "text-destructive"}>
+                          <span className={p.stock > 0 ? "text-[#D6B56D] font-medium" : "text-destructive"}>
                             {p.stock > 0 ? `${p.stock} in stock` : "Out of stock"}
                           </span>
                         </div>
@@ -2745,11 +2815,11 @@ export function OfferManager({
 
                     <div className="shrink-0 pl-3">
                       {isLockedOther ? (
-                        <Badge variant="outline" className="text-[10px] text-amber-700 border-amber-400 bg-amber-50">
+                        <Badge variant="outline" className="text-[10px] text-[#E3C477] border-[#806638]/60 bg-[#29251D]">
                           Locked: {otherEnrollment?.campaignName}
                         </Badge>
                       ) : isSelected ? (
-                        <Badge variant="default" className="text-[10px] gap-1">
+                        <Badge variant="outline" className="text-[10px] gap-1 text-[#E3C477] border-[#806638]/60 bg-[#29251D]">
                           <Check className="h-3 w-3" />
                           <span>Included</span>
                         </Badge>
@@ -2765,7 +2835,7 @@ export function OfferManager({
             )}
           </div>
 
-          <DialogFooter className="p-3 sm:p-4 border-t border-border/50 shrink-0 bg-muted/40 flex items-center justify-between sm:justify-between w-full">
+          <DialogFooter className="p-3 sm:p-4 border-t border-[#806638]/40 shrink-0 bg-[#171717] flex items-center justify-between sm:justify-between w-full">
             <span className="text-xs font-mono text-muted-foreground">
               {selectedProductIds.length} saree{selectedProductIds.length === 1 ? "" : "s"} selected
             </span>
@@ -2784,7 +2854,7 @@ export function OfferManager({
                 size="sm"
                 disabled={isPending || productList.length === 0}
                 onClick={handleSaveProductsToCampaign}
-                className="gap-1.5 shadow-xs"
+                className="gap-1.5 shadow-xs bg-[#D6B56D] text-[#111111] hover:bg-[#E3C477] border border-[#D6B56D]"
               >
                 {isPending && <Spinner className="h-3.5 w-3.5" />}
                 <span>Save Sarees ({selectedProductIds.length})</span>
