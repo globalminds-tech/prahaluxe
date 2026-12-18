@@ -74,7 +74,7 @@ export default async function AdminProductsPage() {
     <div className="space-y-6">
       {/* Top Banner / Heading */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#D5CCBB]/80">
-        <div>
+        <div className="admin-heading">
           <div className="flex items-center gap-2.5">
             <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1712]">
               Product Catalog

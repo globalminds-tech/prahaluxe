@@ -275,3 +275,77 @@ body:has([data-admin-header]) [data-sonner-toaster][data-sonner-theme] {
   --success-border: #d8cebe;
   --success-text: #1c1712;
 }
+
+/* Admin pages: the dark gold gradient of the homepage story section, with cards kept light */
+.admin-shell,
+header[data-admin-header] {
+  background: linear-gradient(135deg, #1c1408 0%, #3d2d0e 35%, #6b4e16 55%, #3d2d0e 75%, #1c1408 100%);
+}
+
+.admin-shell {
+  background-attachment: fixed;
+}
+
+header[data-admin-header] :is(a, a span, a svg, button, button span, button svg, form svg) {
+  color: #f5e9cc;
+}
+
+header[data-admin-header] :is(a, button):hover {
+  background-color: rgba(247, 209, 116, 0.14);
+}
+
+header[data-admin-header] nav a[aria-current="page"] :is(span, svg) {
+  color: #f7d174;
+}
+
+header[data-admin-header] a[title="Navigate to Customer Storefront"] {
+  background-color: transparent;
+  border-color: rgba(198, 167, 120, 0.5);
+}
+
+header[data-admin-header] [data-admin-badge] {
+  border-color: rgba(198, 167, 120, 0.5);
+}
+
+header[data-admin-header] [data-admin-badge] svg {
+  color: #f5e9cc;
+}
+
+.admin-shell .admin-heading {
+  border-color: rgba(198, 167, 120, 0.35);
+}
+
+.admin-shell .admin-heading h1 {
+  color: #f7d174;
+}
+
+.admin-shell .admin-heading p {
+  color: #f5e9cc;
+}
+
+.admin-shell .admin-heading :is([data-slot="badge"], h1 + span) {
+  color: #f5e9cc;
+  border-color: rgba(198, 167, 120, 0.5);
+  background-color: rgba(247, 209, 116, 0.12);
+}
+
+.admin-shell div:has(> div > .admin-heading),
+.admin-shell div:has(> .admin-heading) {
+  border-color: rgba(198, 167, 120, 0.35);
+}
+
+
+header[data-admin-header] .gold-quote {
+  background: none;
+  -webkit-text-fill-color: #f7d174;
+  color: #f7d174;
+}
+
+/* `white` is dark brown in this theme: in admin, keep surfaces light and text on dark fills readable */
+body:has([data-admin-header]) .bg-white {
+  background-color: #fffdf8;
+}
+
+body:has([data-admin-header]) .text-white {
+  color: #fffdf8;
+}

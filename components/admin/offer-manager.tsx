@@ -990,7 +990,7 @@ export function OfferManager({
     <div className="space-y-8 max-w-7xl mx-auto pb-16">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D5CCBB]/80 pb-5">
-        <div>
+        <div className="admin-heading">
           <div className="flex items-center gap-2.5">
             <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1712]">
               Offers & Banners

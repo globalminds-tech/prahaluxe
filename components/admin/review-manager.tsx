@@ -130,7 +130,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
     <div className="space-y-6">
       {/* Top Banner / Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
+        <div className="admin-heading">
           <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#30251F]">
             Customer Reviews & Moderation
           </h1>

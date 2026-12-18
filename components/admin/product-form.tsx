@@ -493,7 +493,7 @@ export function ProductForm({
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
-          <div>
+          <div className="admin-heading">
             <h1 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#1C1712]">
               {isEditing ? `Edit: ${initialData?.name ?? "Product"}` : "Add New Saree"}
             </h1>

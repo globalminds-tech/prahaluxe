@@ -72,11 +72,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
     <>
       <header
         data-admin-header
-        className="sticky top-0 z-40 border-b border-[#D5CCBB]/80 shadow-[0_2px_12px_rgba(28,23,18,0.04)] backdrop-blur-md"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(255, 252, 245, 0.98) 0%, rgba(249, 244, 235, 0.96) 60%, rgba(228, 221, 205, 0.94) 100%)",
-        }}
+        className="sticky top-0 z-40 border-b border-[#C6A778]/35 shadow-[0_2px_16px_rgba(10,7,2,0.35)]"
       >
         <div className="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-22 lg:h-24 flex items-center justify-between gap-3 lg:gap-6">
           {/* MOBILE/TABLET ONLY: Hamburger & Logo (< 1280px / xl) */}
@@ -131,6 +127,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={active ? "page" : undefined}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs 2xl:text-[13px] font-medium tracking-wide transition-all duration-200 relative shrink-0 whitespace-nowrap ${
                       active
                         ? "text-[#1C1712] bg-[#1C1712]/8 font-semibold"
@@ -140,7 +137,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                     <Icon className={`h-3.5 w-3.5 2xl:h-4 2xl:w-4 ${active ? "text-[#1C1712]" : "text-[#30251F]/60"}`} />
                     <span>{item.label}</span>
                     {active && (
-                      <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#1C1712] rounded-full" />
+                      <span className="absolute bottom-0 left-2 right-2 h-[2px] bg-[#F7D174] rounded-full" />
                     )}
                   </Link>
                 );
@@ -188,6 +185,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
 
             {/* Admin Badge: Compact icon, email shown on hover */}
             <div
+              data-admin-badge
               title={adminEmail}
               className="hidden xl:flex items-center gap-1.5 text-xs text-[#30251F]/85 font-mono bg-[#1C1712]/8 border border-[#1C1712]/15 px-2.5 py-1 rounded-full shadow-2xs cursor-default"
             >

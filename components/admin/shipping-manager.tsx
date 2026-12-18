@@ -61,7 +61,7 @@ export function ShippingManager({ initialOptions }: ShippingManagerProps) {
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       {/* Header */}
-      <div className="border-b border-[#D5CCBB]/80 pb-4">
+      <div className="admin-heading border-b border-[#D5CCBB]/80 pb-4">
         <h1 className="text-3xl font-bold tracking-tight text-[#1C1712] font-serif">Shipping Charges</h1>
         <p className="text-sm text-[#6B5A4A] mt-1 font-sans">
           Configure standard and express delivery rates applied during checkout across India.
