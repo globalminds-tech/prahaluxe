@@ -1,0 +1,121 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { ArrowRight, Heart, Minus, Plus, ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { useCart } from "@/hooks/use-cart";
+import { useWishlist } from "@/hooks/use-wishlist";
+
+interface ProductActionsProps {
+  sku: string;
+  name: string;
+  stock: number;
+}
+
+export function ProductActions({ sku, name, stock }: ProductActionsProps) {
+  const router = useRouter();
+  const [qty, setQty] = useState(1);
+  const { addItem, items } = useCart();
+  const { isInWishlist, toggleWishlist } = useWishlist();
+
+  const isFavorited = isInWishlist(sku);
+  const isOutOfStock = stock <= 0;
+
+  const handleAddToCart = () => {
+    if (isOutOfStock) return;
+    const added = addItem(sku, qty, stock);
+    if (!added) {
+      toast.error(`Cannot add more. You have reached the available stock limit (${stock}) for "${name}".`);
+      return;
+    }
+    toast.success(`Added ${qty} × "${name}" to your bag!`);
+  };
+
+  const handleToggleWishlist = () => {
+    toggleWishlist(sku);
+    if (!isFavorited) {
+      toast.success(`Saved "${name}" to your wishlist`);
+    }
+  };
+
+  const handleCheckout = () => {
+    if (isOutOfStock) return;
+    const alreadyInCart = items.some((i) => i.sku === sku);
+    if (!alreadyInCart) {
+      addItem(sku, qty, stock);
+    }
+    router.push("/checkout");
+  };
+
+  return (
+    <div className="space-y-4 pt-4 border-t border-border/60">
+      {/* Quantity & Add to Cart row */}
+      <div className="flex items-center gap-3">
+        {/* Quantity selector */}
+        <div className="flex items-center border border-border rounded-lg bg-background h-11 px-1">
+          <button
+            type="button"
+            disabled={qty <= 1 || isOutOfStock}
+            onClick={() => setQty((q) => Math.max(1, q - 1))}
+            className="h-9 w-9 flex items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-30"
+          >
+            <Minus className="h-4 w-4" />
+          </button>
+          <span className="w-8 text-center text-sm font-mono font-medium">{qty}</span>
+          <button
+            type="button"
+            disabled={qty >= stock || isOutOfStock}
+            onClick={() => {
+              if (qty >= stock) {
+                toast.error(`Only ${stock} items available in stock.`);
+                return;
+              }
+              setQty((q) => q + 1);
+            }}
+            className="h-9 w-9 flex items-center justify-center text-muted-foreground hover:text-foreground disabled:opacity-30"
+          >
+            <Plus className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Add to Bag Button */}
+        <Button
+          size="lg"
+          disabled={isOutOfStock}
+          onClick={handleAddToCart}
+          className="flex-1 h-11 gap-2 shadow-md text-sm rounded-full bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] font-semibold border border-brand/40 transition-all duration-300"
+        >
+          <ShoppingBag className="h-4 w-4" />
+          <span>{isOutOfStock ? "Out of Stock" : "Add to Shopping Bag"}</span>
+        </Button>
+
+        {/* Wishlist Button */}
+        <Button
+          size="icon-lg"
+          variant="outline"
+          onClick={handleToggleWishlist}
+          aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
+          className={`h-11 w-11 shrink-0 ${
+            isFavorited ? "text-red-500 border-red-200 bg-red-50 dark:bg-red-950/20" : ""
+          }`}
+        >
+          <Heart className={`h-5 w-5 ${isFavorited ? "fill-red-500" : ""}`} />
+        </Button>
+      </div>
+
+      {/* Direct Checkout Button */}
+      <Button
+        type="button"
+        size="lg"
+        disabled={isOutOfStock}
+        onClick={handleCheckout}
+        className="w-full h-11 rounded-full bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] font-semibold text-sm gap-2 shadow-md transition-all"
+      >
+        <span>{isOutOfStock ? "Out of Stock" : "Proceed to Checkout"}</span>
+        {!isOutOfStock && <ArrowRight className="h-4 w-4" />}
+      </Button>
+    </div>
+  );
+}
