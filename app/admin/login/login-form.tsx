@@ -67,7 +67,7 @@ export function LoginForm() {
                 required
                 placeholder="admin@nivi.in"
                 disabled={isPending}
-                className="pl-10 h-11 bg-white border-[#D5CCBB] text-[#30251F] placeholder:text-[#6B5A4A]/50 focus-visible:border-[#1C1712] focus-visible:ring-[#1C1712] rounded-xl shadow-2xs"
+                className="pl-10 h-11 bg-[#FFFDF8] dark:bg-[#FFFDF8] border-[#D5CCBB] text-[#30251F] dark:text-[#30251F] placeholder:text-[#6B5A4A]/60 dark:placeholder:text-[#6B5A4A]/60 focus-visible:border-[#1C1712] focus-visible:ring-[#1C1712] rounded-xl shadow-2xs"
               />
               <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-[#1C1712]/70 pointer-events-none" />
             </div>
@@ -89,7 +89,7 @@ export function LoginForm() {
                 required
                 placeholder="••••••••••••"
                 disabled={isPending}
-                className="pl-10 pr-10 h-11 bg-white border-[#D5CCBB] text-[#30251F] placeholder:text-[#6B5A4A]/50 focus-visible:border-[#1C1712] focus-visible:ring-[#1C1712] rounded-xl shadow-2xs"
+                className="pl-10 pr-10 h-11 bg-[#FFFDF8] dark:bg-[#FFFDF8] border-[#D5CCBB] text-[#30251F] dark:text-[#30251F] placeholder:text-[#6B5A4A]/60 dark:placeholder:text-[#6B5A4A]/60 focus-visible:border-[#1C1712] focus-visible:ring-[#1C1712] rounded-xl shadow-2xs"
               />
               <Lock className="absolute left-3.5 top-3.5 h-4 w-4 text-[#1C1712]/70 pointer-events-none" />
               <button
