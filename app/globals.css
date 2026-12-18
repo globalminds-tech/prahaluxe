@@ -1,0 +1,277 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-bodoni);
+  --font-bodoni: var(--font-bodoni);
+  --font-cinzel: var(--font-cinzel);
+  --font-serif: var(--font-display);
+  --font-script: var(--font-great-vibes), "Great Vibes", cursive;
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-success: var(--success);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── Praha Luxe Warm Ivory & Antique Gold Palette ── */
+  --color-nivi-beige: #FAF6EE;
+  --color-nivi-ivory: #FFFDF8;
+  --color-nivi-green: #B5945B;
+  --color-nivi-gold: #C6A778;
+  --color-nivi-rose: #C6A778;
+  --color-nivi-blush: #EFE9DC;
+  --color-nivi-dark: #1C1712;
+  --color-nivi-muted: #9E7D45;
+  --color-nivi-border: #D8CEBE;
+
+  /* Legacy aliases for backward compatibility */
+  --color-deep-teal: #B5945B;
+  --color-peacock: #C6A778;
+  --color-ocean: #B5945B;
+  --color-turquoise: #D4B483;
+  --color-seafoam: #9F825A;
+  --color-jade: #8C714D;
+  --color-copper: #B5945B;
+  --color-copper-light: #D4B483;
+  --color-copper-shine: #E5CBA3;
+}
+
+/* Praha Luxe — Warm Ivory (#FAF6EE) & Antique Gold (#C6A778) */
+:root,
+.light,
+.dark {
+  --color-beige: #FAF6EE;
+  --color-ivory: #FFFDF8;
+  --color-green: #B5945B;
+  --color-gold: #C6A778;
+  --color-dusty-rose: #C6A778;
+  --color-text: #1C1712;
+  --color-text-muted: #9E7D45;
+  --color-border: #D8CEBE;
+  --color-blush: #EFE9DC;
+  --color-white: #1C1712;
+
+  --background: #FAF6EE;
+  --foreground: #1C1712;
+  --card: #FFFDF8;
+  --card-foreground: #1C1712;
+  --popover: #FFFDF8;
+  --popover-foreground: #1C1712;
+  --primary: #C6A778;
+  --primary-foreground: #1C1712;
+  --secondary: #EFE9DC;
+  --secondary-foreground: #1C1712;
+  --muted: #EFE9DC;
+  --muted-foreground: #9E7D45;
+  --accent: #EFE9DC;
+  --accent-foreground: #1C1712;
+  --destructive: #dc2626;
+  --success: #B5945B;
+  --brand: #C6A778;
+  --brand-foreground: #1C1712;
+  --border: #D8CEBE;
+  --input: #D8CEBE;
+  --ring: #B5945B;
+  --chart-1: #C6A778;
+  --chart-2: #B5945B;
+  --chart-3: #8C714D;
+  --chart-4: #D4B483;
+  --chart-5: #5E4B35;
+  --radius: 0.75rem;
+  --sidebar: #FAF6EE;
+  --sidebar-foreground: #1C1712;
+  --sidebar-primary: #C6A778;
+  --sidebar-primary-foreground: #1C1712;
+  --sidebar-accent: #EFE9DC;
+  --sidebar-accent-foreground: #1C1712;
+  --sidebar-border: #D8CEBE;
+  --sidebar-ring: #B5945B;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(ellipse at 18% 0%, rgba(198, 167, 120, 0.08), transparent 55%),
+      radial-gradient(ellipse at 85% 35%, rgba(198, 167, 120, 0.05), transparent 50%);
+    background-attachment: fixed;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+.font-script {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive !important;
+}
+
+.font-bodoni {
+  font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+}
+
+.font-cinzel {
+  font-family: var(--font-cinzel), "Cinzel", Georgia, serif;
+}
+
+/* ── Praha Luxe Opening Curtain Intro ── */
+/* Set by the script in app/layout.tsx once the intro has played or is not wanted */
+html[data-intro-done] .praha-hero-playing {
+  display: none;
+}
+
+.praha-curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: #070707;
+  background-image:
+    radial-gradient(ellipse 90% 85% at 50% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.25) 65%, rgba(0, 0, 0, 0.72) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #030303 0vw,
+      #101010 1.3vw,
+      #1d1c1a 2.6vw,
+      #292724 3.5vw,
+      #181715 4.6vw,
+      #0b0b0b 5.9vw,
+      #020202 7vw
+    );
+  will-change: transform;
+}
+
+.praha-curtain-left {
+  left: 0;
+  border-right: 1px solid rgba(216, 180, 103, 0.35);
+  box-shadow: 2vw 0 5vw rgba(0, 0, 0, 0.9);
+}
+
+.praha-curtain-right {
+  right: 0;
+  border-left: 1px solid rgba(216, 180, 103, 0.35);
+  box-shadow: -2vw 0 5vw rgba(0, 0, 0, 0.9);
+}
+
+.praha-hero-playing .praha-curtain-left {
+  animation: prahaCurtainLeft 1.75s cubic-bezier(0.76, 0, 0.24, 1) 1.65s forwards;
+}
+
+.praha-hero-playing .praha-curtain-right {
+  animation: prahaCurtainRight 1.75s cubic-bezier(0.76, 0, 0.24, 1) 1.65s forwards;
+}
+
+.praha-intro-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 42% 48% at 50% 48%, rgba(243, 217, 153, 0.22) 0%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+.praha-hero-playing .praha-intro-spotlight {
+  animation: prahaFadeOut 1s ease 1.8s forwards;
+}
+
+.praha-hero-playing .praha-intro-logo {
+  animation: prahaLogoSequence 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes prahaLogoSequence {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes prahaCurtainLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-102%, 0, 0);
+  }
+}
+
+@keyframes prahaCurtainRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(102%, 0, 0);
+  }
+}
+
+@keyframes prahaFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Admin pages: success toasts use the brown/gold palette instead of green */
+body:has([data-admin-header]) [data-sonner-toaster][data-sonner-theme] {
+  --success-bg: #faf6ee;
+  --success-border: #d8cebe;
+  --success-text: #1c1712;
+}
