@@ -1,220 +1,202 @@
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone, Sparkles } from "lucide-react";
+import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Header } from "@/components/store/header";
 import { Footer } from "@/components/store/footer";
 import { GoldText } from "@/components/store/gold-text";
 
 export const metadata = {
-  title: "About Us · NiVi — Handcrafted Sarees, Born of Heritage & Friendship",
+  title: "About Us · Praha Luxe — Woven with Tradition, Styled for Today",
   description:
-    "NiVi is a celebration of timeless Indian elegance, born from a beautiful friendship between Nirmala (“Ni”) and Vijayakala (“Vi”). Discover our handcrafted saree collections.",
+    "PRAHA LUXE was born from a shared dream between founders Smitha Rajesh and Sridevi Sriram — a Dubai fashion boutique celebrating confidence, individuality, and elegance.",
 };
+
+const CURATED_COLLECTIONS = [
+  "Elegant ethnic wear",
+  "Chic western wear",
+  "Beautiful collections for kids",
+  "Fashion jewellery and accessories",
+  "Customised return gifts designed with care for special occasions",
+];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#E4DDCD] text-[#4A2E18] selection:bg-[#073C35]/15 selection:text-[#073C35] antialiased">
+    <div className="min-h-screen flex flex-col bg-[#0F0D0B] text-[#E8DFD3] selection:bg-[#C9A87C]/20 selection:text-[#E8C77B] antialiased">
       {/* ── STORE HEADER ── */}
       <Header />
 
-      {/* Main content: unboxed overall page with balanced top spacing */}
-      <main className="flex-1 relative overflow-hidden pt-6 sm:pt-8 md:pt-10 pb-16 sm:pb-24">
-        {/* Ambient atmospheric lighting - soft, glowing gold & emerald aura */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-b from-[#C9A45C]/12 via-[#073C35]/6 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <main className="flex-1 relative overflow-hidden pt-8 sm:pt-10 md:pt-12 pb-16 sm:pb-24">
+        {/* Ambient golden glow */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-b from-[#C9A45C]/10 via-[#C9A87C]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
         <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-3xl relative z-10">
           <div className="space-y-10 sm:space-y-12 text-center">
 
-            {/* ── 1. MASTHEAD / HEADER (Regal & Visually Appealing) ── */}
-            <div className="space-y-1 sm:space-y-1.5">
-              {/* Traditional Eyebrow / Brand Tagline */}
+            {/* ── 1. MASTHEAD / HEADER ── */}
+            <div className="space-y-1.5">
               <div className="flex items-center justify-center gap-3">
-                <span className="h-px w-8 sm:w-16 bg-[#8C6D37]/45" />
-                <span className="gold-quote text-base sm:text-lg md:text-xl tracking-normal text-[#694208] select-none">
+                <span className="h-px w-8 sm:w-16 bg-[#C9A87C]/45" />
+                <span className="gold-quote text-base sm:text-lg md:text-xl tracking-normal select-none">
                   Woven with Tradition, Styled for Today.
                 </span>
-                <span className="h-px w-8 sm:w-16 bg-[#8C6D37]/45" />
+                <span className="h-px w-8 sm:w-16 bg-[#C9A87C]/45" />
               </div>
 
-              {/* Bold Script Title */}
-              <div className="-mt-1 sm:-mt-1.5">
-                <GoldText className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl block font-bold drop-shadow-sm">
+              <div className="-mt-1">
+                <GoldText className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl block font-bold">
                   About Us
                 </GoldText>
               </div>
 
-              {/* Ornamental Diamond */}
-              <div className="flex items-center justify-center gap-2 text-[#8C6D37]/70">
+              <div className="flex items-center justify-center gap-2 text-[#C9A87C]/80">
                 <span className="text-xs sm:text-sm">✦</span>
               </div>
             </div>
 
-            {/* ── 2. STANZA 1: ORIGIN & FRIENDSHIP (Bold Serif Typography) ── */}
+            {/* ── 2. VISION & ORIGIN ── */}
             <div className="max-w-2xl mx-auto">
-              <h2 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#4A2E18] font-bold leading-[1.3] tracking-tight">
-                NiVi is a celebration of timeless Indian elegance, born from a cherished friendship and a shared love for the art of the saree.
+              <h2 className="font-serif text-2xl sm:text-3xl md:text-[2rem] text-[#E8C77B] font-semibold leading-[1.35] tracking-tight">
+                PRAHA LUXE was born from a shared dream between two friends who believe that fashion is more than clothing: it is a way for every woman to express her confidence, individuality, and elegance.
               </h2>
             </div>
 
-            {/* ── 3. FOUNDERS EMBLEM & IDENTITY (Grand, Subtle Container with Elegant Italic Typography) ── */}
-            <div className="relative rounded-3xl bg-gradient-to-b from-[#FAF6EE] via-[#F6F1E5] to-[#FAF6EE] border border-[#C9A45C]/35 shadow-[0_12px_36px_rgba(7,60,53,0.06),0_0_0_1px_rgba(201,164,92,0.15)] p-6 sm:p-8 space-y-4 max-w-2xl mx-auto">
-              {/* Founders emblem banner: Ni ✦ Vi · Nirmala & Vijayakala */}
-              <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 py-2.5 px-6 rounded-2xl bg-[#FFFDF9] border border-[#C9A45C]/35 shadow-2xs text-[#996515]">
-                {/* Monogram with flowing italic serif in signature NiVi logo gold */}
-                <div className="flex items-center gap-2 font-serif italic text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight select-none text-[#996515]">
-                  <span>Ni</span>
-                  <span className="not-italic text-lg sm:text-xl text-[#C9A45C]">✦</span>
-                  <span>Vi</span>
-                </div>
-
-                <span className="hidden sm:inline-block h-8 w-px bg-[#8C6D37]/35" />
-
-                {/* Founders' Names with graceful italic serif in signature NiVi logo gold */}
-                <div className="font-serif italic text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-[#996515]">
-                  <span>Nirmala &amp; Vijayakala</span>
+            {/* ── 3. FOUNDERS CARD ── */}
+            <div className="relative rounded-3xl bg-[#161310] border border-[#C9A87C]/35 shadow-[0_14px_40px_rgba(0,0,0,0.6)] p-6 sm:p-9 space-y-5 max-w-2xl mx-auto">
+              <div className="inline-flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4 py-2.5 px-6 rounded-2xl bg-[#1A1612] border border-[#C9A87C]/35 text-[#E8C77B]">
+                <span className="text-xs uppercase tracking-[0.22em] text-[#C4A25E] font-medium">
+                  Founded By
+                </span>
+                <span className="hidden sm:inline-block h-5 w-px bg-[#C9A87C]/35" />
+                <div className="font-serif italic text-xl sm:text-2xl md:text-3xl font-semibold tracking-wide text-[#F3D999]">
+                  Smitha Rajesh &amp; Sridevi Sriram
                 </div>
               </div>
 
-              {/* Story Narrative with Signature Heading Tone */}
-              <p className="font-serif text-base sm:text-lg md:text-xl text-[#5C381E] font-bold leading-relaxed pt-1">
-                Our name reflects the bond of its founders—
-                <span className="text-[#996515] font-extrabold italic mx-1">
-                  “Ni” for Nirmala
-                </span>
-                and
-                <span className="text-[#996515] font-extrabold italic mx-1">
-                  “Vi” for Vijayakala
-                </span>
-                —a lifelong friendship that blossomed into a shared dream of bringing authentic, heirloom-quality sarees to every woman.
+              <p className="text-sm sm:text-base text-[#E8DFD3] leading-relaxed">
+                Founded by <span className="text-[#E8C77B] font-medium">Smitha Rajesh</span> and{" "}
+                <span className="text-[#E8C77B] font-medium">Sridevi Sriram</span>, PRAHA LUXE represents a journey of passion, creativity, and entrepreneurial spirit. Coming from diverse professional backgrounds, both founders bring unique experiences that shape the boutique&apos;s vision.
+              </p>
+
+              <p className="text-sm sm:text-base text-[#C4B5A2] leading-relaxed">
+                Smitha brings her experience from the logistics industry, along with her hands-on experience of managing a boutique on a smaller scale, giving PRAHA LUXE a strong operational and fashion foundation. Sridevi, a teacher-turned-entrepreneur, has a rich background in marketing and education, combining creativity with a deep understanding of people and trends. Together, they envisioned a boutique that celebrates style, culture and individuality while offering carefully handpicked collections for modern women and children.
               </p>
             </div>
 
             {/* Hairline Separator */}
-            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#8C6D37]/45 to-transparent" />
+            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#C9A87C]/45 to-transparent" />
 
-            {/* ── 4. STANZA 2: CURATION & CRAFTSMANSHIP (Bold & Elegant) ── */}
-            <div className="max-w-2xl mx-auto space-y-3.5">
-              <h3 className="font-serif text-xl sm:text-2xl md:text-3xl text-[#4A2E18] font-bold leading-snug">
-                At NiVi, we curate sarees that unite centuries-old heritage, impeccable handloom craftsmanship, and modern grace.
+            {/* ── 4. CURATED RANGE ── */}
+            <div className="max-w-2xl mx-auto space-y-5">
+              <h3 className="font-serif text-xl sm:text-2xl md:text-3xl text-[#E8C77B] font-semibold leading-snug">
+                At PRAHA LUXE, we bring together a thoughtfully selected range of:
               </h3>
-              <p className="font-serif text-base sm:text-lg text-[#5C381E] font-bold leading-relaxed">
-                From pure Kanchipuram silks and ornate Banarasi zari to breathable Sungudi cottons and featherlight festive drapes, every saree is thoughtfully handpicked to ensure every woman feels confident, poised, and radiant.
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                {CURATED_COLLECTIONS.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-xl bg-[#161310] border border-[#332B23] px-4 py-3 text-sm text-[#E8DFD3]"
+                  >
+                    <span className="text-[#C9A87C] mt-0.5 shrink-0">✦</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-sm sm:text-base text-[#C4B5A2] leading-relaxed pt-1">
+                We aim to create a space where customers can discover fashion that feels personal, stylish and meaningful. Every piece at PRAHA LUXE is chosen with attention to detail, quality and the joy it brings to those who wear it.
               </p>
             </div>
 
             {/* Hairline Separator */}
-            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#8C6D37]/45 to-transparent" />
+            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#C9A87C]/45 to-transparent" />
 
-            {/* ── 5. FOUNDERS' ADDRESSES: PERAIYUR & MARAIMALAINAGAR (Clean, No Repetition) ── */}
+            {/* ── 5. DUBAI BOUTIQUE ADDRESS ── */}
             <div className="max-w-2xl mx-auto space-y-5">
               <div className="text-center space-y-1">
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#4A2E18]">
-                  Our Roots Across Tamil Nadu
+                <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-[#E8C77B]">
+                  Visit Our Boutique in Dubai
                 </h3>
-                <p className="font-serif text-base sm:text-lg text-[#5C381E] font-bold max-w-xl mx-auto leading-relaxed">
-                  Proudly rooted in Tamil Nadu, bridging heritage weaving clusters with doorstep delivery across India.
+                <p className="text-sm sm:text-base text-[#C4A25E] max-w-xl mx-auto leading-relaxed">
+                  Sarees | Kurtas | Kids | Accessories
                 </p>
               </div>
 
-              {/* Dual Address Columns (Stated cleanly once without duplication) */}
-              <div className="rounded-2xl bg-[#FAF6EE]/85 border border-[#C9A45C]/30 p-6 sm:p-7 shadow-[0_4px_20px_rgba(7,60,53,0.03)]">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 text-left">
-                  {/* Peraiyur Address */}
-                  <div className="space-y-2 sm:border-r sm:border-[#8C6D37]/25 sm:pr-6">
-                    <div className="flex items-start gap-3">
-                      <div className="h-8 w-8 rounded-lg bg-[#996515]/10 border border-[#996515]/20 flex items-center justify-center shrink-0 mt-0.5">
-                        <MapPin className="h-4 w-4 text-[#996515]" />
-                      </div>
-                      <div className="space-y-1">
-                        <h4 className="font-serif text-lg sm:text-xl font-bold text-[#4A2E18] leading-tight">
-                          Peraiyur
-                        </h4>
-                        <p className="text-sm text-[#5C381E] font-serif font-bold leading-relaxed">
-                          Madurai District, Tamil Nadu, India.
-                        </p>
-                      </div>
-                    </div>
+              <div className="rounded-2xl bg-[#161310] border border-[#C9A87C]/30 p-6 sm:p-7 text-left">
+                <div className="flex items-start gap-3.5">
+                  <div className="h-9 w-9 rounded-lg bg-[#C9A87C]/15 border border-[#C9A87C]/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <MapPin className="h-4 w-4 text-[#E8C77B]" />
                   </div>
-
-                  {/* Maraimalainagar Address */}
-                  <div className="space-y-2 sm:pl-2">
-                    <div className="flex items-start gap-3">
-                      <div className="h-8 w-8 rounded-lg bg-[#996515]/10 border border-[#996515]/20 flex items-center justify-center shrink-0 mt-0.5">
-                        <MapPin className="h-4 w-4 text-[#996515]" />
-                      </div>
-                      <div className="space-y-1">
-                        <h4 className="font-serif text-lg sm:text-xl font-bold text-[#4A2E18] leading-tight">
-                          Maraimalainagar
-                        </h4>
-                        <p className="text-sm text-[#5C381E] font-serif font-bold leading-relaxed">
-                          Chengalpattu District, Tamil Nadu, India.
-                        </p>
-                      </div>
-                    </div>
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-lg sm:text-xl font-semibold text-[#E8C77B] leading-tight">
+                      Praha Luxe General Trading LLC
+                    </h4>
+                    <p className="text-sm sm:text-base text-[#E8DFD3] leading-relaxed">
+                      Shop No 3, Al Zarouni Building 01, Al Warqa 1, Dubai, U.A.E
+                    </p>
                   </div>
                 </div>
               </div>
             </div>
 
             {/* Hairline Separator */}
-            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#8C6D37]/45 to-transparent" />
+            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#C9A87C]/45 to-transparent" />
 
-            {/* ── 6. CONTACT US DIRECTLY (Clean, Normal Number Styling) ── */}
+            {/* ── 6. CONTACT US DIRECTLY ── */}
             <div className="space-y-4 max-w-2xl mx-auto">
               <div className="space-y-1">
-                <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#4A2E18]">
+                <h4 className="font-serif text-xl sm:text-2xl font-semibold text-[#E8C77B]">
                   Contact Us Directly
                 </h4>
-                <p className="font-serif text-base sm:text-lg text-[#5C381E] font-bold leading-relaxed">
-                  Connect with us for personalized saree recommendations, styling advice &amp; orders.
+                <p className="text-sm sm:text-base text-[#C4A25E] leading-relaxed">
+                  Connect with us for personalized styling advice, bespoke gifting &amp; orders.
                 </p>
               </div>
 
-              {/* Normal number styling (sans-serif, clean & legible) */}
               <div className="flex items-center justify-center gap-2.5 sm:gap-3 flex-wrap text-xs sm:text-sm">
                 <a
-                  href="https://wa.me/919150992863?text=Hello%20NiVi%2C%20I%20would%20like%20to%20connect%20regarding%20your%20handcrafted%20sarees."
+                  href="https://wa.me/971545281812?text=Hello%20Praha%20Luxe%2C%20I%20would%20like%20to%20connect%20regarding%20your%20collections."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 rounded-full bg-[#073C35]/10 border border-[#073C35]/30 text-[#073C35] hover:bg-[#073C35] hover:text-[#FAF7F0] font-sans font-medium transition-all flex items-center gap-2 shadow-xs"
+                  className="px-4 py-2 rounded-full bg-[#C9A87C]/15 border border-[#C9A87C]/40 text-[#E8C77B] hover:bg-[#C9A87C] hover:text-[#0F0D0B] font-sans font-medium transition-all flex items-center gap-2"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
-                  <span>WhatsApp (+91 91509 92863)</span>
+                  <span>WhatsApp (+971 54 528 1812)</span>
                 </a>
                 <a
-                  href="tel:+919150992863"
-                  className="px-4 py-2 rounded-full bg-[#FAF6EE] border border-[#8C6D37]/40 text-[#694208] hover:bg-[#8C6D37] hover:text-[#FAF7F0] font-sans font-medium transition-all flex items-center gap-2 shadow-xs"
+                  href="tel:+971545281812"
+                  className="px-4 py-2 rounded-full bg-[#161310] border border-[#C9A87C]/35 text-[#E8C77B] hover:bg-[#C9A87C] hover:text-[#0F0D0B] font-sans font-medium transition-all flex items-center gap-2"
                 >
                   <Phone className="h-4 w-4 shrink-0" />
-                  <span>+91 91509 92863</span>
+                  <span>+971 54 528 1812</span>
                 </a>
                 <a
-                  href="mailto:connect@brandnivi.com"
-                  className="px-4 py-2 rounded-full bg-[#FAF6EE] border border-[#8C6D37]/40 text-[#694208] hover:bg-[#8C6D37] hover:text-[#FAF7F0] font-sans font-medium transition-all flex items-center gap-2 shadow-xs"
+                  href="mailto:namaste@prahaluxe.com"
+                  className="px-4 py-2 rounded-full bg-[#161310] border border-[#C9A87C]/35 text-[#E8C77B] hover:bg-[#C9A87C] hover:text-[#0F0D0B] font-sans font-medium transition-all flex items-center gap-2"
                 >
                   <Mail className="h-4 w-4 shrink-0" />
-                  <span>connect@brandnivi.com</span>
+                  <span>namaste@prahaluxe.com</span>
                 </a>
               </div>
             </div>
 
             {/* Hairline Separator */}
-            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#8C6D37]/45 to-transparent" />
+            <div className="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#C9A87C]/45 to-transparent" />
 
-            {/* ── 7. STANZA 3: THE POETIC CREED & INVITATION ── */}
+            {/* ── 7. CLOSING CREED & CTA ── */}
             <div className="space-y-5 max-w-2xl mx-auto">
               <blockquote>
-                <p className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#073C35] font-bold italic leading-snug tracking-tight">
-                  &ldquo;NiVi — where every weave tells a story, and every saree becomes a cherished memory.&rdquo;
+                <p className="font-serif text-xl sm:text-2xl md:text-3xl text-[#E8C77B] font-semibold italic leading-snug tracking-tight">
+                  &ldquo;PRAHA LUXE is more than a boutique; it is a celebration of friendship, creativity and the belief that every woman deserves to feel beautiful and confident in her own unique way.&rdquo;
                 </p>
               </blockquote>
 
               <div className="pt-2">
                 <Link
                   href="/collections"
-                  className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#073C35] hover:bg-[#073C35]/90 text-[#FAF7F0] font-bold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
+                  className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] font-semibold text-xs sm:text-sm tracking-wide transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105"
                 >
-                  <span>Explore Handcrafted Collections</span>
-                  <ArrowRight className="h-4 w-4 text-[#C9A45C] group-hover:translate-x-1 transition-transform" />
+                  <span>Explore Collections</span>
+                  <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
             </div>

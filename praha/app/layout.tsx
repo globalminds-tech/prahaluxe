@@ -24,12 +24,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "NiVi — Pure Sarees, Timeless Stories",
-    template: "%s · NiVi",
+    default: "Praha Luxe — Pure Sarees, Timeless Stories",
+    template: "%s · Praha Luxe",
   },
   description:
-    "Explore NiVi's curated collection of exquisite sarees that blend tradition, elegance, and modern grace. Delivered across India.",
-  openGraph: { type: "website", siteName: "NiVi", locale: "en_IN" },
+    "Explore Praha Luxe's curated collection of exquisite sarees that blend tradition, elegance, and modern grace. Delivered across India.",
+  openGraph: { type: "website", siteName: "Praha Luxe", locale: "en_IN" },
   robots: { index: true, follow: true },
   icons: {
     icon: [
@@ -43,8 +43,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#e4ddcd" },
-    { media: "(prefers-color-scheme: dark)", color: "#e4ddcd" },
+    { media: "(prefers-color-scheme: light)", color: "#0f0d0b" },
+    { media: "(prefers-color-scheme: dark)", color: "#0f0d0b" },
   ],
 };
 
@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${inter.variable} ${cormorant.variable} ${greatVibes.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" forcedTheme="dark" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster richColors position="top-center" />
         </ThemeProvider>

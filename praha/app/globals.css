@@ -53,78 +53,78 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 
-  /* ── NiVi Luxury Boutique Palette ── */
-  --color-nivi-beige: #E4DDCD;
-  --color-nivi-ivory: #FFFCF5;
-  --color-nivi-green: #073C35;
-  --color-nivi-gold: #C9A45C;
-  --color-nivi-rose: #DCAEB6;
-  --color-nivi-blush: #F9F0EC;
-  --color-nivi-dark: #30251F;
-  --color-nivi-muted: #6B5A4A;
-  --color-nivi-border: #D5CCBB;
+  /* ── Praha Luxe Obsidian & Champagne Gold Palette ── */
+  --color-nivi-beige: #0F0D0B;
+  --color-nivi-ivory: #1A1612;
+  --color-nivi-green: #C9A87C;
+  --color-nivi-gold: #C9A87C;
+  --color-nivi-rose: #B8976F;
+  --color-nivi-blush: #221D17;
+  --color-nivi-dark: #E8C77B;
+  --color-nivi-muted: #C4A25E;
+  --color-nivi-border: #332B23;
 
   /* Legacy aliases for backward compatibility */
-  --color-deep-teal: #073C35;
-  --color-peacock: #0a4d44;
-  --color-ocean: #073C35;
-  --color-turquoise: #0f5a50;
-  --color-seafoam: #208280;
-  --color-jade: #4B9488;
-  --color-copper: #C9A45C;
-  --color-copper-light: #D4956A;
-  --color-copper-shine: #E8C19A;
+  --color-deep-teal: #C9A87C;
+  --color-peacock: #B8976F;
+  --color-ocean: #C9A87C;
+  --color-turquoise: #D4B483;
+  --color-seafoam: #9F825A;
+  --color-jade: #8C714D;
+  --color-copper: #C9A87C;
+  --color-copper-light: #D4B483;
+  --color-copper-shine: #E5CBA3;
 }
 
-/* NiVi brand — Deep Green (#073C35) & Antique Gold (#C9A45C) on Warm Beige (#E4DDCD) Canvas */
+/* Praha Luxe — Obsidian Noir (#0F0D0B) & Champagne Gold (#C9A87C) */
 :root,
 .dark {
-  --color-beige: #E4DDCD;
-  --color-ivory: #FFFCF5;
-  --color-green: #073C35;
-  --color-gold: #C9A45C;
-  --color-dusty-rose: #DCAEB6;
-  --color-text: #30251F;
-  --color-text-muted: #6B5A4A;
-  --color-border: #D5CCBB;
-  --color-blush: #F9F0EC;
-  --color-white: #FFFFFF;
+  --color-beige: #0F0D0B;
+  --color-ivory: #1A1612;
+  --color-green: #C9A87C;
+  --color-gold: #C9A87C;
+  --color-dusty-rose: #B8976F;
+  --color-text: #E8C77B;
+  --color-text-muted: #C4A25E;
+  --color-border: #332B23;
+  --color-blush: #221D17;
+  --color-white: #E8C77B;
 
-  --background: #E4DDCD;
-  --foreground: #30251F;
-  --card: #FFFCF5;
-  --card-foreground: #30251F;
-  --popover: #FFFCF5;
-  --popover-foreground: #30251F;
-  --primary: #073C35;
-  --primary-foreground: #FFFFFF;
-  --secondary: #E4DDCD;
-  --secondary-foreground: #073C35;
-  --muted: #EDE6D8;
-  --muted-foreground: #6B5A4A;
-  --accent: #F9F0EC;
-  --accent-foreground: #073C35;
-  --destructive: #b91c1c;
-  --success: #073C35;
-  --brand: #C9A45C;
-  --brand-foreground: #30251F;
-  --border: #D5CCBB;
-  --input: #D5CCBB;
-  --ring: #073C35;
-  --chart-1: #073C35;
-  --chart-2: #C9A45C;
-  --chart-3: #DCAEB6;
-  --chart-4: #208280;
-  --chart-5: #4B9488;
+  --background: #0F0D0B;
+  --foreground: #E8C77B;
+  --card: #1A1612;
+  --card-foreground: #E8C77B;
+  --popover: #1A1612;
+  --popover-foreground: #E8C77B;
+  --primary: #B8976F;
+  --primary-foreground: #0F0D0B;
+  --secondary: #221D17;
+  --secondary-foreground: #E8C77B;
+  --muted: #221D17;
+  --muted-foreground: #C4A25E;
+  --accent: #2A231C;
+  --accent-foreground: #E8C77B;
+  --destructive: #dc2626;
+  --success: #C9A87C;
+  --brand: #C9A87C;
+  --brand-foreground: #0F0D0B;
+  --border: #332B23;
+  --input: #332B23;
+  --ring: #C9A87C;
+  --chart-1: #C9A87C;
+  --chart-2: #B8976F;
+  --chart-3: #8C714D;
+  --chart-4: #D4B483;
+  --chart-5: #5E4B35;
   --radius: 0.75rem;
-  --sidebar: #FFFCF5;
-  --sidebar-foreground: #30251F;
-  --sidebar-primary: #073C35;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #EDE6D8;
-  --sidebar-accent-foreground: #073C35;
-  --sidebar-border: #D5CCBB;
-  --sidebar-ring: #C9A45C;
+  --sidebar: #161310;
+  --sidebar-foreground: #F2EBE1;
+  --sidebar-primary: #B8976F;
+  --sidebar-primary-foreground: #0F0D0B;
+  --sidebar-accent: #221D17;
+  --sidebar-accent-foreground: #F2EBE1;
+  --sidebar-border: #332B23;
+  --sidebar-ring: #C9A87C;
 }
 
 @layer base {
@@ -133,6 +133,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(ellipse at 18% 0%, rgba(184, 151, 111, 0.08), transparent 55%),
+      radial-gradient(ellipse at 85% 35%, rgba(184, 151, 111, 0.05), transparent 50%);
+    background-attachment: fixed;
   }
   button:not(:disabled), [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -144,4 +148,107 @@
 
 .font-script {
   font-family: var(--font-great-vibes), "Great Vibes", cursive !important;
+}
+
+/* ── Praha Luxe Opening Curtain Intro ── */
+.praha-curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background-color: #070707;
+  background-image:
+    radial-gradient(ellipse 90% 85% at 50% 45%, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.25) 65%, rgba(0, 0, 0, 0.72) 100%),
+    repeating-linear-gradient(
+      90deg,
+      #030303 0vw,
+      #101010 1.3vw,
+      #1d1c1a 2.6vw,
+      #292724 3.5vw,
+      #181715 4.6vw,
+      #0b0b0b 5.9vw,
+      #020202 7vw
+    );
+  will-change: transform;
+}
+
+.praha-curtain-left {
+  left: 0;
+  border-right: 1px solid rgba(216, 180, 103, 0.35);
+  box-shadow: 2vw 0 5vw rgba(0, 0, 0, 0.9);
+}
+
+.praha-curtain-right {
+  right: 0;
+  border-left: 1px solid rgba(216, 180, 103, 0.35);
+  box-shadow: -2vw 0 5vw rgba(0, 0, 0, 0.9);
+}
+
+.praha-hero-playing .praha-curtain-left {
+  animation: prahaCurtainLeft 1.75s cubic-bezier(0.76, 0, 0.24, 1) 1.65s forwards;
+}
+
+.praha-hero-playing .praha-curtain-right {
+  animation: prahaCurtainRight 1.75s cubic-bezier(0.76, 0, 0.24, 1) 1.65s forwards;
+}
+
+.praha-intro-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 42% 48% at 50% 48%, rgba(243, 217, 153, 0.22) 0%, transparent 72%);
+  mix-blend-mode: screen;
+}
+
+.praha-hero-playing .praha-intro-spotlight {
+  animation: prahaFadeOut 1s ease 1.8s forwards;
+}
+
+.praha-hero-playing .praha-intro-logo {
+  animation: prahaLogoSequence 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes prahaLogoSequence {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes prahaCurtainLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-102%, 0, 0);
+  }
+}
+
+@keyframes prahaCurtainRight {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(102%, 0, 0);
+  }
+}
+
+@keyframes prahaFadeOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }

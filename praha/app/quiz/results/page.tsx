@@ -36,7 +36,7 @@ interface QuizResultsPageProps {
 export const instant = false;
 
 export const metadata = {
-  title: "Your Saree Match — NiVi Matchmaker",
+  title: "Your Saree Match — Praha Luxe Matchmaker",
   description:
     "Discover your signature saree match, draping tips, blouse pairings, and matching handcrafted sarees.",
 };
@@ -134,7 +134,7 @@ export default async function QuizResultsPage({ searchParams }: QuizResultsPageP
     }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#E4DDCD]">
+    <div className="min-h-screen flex flex-col bg-[#0F0D0B]">
       <Header products={allStoreProducts} />
       <main className="grow py-8 sm:py-12">
         <QuizResultsView

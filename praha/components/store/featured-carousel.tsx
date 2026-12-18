@@ -33,7 +33,7 @@ export function FeaturedCarousel({
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="inline-flex items-center gap-0.5 sm:gap-1 text-[11px] sm:text-sm font-semibold text-[#073C35] hover:text-[#C9A45C] transition-colors shrink-0"
+            className="inline-flex items-center gap-0.5 sm:gap-1 text-[11px] sm:text-sm font-semibold text-[#C9A87C] hover:text-[#C9A45C] transition-colors shrink-0"
           >
             <span>View All</span>
             <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
@@ -62,10 +62,10 @@ export function FeaturedCarousel({
 
         {/* Previous & Next arrows vertically aligned with saree image center */}
         <CarouselPrevious
-          className="hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -left-3 sm:-left-4 lg:-left-5 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full bg-white/95 backdrop-blur-md border border-[#d2c8b5] shadow-md hover:bg-white hover:text-[#023036] hover:border-[#023036] text-[#023036] transition-all z-20"
+          className="hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -left-3 sm:-left-4 lg:-left-5 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full bg-[#1A1612]/95 backdrop-blur-md border border-[#332B23] shadow-md hover:bg-[#1A1612] hover:text-[#C9A87C] hover:border-[#C9A87C] text-[#C9A87C] transition-all z-20"
         />
         <CarouselNext
-          className="hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -right-3 sm:-right-4 lg:-right-5 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full bg-white/95 backdrop-blur-md border border-[#d2c8b5] shadow-md hover:bg-white hover:text-[#023036] hover:border-[#023036] text-[#023036] transition-all z-20"
+          className="hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -right-3 sm:-right-4 lg:-right-5 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full bg-[#1A1612]/95 backdrop-blur-md border border-[#332B23] shadow-md hover:bg-[#1A1612] hover:text-[#C9A87C] hover:border-[#C9A87C] text-[#C9A87C] transition-all z-20"
         />
       </Carousel>
     </section>

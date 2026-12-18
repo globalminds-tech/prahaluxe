@@ -31,10 +31,10 @@ export async function generateMetadata({
     const product = await container.getProduct().execute(slug);
     const images = productImages(product);
     return {
-      title: `${product.name} — Handcrafted Collection · NiVi`,
+      title: `${product.name} — Handcrafted Collection · Praha Luxe`,
       description:
         product.description ||
-        `Shop ${product.name} at NiVi. Curated Indian heritage textiles, delivered across India.`,
+        `Shop ${product.name} at Praha Luxe. Curated Indian heritage textiles, delivered across India.`,
       openGraph: {
         title: product.name,
         description: product.description,
@@ -43,7 +43,7 @@ export async function generateMetadata({
     };
   } catch {
     return {
-      title: "Product Not Found · NiVi",
+      title: "Product Not Found · Praha Luxe",
     };
   }
 }
@@ -114,7 +114,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           : "https://schema.org/OutOfStock",
       seller: {
         "@type": "Organization",
-        name: "NiVi",
+        name: "Praha Luxe",
       },
     },
   };
@@ -172,16 +172,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-10">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#6B5A4A] flex-wrap">
-          <Link href="/" className="hover:text-[#073C35] transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#C4A25E] flex-wrap">
+          <Link href="/" className="hover:text-[#C9A87C] transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href="/collections" className="hover:text-[#073C35] transition-colors">
+          <Link href="/collections" className="hover:text-[#C9A87C] transition-colors">
             Collections
           </Link>
           <span>/</span>
-          <span className="text-[#221811] font-medium truncate max-w-[200px] sm:max-w-xs">
+          <span className="text-[#E8C77B] font-semibold truncate max-w-[200px] sm:max-w-xs">
             {product.name}
           </span>
         </nav>
@@ -198,12 +198,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             {/* Header: SKU, Badges & Title */}
             <div className="space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-[11px] text-[#6B5A4A] tracking-wider uppercase bg-[#D5CCBB]/35 px-2 py-0.5 rounded-sm">
+                <span className="font-mono text-[11px] text-[#C4A25E] tracking-wider uppercase bg-[#332B23]/35 px-2 py-0.5 rounded-sm">
                   SKU: {product.sku}
                 </span>
 
                 {product.offer?.active && (
-                  <Badge className="bg-[#073C35] text-[#FAF7F0] font-medium text-[11px] gap-1 border-0">
+                  <Badge className="bg-[#C9A87C] text-[#FAF7F0] font-medium text-[11px] gap-1 border-0">
                     <span>
                       {product.offer.label ||
                         `${product.offer.type === "percent" ? product.offer.percent : Money.toMajor(product.offer.amount)}% OFF`}
@@ -215,14 +215,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   <Badge
                     key={tag}
                     variant="secondary"
-                    className="capitalize text-[10.5px] bg-[#D5CCBB]/40 text-[#30251F] border-0"
+                    className="capitalize text-[10.5px] bg-[#332B23]/40 text-[#E8C77B] border-0"
                   >
                     {tag.replace(/_/g, " ")}
                   </Badge>
                 ))}
               </div>
 
-              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#221811] leading-tight">
+              <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#E8C77B] leading-tight">
                 {product.name}
               </h1>
             </div>
@@ -246,7 +246,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 }
                 size="lg"
               />
-              <p className="text-[11.5px] text-[#6B5A4A] mt-1">
+              <p className="text-[11.5px] text-[#C4A25E] mt-1">
                 Inclusive of all taxes.
               </p>
             </div>
@@ -261,7 +261,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                       : "bg-red-500"
                   }`}
               />
-              <span className="font-medium text-[#221811]">
+              <span className="font-semibold text-[#E8DFD3]">
                 {product.stock > 5
                   ? "In Stock — Ready for dispatch"
                   : product.stock > 0
@@ -279,38 +279,38 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Genuine Description from Zoho Books */}
             {product.description && (
-              <div className="pt-4 border-t border-[#D5CCBB]/70 space-y-2">
-                <h3 className="text-xs font-serif font-bold text-[#694208] uppercase tracking-wider">
+              <div className="pt-4 border-t border-[#332B23]/70 space-y-2">
+                <h3 className="text-xs font-serif font-bold text-[#C9A87C] uppercase tracking-wider">
                   Description
                 </h3>
-                <p className="text-xs sm:text-sm text-[#4A3D33] leading-relaxed whitespace-pre-line">
+                <p className="text-xs sm:text-sm text-[#E8DFD3] font-medium leading-relaxed whitespace-pre-line">
                   {product.description}
                 </p>
               </div>
             )}
 
-            {/* Real Saree Specifications Grid (Only Non-Empty Attributes) */}
+            {/* Real Product Specifications Grid (Only Non-Empty Attributes) */}
             {specItems.length > 0 && (
-              <div className="pt-4 border-t border-[#D5CCBB]/70 space-y-3">
-                <h3 className="text-xs font-serif font-bold text-[#694208] uppercase tracking-wider">
-                  Saree Specifications
+              <div className="pt-4 border-t border-[#332B23]/70 space-y-3">
+                <h3 className="text-xs font-serif font-bold text-[#C9A87C] uppercase tracking-wider">
+                  Product Specifications
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {specItems.map((spec) => (
                     <div
                       key={spec.label}
-                      className="p-2.5 rounded-xl bg-[#FAF7F0] border border-[#D5CCBB]/60"
+                      className="p-2.5 rounded-xl bg-[#161310] border border-[#332B23]"
                     >
-                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#7C6A59] block">
+                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#C4A25E] block">
                         {spec.label}
                       </span>
-                      <div className="text-xs font-medium text-[#221811] mt-0.5">
+                      <div className="text-xs font-semibold text-[#E8C77B] mt-0.5">
                         {Array.isArray(spec.value) ? (
                           <div className="flex flex-wrap gap-1 mt-1">
                             {spec.value.map((v) => (
                               <span
                                 key={v}
-                                className="inline-block text-[10px] bg-[#073C35]/10 text-[#073C35] px-1.5 py-0.5 rounded font-sans font-medium"
+                                className="inline-block text-[10px] bg-[#C9A87C]/15 text-[#E8C77B] px-1.5 py-0.5 rounded font-sans font-medium"
                               >
                                 {v}
                               </span>
@@ -325,25 +325,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 </div>
               </div>
             )}
-
-
-            {/* Saree Matchmaker Discovery Banner */}
-            <div className="p-3.5 rounded-xl bg-[#073C35] text-[#FAF7F0] flex items-center justify-between gap-3 shadow-xs">
-              <div className="space-y-0.5">
-                <p className="font-serif text-xs font-semibold text-white">
-                  Find Your Perfect Saree Match
-                </p>
-                <p className="text-[10.5px] text-[#E5C378]">
-                  Take our 2-min Saree Matchmaker for personalized drape & blouse recommendations
-                </p>
-              </div>
-              <Link
-                href="/quiz"
-                className="shrink-0 px-3.5 py-1.5 rounded-full bg-[#FAF7F0] text-[#073C35] text-[11px] font-semibold hover:bg-white transition-colors"
-              >
-                Find Match
-              </Link>
-            </div>
           </div>
         </div>
 
@@ -359,7 +340,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* Related Sarees from Active Collection */}
         {relatedProducts.length > 0 && (
-          <div className="pt-6 border-t border-[#D5CCBB]/70">
+          <div className="pt-6 border-t border-[#332B23]/70">
             <FeaturedCarousel
               products={relatedProducts}
               title="You May Also Cherish"

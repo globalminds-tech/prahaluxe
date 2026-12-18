@@ -142,12 +142,12 @@ export function HeroCarousel({ campaigns, heroBanner }: HeroCarouselProps) {
                   <Link
                     href={banner.primaryCtaLink || "/collections"}
                     className="block w-full h-full cursor-pointer overflow-hidden"
-                    aria-label={banner.title || "NiVi Saree Collection"}
+                    aria-label={banner.title || "Praha Luxe Saree Collection"}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={heroImgSrc}
-                      alt={banner.title || "NiVi Saree Collection"}
+                      alt={banner.title || "Praha Luxe Saree Collection"}
                       className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.008]"
                       style={{ objectPosition: heroObjectPos }}
                     />
@@ -199,7 +199,7 @@ export function HeroCarousel({ campaigns, heroBanner }: HeroCarouselProps) {
                           <div className="mt-2 sm:mt-3.5 md:mt-5 flex items-center gap-2 sm:gap-3 pointer-events-auto">
                             <Link
                               href={banner.primaryCtaLink || "/collections"}
-                              className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-3 sm:px-5 py-1 sm:py-2 rounded-md sm:rounded-xl text-[10px] sm:text-xs md:text-sm font-medium tracking-wide bg-[#C9A45C] hover:bg-[#d4ae65] text-[#30251F] font-serif shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+                              className="inline-flex items-center justify-center gap-1 sm:gap-1.5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide bg-[#C9A45C] hover:bg-[#f3d999] text-[#0F0D0B] font-serif shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
                             >
                               <span>{banner.primaryCtaText || "Shop Collection"}</span>
                               <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
@@ -208,7 +208,7 @@ export function HeroCarousel({ campaigns, heroBanner }: HeroCarouselProps) {
                             {banner.secondaryCtaText && banner.secondaryCtaLink && (
                               <Link
                                 href={banner.secondaryCtaLink}
-                                className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-1 sm:py-2 rounded-md sm:rounded-xl text-xs md:text-sm font-medium tracking-wide bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                className="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-1 sm:py-2 rounded-md sm:rounded-xl text-xs md:text-sm font-medium tracking-wide bg-[#1A1612]/10 hover:bg-[#1A1612]/20 text-white border border-white/30 backdrop-blur-xs transition-all hover:scale-[1.02] active:scale-[0.98]"
                               >
                                 <span>{banner.secondaryCtaText}</span>
                               </Link>
@@ -273,7 +273,7 @@ export function HeroCarousel({ campaigns, heroBanner }: HeroCarouselProps) {
                       <div className="mt-2 sm:mt-3.5 pointer-events-auto">
                         <Link
                           href={ctaLink}
-                          className="inline-flex items-center gap-1 sm:gap-1.5 px-3 sm:px-5 py-1 sm:py-2 rounded-md sm:rounded-xl text-[10px] sm:text-xs md:text-sm font-medium bg-[#C9A45C] hover:bg-[#d4ae65] text-[#30251F] font-serif shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+                          className="inline-flex items-center gap-1 sm:gap-1.5 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#C9A45C] hover:bg-[#f3d999] text-[#0F0D0B] font-serif shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
                         >
                           <span>{camp.bannerCtaText || "View Offers"}</span>
                           <ArrowRight className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
@@ -297,8 +297,8 @@ export function HeroCarousel({ campaigns, heroBanner }: HeroCarouselProps) {
                 onClick={() => goToSlide(i)}
                 className={`transition-all rounded-full ${
                   currentSlide === i
-                    ? "w-2.5 h-2.5 bg-[#30251F]"
-                    : "w-2.5 h-2.5 bg-[#30251F]/30 hover:bg-[#30251F]/60"
+                    ? "w-2.5 h-2.5 bg-[#E8C77B]"
+                    : "w-2.5 h-2.5 bg-[#E8C77B]/30 hover:bg-[#E8C77B]/60"
                 }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
@@ -312,7 +312,7 @@ export function HeroCarousel({ campaigns, heroBanner }: HeroCarouselProps) {
             <button
               type="button"
               onClick={() => goToSlide(currentSlide - 1)}
-              className="hidden sm:flex absolute left-2.5 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 rounded-full bg-white/75 hover:bg-white text-[#30251F] shadow-sm items-center justify-center transition-all hover:scale-105"
+              className="hidden sm:flex absolute left-2.5 sm:left-4 md:left-6 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 rounded-full bg-[#1A1612]/75 hover:bg-[#1A1612] text-[#E8C77B] shadow-sm items-center justify-center transition-all hover:scale-105"
               aria-label="Previous Slide"
             >
               <ChevronLeft className="h-4 w-4 md:h-5 md:w-5" />
@@ -320,13 +320,30 @@ export function HeroCarousel({ campaigns, heroBanner }: HeroCarouselProps) {
             <button
               type="button"
               onClick={() => goToSlide(currentSlide + 1)}
-              className="hidden sm:flex absolute right-2.5 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 rounded-full bg-white/75 hover:bg-white text-[#30251F] shadow-sm items-center justify-center transition-all hover:scale-105"
+              className="hidden sm:flex absolute right-2.5 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-20 h-8 w-8 sm:h-9 sm:w-9 md:h-10 md:w-10 rounded-full bg-[#1A1612]/75 hover:bg-[#1A1612] text-[#E8C77B] shadow-sm items-center justify-center transition-all hover:scale-105"
               aria-label="Next Slide"
             >
               <ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
             </button>
           </>
         )}
+        {/* Opening Curtain + Logo Intro (covers full screen including header until curtains part) */}
+        <div className="praha-hero-playing fixed inset-0 z-[100] overflow-hidden pointer-events-none">
+          <div className="praha-curtain-panel praha-curtain-left" />
+          <div className="praha-curtain-panel praha-curtain-right" />
+          <div className="praha-intro-spotlight" />
+          <div className="praha-intro-logo absolute inset-0 flex flex-col items-center justify-center gap-3.5 opacity-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/praha-luxe-logo.png"
+              alt="PRAHA LUXE"
+              className="w-[210px] sm:w-[270px] md:w-[320px] h-auto select-none pointer-events-none drop-shadow-[0_0_28px_rgba(216,180,103,0.28)]"
+            />
+            <span className="font-script text-xl sm:text-2xl md:text-3xl text-[#f3d999] tracking-wide drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]">
+              Woven with Tradition, Styled for Today
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

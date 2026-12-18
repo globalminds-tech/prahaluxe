@@ -45,14 +45,14 @@ export function FloatingSareeMatch() {
         <div className="relative mb-3 w-[min(calc(100vw-1.5rem),340px)] sm:w-[380px] lg:w-[420px] max-h-[calc(100vh-10rem)] animate-in fade-in slide-in-from-bottom-6 duration-300 group">
           
           {/* EXTERNAL AMBIENT HALO GLOW */}
-          <div className="absolute -inset-2 sm:-inset-3 rounded-[32px] sm:rounded-[36px] bg-gradient-to-tr from-[#073C35]/30 via-[#C9A45C]/35 to-[#AA2E3C]/25 blur-xl sm:blur-2xl pointer-events-none -z-10" />
+          <div className="absolute -inset-2 sm:-inset-3 rounded-[32px] sm:rounded-[36px] bg-gradient-to-tr from-[#C9A87C]/30 via-[#C9A45C]/35 to-[#AA2E3C]/25 blur-xl sm:blur-2xl pointer-events-none -z-10" />
 
           {/* Main Card Container with Multi-Tiered Depth Shadow & Sharp Edge Definition */}
           <div
             className="relative rounded-[22px] sm:rounded-[28px] overflow-hidden border-2 border-[#C9A45C]/90 ring-1 ring-[#FFFDF9]/60 max-h-[calc(100vh-10rem)] flex flex-col"
             style={{
               boxShadow:
-                "0 4px 10px rgba(30, 15, 10, 0.28), 0 16px 36px rgba(7, 60, 53, 0.38), 0 32px 72px rgba(20, 10, 8, 0.42), 0 0 28px rgba(201, 164, 92, 0.32)",
+                "0 4px 10px rgba(30, 15, 10, 0.28), 0 16px 36px rgba(201, 168, 124, 0.38), 0 32px 72px rgba(20, 10, 8, 0.42), 0 0 28px rgba(201, 164, 92, 0.32)",
             }}
           >
             {/* Floating Close 'X' Button on top-right of image */}
@@ -60,7 +60,7 @@ export function FloatingSareeMatch() {
               type="button"
               onClick={handleClose}
               aria-label="Close popup"
-              className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-30 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-black/60 hover:bg-[#073C35] active:scale-95 text-[#FFFDF9] hover:text-[#E5C378] border border-white/70 hover:border-[#C9A45C] transition-all flex items-center justify-center cursor-pointer shadow-lg backdrop-blur-md"
+              className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-30 h-7 w-7 sm:h-8 sm:w-8 rounded-full bg-black/60 hover:bg-[#C9A87C] active:scale-95 text-[#FFFDF9] hover:text-[#E5C378] border border-white/70 hover:border-[#C9A45C] transition-all flex items-center justify-center cursor-pointer shadow-lg backdrop-blur-md"
             >
               <X className="h-3.5 w-3.5 sm:h-4 sm:w-4 pointer-events-none" />
             </button>

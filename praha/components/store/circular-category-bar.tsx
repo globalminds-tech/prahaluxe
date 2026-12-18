@@ -60,14 +60,14 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
   if (displayCategories.length === 0) return null;
 
   return (
-    <section className="w-full pt-2 sm:pt-3 pb-1.5 sm:pb-3">
-      <div className="w-full max-w-[1360px] mx-auto px-3 sm:px-6 md:px-10">
-        {/* Header: Explore Categories in Brand Script & Antique Gold */}
-        <div className="relative flex flex-col items-center justify-center text-center mb-1.5 sm:mb-3">
+    <section className="w-full pt-4 sm:pt-6 pb-4 sm:pb-8">
+      <div className="w-full max-w-[1360px] mx-auto px-4 sm:px-6 md:px-10">
+        {/* Header: Explore Categories in Brand Script & Gold */}
+        <div className="relative flex flex-col items-center justify-center text-center mb-4 sm:mb-7">
           <GoldText>Explore Categories</GoldText>
         </div>
 
-        {/* Categories Carousel */}
+        {/* Arched Luxury Category Cards */}
         <Carousel
           opts={{
             align: "start",
@@ -76,44 +76,53 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
           }}
           className="w-full relative"
         >
-          <CarouselContent className="-ml-2 sm:-ml-4 md:-ml-6">
+          <CarouselContent className="-ml-3 sm:-ml-4 lg:-ml-5">
             {displayCategories.map((category) => {
-              const href = `/categories/${category.slug}`;
+              const href = `/collections?category=${encodeURIComponent(category.name)}`;
 
               return (
                 <CarouselItem
                   key={category.id}
-                  className="pl-2 sm:pl-4 md:pl-6 basis-[27%] xs:basis-[24%] sm:basis-[22%] md:basis-[20%]"
+                  className="pl-3 sm:pl-4 lg:pl-5 basis-[64%] sm:basis-[46%] md:basis-[33.333%] lg:basis-[25%]"
                 >
                   <Link
                     href={href}
-                    className="group flex flex-col items-center w-full text-center focus:outline-none transition-transform duration-200"
+                    className="group relative block w-full aspect-[4/5] rounded-t-[999px] rounded-b-sm overflow-hidden bg-[#161310] border border-[#C9A87C]/30 hover:border-[#C9A87C]/80 shadow-[0_12px_32px_rgba(0,0,0,0.6)] transition-all duration-500 focus:outline-none"
                   >
-                    {/* Circular Thumbnail - completely borderless, ring-free */}
-                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-22 md:h-22 lg:w-24 lg:h-24 xl:w-26 xl:h-26 rounded-full overflow-hidden bg-[#FAF7F0] border-0 ring-0 outline-none focus:outline-none focus:ring-0 group-hover:border-0 group-hover:ring-0 group-hover:scale-105 transition-all duration-300 shrink-0">
-                      {category.imageUrl ? (
-                        <Image
-                          src={category.imageUrl}
-                          alt={category.name}
-                          fill
-                          unoptimized
-                          sizes="200px"
-                          className="object-cover object-center transition-transform duration-500 group-hover:scale-110"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-[#FAF7F0] text-[#6B5A4A] group-hover:text-[#073C35] transition-colors">
-                          <Layers className="w-7 h-7" />
-                        </div>
-                      )}
-                    </div>
+                    {/* Arch Image */}
+                    {category.imageUrl ? (
+                      <Image
+                        src={category.imageUrl}
+                        alt={category.name}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 640px) 64vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center bg-[#1A1612] text-[#C4A25E]/60 group-hover:text-[#E8C77B] transition-colors">
+                        <Layers className="w-10 h-10" />
+                      </div>
+                    )}
 
-                    {/* Category Label */}
-                    <span
-                      title={category.name}
-                      className="mt-1.5 sm:mt-2 text-[11px] sm:text-[13px] md:text-sm font-medium text-[#30251F] group-hover:text-[#073C35] transition-colors text-center leading-tight sm:leading-snug line-clamp-2 px-0.5 sm:px-1 tracking-tight sm:tracking-wide"
-                    >
-                      {category.name}
-                    </span>
+                    {/* Moody Obsidian Vignette for Crisp Gold Typography */}
+                    <div
+                      className="absolute inset-0 pointer-events-none"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(15,13,11,0.12) 0%, rgba(15,13,11,0.22) 42%, rgba(15,13,11,0.82) 76%, rgba(15,13,11,0.96) 100%)",
+                      }}
+                    />
+
+                    {/* Centered Category Name Only */}
+                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex flex-col items-center text-center z-10">
+                      <h3
+                        title={category.name}
+                        className="font-serif text-lg sm:text-xl font-medium uppercase tracking-[0.14em] text-[#E8C77B] leading-tight line-clamp-1"
+                      >
+                        {category.name}
+                      </h3>
+                    </div>
                   </Link>
                 </CarouselItem>
               );
@@ -122,10 +131,10 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
 
           {/* Previous & Next arrows: Only appear when items overflow screen bounds */}
           <CarouselPrevious
-            className="hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -left-2 sm:-left-3 lg:-left-4 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full bg-white/95 backdrop-blur-md border border-[#d2c8b5] shadow-md hover:bg-white hover:text-[#023036] hover:border-[#023036] text-[#023036] transition-all z-20"
+            className="hidden sm:inline-flex inset-y-auto top-[48%] -translate-y-1/2 -left-2 sm:-left-3 lg:-left-4 h-9 w-9 lg:h-10 lg:w-10 rounded-full bg-[#1A1612]/95 backdrop-blur-md border border-[#C9A87C]/40 shadow-md hover:bg-[#C9A87C] hover:text-[#0F0D0B] hover:border-[#C9A87C] text-[#E8C77B] transition-all z-20"
           />
           <CarouselNext
-            className="hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -right-2 sm:-right-3 lg:-right-4 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full bg-white/95 backdrop-blur-md border border-[#d2c8b5] shadow-md hover:bg-white hover:text-[#023036] hover:border-[#023036] text-[#023036] transition-all z-20"
+            className="hidden sm:inline-flex inset-y-auto top-[48%] -translate-y-1/2 -right-2 sm:-right-3 lg:-right-4 h-9 w-9 lg:h-10 lg:w-10 rounded-full bg-[#1A1612]/95 backdrop-blur-md border border-[#C9A87C]/40 shadow-md hover:bg-[#C9A87C] hover:text-[#0F0D0B] hover:border-[#C9A87C] text-[#E8C77B] transition-all z-20"
           />
         </Carousel>
       </div>

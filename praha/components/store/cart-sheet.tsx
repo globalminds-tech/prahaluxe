@@ -55,12 +55,12 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="right"
-        className="w-full max-w-full sm:max-w-md flex flex-col p-4 sm:p-6 bg-[#FAF4EA] text-[#221811] border-l border-[#D5CCBB] h-full"
+        className="w-full max-w-full sm:max-w-md flex flex-col p-4 sm:p-6 bg-[#FAF4EA] text-[#221811] border-l border-[#332B23] h-full"
       >
         {/* Header with clearance for close button */}
-        <SheetHeader className="space-y-1 text-left border-b border-[#D5CCBB] pb-3.5 sm:pb-4 pr-10 shrink-0">
+        <SheetHeader className="space-y-1 text-left border-b border-[#332B23] pb-3.5 sm:pb-4 pr-10 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-[#073C35]/10 flex items-center justify-center text-[#073C35] shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-[#C9A87C]/10 flex items-center justify-center text-[#C9A87C] shrink-0">
               <ShoppingBag className="h-4.5 w-4.5" />
             </div>
             <div>
@@ -71,13 +71,13 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
                 <span className="text-[11px] font-mono font-medium text-[#8C6D37] bg-[#C9A45C]/15 px-2 py-0.5 rounded-full border border-[#C9A45C]/30">
                   {totalCount} {totalCount === 1 ? "piece" : "pieces"}
                 </span>
-                <span className="text-[11px] text-[#6B5A4A] hidden xs:inline">
+                <span className="text-[11px] text-[#C4A25E] hidden xs:inline">
                   Handcrafted Edition
                 </span>
               </div>
             </div>
           </div>
-          <SheetDescription className="text-xs text-[#6B5A4A] pt-1">
+          <SheetDescription className="text-xs text-[#C4A25E] pt-1">
             Review your selected handcrafted weaves before checkout.
           </SheetDescription>
         </SheetHeader>
@@ -86,14 +86,14 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
         <div className="flex-1 overflow-y-auto py-3.5 sm:py-4 space-y-3 sm:space-y-3.5 pr-0.5">
           {cartEntries.length === 0 ? (
             <div className="h-full min-h-[300px] flex flex-col items-center justify-center text-center p-6 space-y-4">
-              <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-[#E4DDCD]/50 border border-[#D5CCBB] flex items-center justify-center text-[#8C6D37]/70 shadow-2xs">
+              <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-2xl bg-[#0F0D0B]/50 border border-[#332B23] flex items-center justify-center text-[#8C6D37]/70 shadow-2xs">
                 <ShoppingBag className="h-8 w-8 sm:h-10 sm:w-10" />
               </div>
               <div className="space-y-1.5 max-w-xs">
                 <p className="font-serif text-lg font-bold text-[#221811]">
                   Your bag is empty
                 </p>
-                <p className="text-xs text-[#6B5A4A] leading-relaxed">
+                <p className="text-xs text-[#C4A25E] leading-relaxed">
                   Explore our curated collection of authentic Kanchipuram silks, festive weaves, and bespoke creations.
                 </p>
               </div>
@@ -101,7 +101,7 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
                 variant="outline"
                 size="sm"
                 onClick={() => onOpenChange(false)}
-                className="mt-2 text-xs font-semibold border-[#D5CCBB] bg-[#FFFCF7] text-[#221811] hover:bg-[#FAF4EA] rounded-full px-5 py-2 cursor-pointer shadow-2xs"
+                className="mt-2 text-xs font-semibold border-[#332B23] bg-[#FFFCF7] text-[#221811] hover:bg-[#FAF4EA] rounded-full px-5 py-2 cursor-pointer shadow-2xs"
               >
                 Explore Collections
               </Button>
@@ -121,7 +121,7 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
               return (
                 <div
                   key={sku}
-                  className="flex gap-3 sm:gap-3.5 p-3 sm:p-3.5 rounded-2xl border border-[#D5CCBB] bg-[#FFFCF7] shadow-2xs hover:border-[#C9A45C]/60 transition-colors"
+                  className="flex gap-3 sm:gap-3.5 p-3 sm:p-3.5 rounded-2xl border border-[#332B23] bg-[#FFFCF7] shadow-2xs hover:border-[#C9A45C]/60 transition-colors"
                 >
                   {/* Thumbnail: Slightly taller to display saree drape gracefully */}
                   <div className="h-20 w-16 sm:h-22 sm:w-18 rounded-xl border border-[#E5DAC6] overflow-hidden bg-[#FAF4EA] shrink-0 relative">
@@ -179,19 +179,19 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
                           )}
                         </div>
                         {product?.offer?.active && (
-                          <span className="text-[9px] font-medium text-[#073C35] font-sans">
+                          <span className="text-[9px] font-medium text-[#C9A87C] font-sans">
                             {product.offer.label || "Offer Applied"}
                           </span>
                         )}
                       </div>
 
                       {/* Touch-Friendly Quantity Stepper */}
-                      <div className="flex items-center border border-[#D5CCBB] rounded-lg bg-[#FAF4EA] shadow-2xs">
+                      <div className="flex items-center border border-[#332B23] rounded-lg bg-[#FAF4EA] shadow-2xs">
                         <button
                           type="button"
                           disabled={qty <= 1}
                           onClick={() => updateQuantity(sku, qty - 1)}
-                          className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center text-[#6B5A4A] hover:text-[#221811] hover:bg-[#E4DDCD]/40 rounded-l-lg disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                          className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center text-[#C4A25E] hover:text-[#221811] hover:bg-[#0F0D0B]/40 rounded-l-lg disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                           aria-label="Decrease quantity"
                         >
                           <Minus className="h-3 w-3" />
@@ -213,7 +213,7 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
                               toast.error(`Only ${maxStock} pieces available in stock.`);
                             }
                           }}
-                          className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center text-[#6B5A4A] hover:text-[#221811] hover:bg-[#E4DDCD]/40 rounded-r-lg disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                          className="h-7 w-7 sm:h-8 sm:w-8 flex items-center justify-center text-[#C4A25E] hover:text-[#221811] hover:bg-[#0F0D0B]/40 rounded-r-lg disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
                           aria-label="Increase quantity"
                         >
                           <Plus className="h-3 w-3" />
@@ -229,16 +229,16 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
 
         {/* Footer & Checkout with mobile safe-area spacing */}
         {cartEntries.length > 0 && (
-          <SheetFooter className="border-t border-[#D5CCBB] pt-3.5 sm:pt-4 flex-col gap-3 sm:flex-col shrink-0 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+          <SheetFooter className="border-t border-[#332B23] pt-3.5 sm:pt-4 flex-col gap-3 sm:flex-col shrink-0 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
             <div className="space-y-1.5 w-full">
               <div className="flex items-center justify-between text-xs sm:text-sm">
-                <span className="text-[#6B5A4A] font-medium">Estimated Subtotal</span>
+                <span className="text-[#C4A25E] font-medium">Estimated Subtotal</span>
                 <span className="font-mono font-bold text-base sm:text-lg text-[#221811]">
                   ₹{(subtotalMinor / 100).toLocaleString("en-IN")}
                 </span>
               </div>
-              <div className="flex items-center justify-end text-[11px] text-[#6B5A4A] pt-0.5">
-                <span className="text-[#073C35] font-semibold">Across India</span>
+              <div className="flex items-center justify-end text-[11px] text-[#C4A25E] pt-0.5">
+                <span className="text-[#C9A87C] font-semibold">Across India</span>
               </div>
             </div>
 
@@ -247,7 +247,7 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
                 variant="ghost"
                 size="sm"
                 onClick={clearCart}
-                className="text-xs text-[#6B5A4A] hover:text-red-700 hover:bg-red-50/50 rounded-xl px-3 py-2 cursor-pointer h-10 sm:h-11"
+                className="text-xs text-[#C4A25E] hover:text-red-700 hover:bg-red-50/50 rounded-xl px-3 py-2 cursor-pointer h-10 sm:h-11"
               >
                 Clear
               </Button>
@@ -255,7 +255,7 @@ export function CartSheet({ products, open, onOpenChange }: CartSheetProps) {
               <Link
                 href="/checkout"
                 onClick={() => onOpenChange(false)}
-                className="flex-1 inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold h-10 sm:h-11 px-5 rounded-xl bg-[#073C35] hover:bg-[#073C35]/90 text-white shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="flex-1 inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold h-10 sm:h-11 px-5 rounded-xl bg-[#C9A87C] hover:bg-[#B8976F]/95 text-[#0F0D0B] shadow-md hover:shadow-lg transition-all cursor-pointer"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowRight className="h-4 w-4 text-[#C9A45C]" />

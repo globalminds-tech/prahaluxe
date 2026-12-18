@@ -6,14 +6,14 @@ import { GoldText } from "@/components/store/gold-text";
 import { SareeQuizFlow } from "@/components/store/saree-quiz-flow";
 
 export const metadata: Metadata = {
-  title: "Find Your Perfect Saree — NiVi Matchmaker",
+  title: "Find Your Perfect Saree — Praha Luxe Matchmaker",
   description:
     "Answer 8 quick questions about your occasion, comfort, and style preferences to discover your signature handcrafted saree match and personalized styling advice.",
 };
 
 export default function SareeQuizPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#E4DDCD]">
+    <div className="min-h-screen flex flex-col bg-[#0F0D0B]">
       <Header />
       <main className="grow py-4 sm:py-6 px-3 sm:px-6 flex flex-col justify-center">
         {/* Compact, elegant luxury masthead */}
@@ -33,7 +33,7 @@ export default function SareeQuizPage() {
           </p>
         </div>
 
-        <Suspense fallback={<div className="text-center py-12 text-[#6B5A4A] font-serif text-sm">Loading matchmaker...</div>}>
+        <Suspense fallback={<div className="text-center py-12 text-[#C4A25E] font-serif text-sm">Loading matchmaker...</div>}>
           <SareeQuizFlow />
         </Suspense>
       </main>

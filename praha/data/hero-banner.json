@@ -1,5 +1,5 @@
 {
-  "imageUrl": "https://pub-603a291ba647417fbd757fbd40d1b708.r2.dev/banners/hero_flagship_1793080919900.png",
+  "imageUrl": "https://pub-795aa9319c5e4defb0d6afcfe46c6662.r2.dev/banners/hero_flagship_1797401538770.png",
   "active": true,
   "displayOrder": 1,
   "tagline": "TIMELESS TRADITIONS FOR THE JOY",
@@ -7,12 +7,12 @@
   "subtitle": "Explore our curated collection of exquisite sarees that blend tradition, elegance and modern grace.",
   "primaryCtaText": "Shop Collection",
   "primaryCtaLink": "/collections",
-  "secondaryCtaText": "Explore Offers",
-  "secondaryCtaLink": "/offers",
+  "secondaryCtaText": null,
+  "secondaryCtaLink": null,
   "showOverlay": false,
   "textPosition": "left",
   "imagePositionX": 50,
   "imagePositionY": 50,
   "objectPosition": "50% 50%",
-  "updatedAt": "2026-12-07T09:11:25.677Z"
+  "updatedAt": "2026-12-16T06:12:24.464Z"
 }

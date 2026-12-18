@@ -100,9 +100,9 @@ export function OrderSuccessView() {
   const customer = orderDetails?.customer;
 
   const whatsappMessage = encodeURIComponent(
-    `Hello NiVi Concierge! I just placed an order (Invoice: ${invoiceNumber}). Could you provide delivery updates?`,
+    `Hello Praha Luxe Concierge! I just placed an order (Invoice: ${invoiceNumber}). Could you provide delivery updates?`,
   );
-  const whatsappUrl = `https://wa.me/919150992863?text=${whatsappMessage}`;
+  const whatsappUrl = `https://wa.me/971545281812?text=${whatsappMessage}`;
 
   return (
     <div className="container max-w-3xl mx-auto py-12 px-4 sm:px-6">
@@ -117,7 +117,7 @@ export function OrderSuccessView() {
           Payment Verified &amp; Confirmed
         </Badge>
         <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight">
-          Thank you for choosing Nivi
+          Thank you for choosing Praha Luxe
         </h1>
         <p className="text-muted-foreground text-sm max-w-lg mx-auto">
           Your order has been recorded in our workshop. Each saree is inspected by hand and packaged in protective archival wraps before dispatch.
@@ -281,7 +281,7 @@ export function OrderSuccessView() {
               <div className="text-xs text-left">
                 <p className="font-medium">Have bespoke requests or questions?</p>
                 <p className="text-muted-foreground">
-                  Our concierge is available on WhatsApp (+91 91509 92863) or email at connect@brandnivi.com.
+                  Our concierge is available on WhatsApp (+971 54 528 1812) or email at namaste@prahaluxe.com.
                 </p>
               </div>
               <a

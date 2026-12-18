@@ -20,12 +20,12 @@ export async function generateMetadata({
   try {
     const product = await container.getProductById().execute(id);
     return {
-      title: `Edit ${product.name} · Nivi Admin`,
+      title: `Edit ${product.name} · Praha Luxe Admin`,
       robots: { index: false, follow: false },
     };
   } catch {
     return {
-      title: "Edit Product · Nivi Admin",
+      title: "Edit Product · Praha Luxe Admin",
       robots: { index: false, follow: false },
     };
   }

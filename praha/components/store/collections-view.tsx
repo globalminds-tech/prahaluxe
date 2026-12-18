@@ -62,6 +62,12 @@ export function CollectionsView({
   const resultsRef = useRef<HTMLDivElement>(null);
   const isFirstRender = useRef(true);
 
+  useEffect(() => {
+    setProducts(initialProducts);
+    setPagination(initialPagination);
+    setCategory(initialCategory || "all");
+  }, [initialProducts, initialPagination, initialCategory]);
+
   // Fetch from API
   const fetchProducts = useCallback(
     async (
@@ -147,9 +153,9 @@ export function CollectionsView({
     <div className="space-y-6 sm:space-y-8" ref={resultsRef}>
       {/* Header Banner */}
       <div className="text-center space-y-2 max-w-2xl mx-auto pt-2 pb-1 sm:pb-3">
-        <GoldText>Handcrafted Collections</GoldText>
-        <p className="text-xs sm:text-sm text-[#5C4D3C] max-w-lg mx-auto">
-          Explore our complete showcase of authentic handlooms, pure zari borders, and timeless silks woven with soul.
+        <GoldText>{category !== "all" ? category : "Curated Collections"}</GoldText>
+        <p className="text-xs sm:text-sm text-[#C4A25E] max-w-lg mx-auto">
+          Explore our complete showcase of sarees, kurtas, ethnic wear, kids&apos; collections, accessories, and bespoke gifts.
         </p>
       </div>
 
@@ -157,19 +163,19 @@ export function CollectionsView({
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-4xl mx-auto w-full">
         {/* 1. Live Search Input */}
         <div className="relative w-full sm:flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8C7A6B]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#C4A25E]" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search sarees, SKU, weave..."
-            className="w-full h-10 pl-9 pr-8 rounded-full border border-[#D5CCBB] bg-[#FFFCF5] text-xs text-[#221811] placeholder:text-[#8C7A6B] focus:outline-none focus:ring-1 focus:ring-[#073C35] focus:border-[#073C35] transition-all shadow-2xs"
+            placeholder="Search sarees, kurtas, accessories, SKU..."
+            className="w-full h-10 pl-9 pr-8 rounded-full border border-[#332B23] bg-[#1A1612] text-xs text-[#E8C77B] placeholder:text-[#A89B8C]/75 focus:outline-none focus:ring-1 focus:ring-[#C9A87C] focus:border-[#C9A87C] transition-all shadow-2xs"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8C7A6B] hover:text-[#221811] p-0.5 cursor-pointer"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#C4A25E] hover:text-[#E8C77B] p-0.5 cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -181,15 +187,15 @@ export function CollectionsView({
           {/* Category Select */}
           <div className="flex-1 sm:w-52">
             <Select value={category} onValueChange={(val) => setCategory(val ?? "all")}>
-              <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#D5CCBB] bg-[#FFFCF5] text-xs text-[#221811] shadow-2xs focus:ring-[#073C35]">
+              <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#332B23] bg-[#1A1612] text-xs text-[#E8C77B] shadow-2xs focus:ring-[#C9A87C]">
                 <SelectValue placeholder="All Categories" />
               </SelectTrigger>
-              <SelectContent className="bg-[#FFFCF5] border-[#D5CCBB] text-[#221811] rounded-2xl shadow-lg">
-                <SelectItem value="all" className="text-xs cursor-pointer focus:bg-[#E4DDCD]/50">
+              <SelectContent className="bg-[#1A1612] border-[#332B23] text-[#E8C77B] rounded-2xl shadow-lg">
+                <SelectItem value="all" className="text-xs cursor-pointer focus:bg-[#0F0D0B]/50">
                   All Categories
                 </SelectItem>
                 {availableCategories.map((c) => (
-                  <SelectItem key={c} value={c} className="text-xs cursor-pointer focus:bg-[#E4DDCD]/50">
+                  <SelectItem key={c} value={c} className="text-xs cursor-pointer focus:bg-[#0F0D0B]/50">
                     {c}
                   </SelectItem>
                 ))}
@@ -200,23 +206,23 @@ export function CollectionsView({
           {/* Sort Select */}
           <div className="flex-1 sm:w-48">
             <Select value={sort} onValueChange={(val) => setSort(val ?? "featured")}>
-              <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#D5CCBB] bg-[#FFFCF5] text-xs text-[#221811] shadow-2xs focus:ring-[#073C35]">
+              <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#332B23] bg-[#1A1612] text-xs text-[#E8C77B] shadow-2xs focus:ring-[#C9A87C]">
                 <SelectValue placeholder="Sort: Featured" />
               </SelectTrigger>
-              <SelectContent className="bg-[#FFFCF5] border-[#D5CCBB] text-[#221811] rounded-2xl shadow-lg">
-                <SelectItem value="featured" className="text-xs cursor-pointer focus:bg-[#E4DDCD]/50">
+              <SelectContent className="bg-[#1A1612] border-[#332B23] text-[#E8C77B] rounded-2xl shadow-lg">
+                <SelectItem value="featured" className="text-xs cursor-pointer focus:bg-[#0F0D0B]/50">
                   Featured First
                 </SelectItem>
-                <SelectItem value="price-asc" className="text-xs cursor-pointer focus:bg-[#E4DDCD]/50">
+                <SelectItem value="price-asc" className="text-xs cursor-pointer focus:bg-[#0F0D0B]/50">
                   Price: Low to High
                 </SelectItem>
-                <SelectItem value="price-desc" className="text-xs cursor-pointer focus:bg-[#E4DDCD]/50">
+                <SelectItem value="price-desc" className="text-xs cursor-pointer focus:bg-[#0F0D0B]/50">
                   Price: High to Low
                 </SelectItem>
-                <SelectItem value="name-asc" className="text-xs cursor-pointer focus:bg-[#E4DDCD]/50">
+                <SelectItem value="name-asc" className="text-xs cursor-pointer focus:bg-[#0F0D0B]/50">
                   Name: A to Z
                 </SelectItem>
-                <SelectItem value="newest" className="text-xs cursor-pointer focus:bg-[#E4DDCD]/50">
+                <SelectItem value="newest" className="text-xs cursor-pointer focus:bg-[#0F0D0B]/50">
                   Newest First
                 </SelectItem>
               </SelectContent>
@@ -229,7 +235,7 @@ export function CollectionsView({
               variant="ghost"
               size="sm"
               onClick={handleResetFilters}
-              className="h-10 px-3 text-xs text-[#6B5A4A] hover:text-[#073C35] hover:bg-[#E4DDCD]/60 rounded-full shrink-0 cursor-pointer"
+              className="h-10 px-3 text-xs text-[#C4A25E] hover:text-[#C9A87C] hover:bg-[#0F0D0B]/60 rounded-full shrink-0 cursor-pointer"
               title="Reset filters"
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -240,26 +246,26 @@ export function CollectionsView({
       </div>
 
       {/* Results Header and Total Count */}
-      <div className="flex items-center justify-between text-xs text-[#6B5A4A] px-1">
+      <div className="flex items-center justify-between text-xs text-[#C4A25E] px-1">
         <div>
           Showing{" "}
-          <span className="font-semibold text-[#221811]">
+          <span className="font-semibold text-[#E8C77B]">
             {pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1}
           </span>{" "}
           –{" "}
-          <span className="font-semibold text-[#221811]">
+          <span className="font-semibold text-[#E8C77B]">
             {Math.min(pagination.page * pagination.limit, pagination.total)}
           </span>{" "}
-          of <span className="font-semibold text-[#221811]">{pagination.total}</span> pieces
+          of <span className="font-semibold text-[#E8C77B]">{pagination.total}</span> pieces
           {isLoading && (
-            <span className="inline-flex items-center gap-1 ml-2 text-[#073C35]">
+            <span className="inline-flex items-center gap-1 ml-2 text-[#C9A87C]">
               <Loader2 className="h-3 w-3 animate-spin" />
               <span>Updating...</span>
             </span>
           )}
         </div>
 
-        <div className="text-[11px] text-[#6B5A4A]">
+        <div className="text-[11px] text-[#C4A25E]">
           Page {pagination.page} of {pagination.totalPages}
         </div>
       </div>
@@ -280,12 +286,12 @@ export function CollectionsView({
           ))}
         </div>
       ) : (
-        <div className="text-center py-20 px-6 rounded-3xl border border-neutral-300/70 bg-[#faf8f2] max-w-md mx-auto space-y-4 shadow-2xs">
+        <div className="text-center py-20 px-6 rounded-3xl border border-neutral-300/70 bg-[#161310] max-w-md mx-auto space-y-4 shadow-2xs">
           <div className="h-12 w-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto">
             <Filter className="h-5 w-5" />
           </div>
           <div className="space-y-1">
-            <h3 className="font-serif text-xl font-bold text-neutral-900">
+            <h3 className="font-serif text-xl font-bold text-[#E8C77B]">
               No matching pieces found
             </h3>
             <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed">

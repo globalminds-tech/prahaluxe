@@ -6,7 +6,7 @@ import { container } from "@/infrastructure/di/container";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Shipping Charges — NiVi Console",
+  title: "Shipping Charges — Praha Luxe Console",
   robots: { index: false, follow: false },
 };
 

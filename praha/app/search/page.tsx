@@ -9,8 +9,8 @@ import { MobileSearchView } from "@/components/store/mobile-search-view";
 export const instant = false;
 
 export const metadata: Metadata = {
-  title: "Search Handcrafted Sarees — NiVi",
-  description: "Search authentic handloom silk, cotton, and bridal sarees on NiVi.",
+  title: "Search Handcrafted Sarees — Praha Luxe",
+  description: "Search authentic handloom silk, cotton, and bridal sarees on Praha Luxe.",
 };
 
 export default async function SearchPage() {

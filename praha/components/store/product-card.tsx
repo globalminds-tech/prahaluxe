@@ -80,9 +80,9 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="group relative flex flex-col h-full bg-transparent border-0 shadow-none p-0 text-center">
       {/* Media container - Portrait 3:4 aspect ratio matching reference */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#ede7d8]/40 shadow-xs" suppressHydrationWarning>
+      <div className="relative overflow-hidden rounded-2xl bg-[#221D17]/40 shadow-xs" suppressHydrationWarning>
         <Link href={`/products/${product.slug}`} className="block relative w-full" suppressHydrationWarning>
-          <AspectRatio ratio={3 / 4} className="bg-[#ede7d8]/40" suppressHydrationWarning>
+          <AspectRatio ratio={3 / 4} className="bg-[#221D17]/40" suppressHydrationWarning>
             {product.primaryImageUrl ? (
               mounted ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
@@ -95,12 +95,12 @@ export function ProductCard({ product }: ProductCardProps) {
                 />
               ) : (
                 <div
-                  className="h-full w-full bg-[#ede7d8]/40 transition-transform duration-700 ease-out"
+                  className="h-full w-full bg-[#221D17]/40 transition-transform duration-700 ease-out"
                   suppressHydrationWarning
                 />
               )
             ) : (
-              <div className="flex h-full w-full items-center justify-center bg-[#ede7d8] text-[#7AA79D]">
+              <div className="flex h-full w-full items-center justify-center bg-[#221D17] text-[#7AA79D]">
                 <Package className="h-8 w-8" />
               </div>
             )}
@@ -110,13 +110,13 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Top Badges */}
         <div className="absolute top-2 left-2 flex flex-col gap-1 items-start z-10 pointer-events-none">
           {product.tags.includes("new_arrival") && (
-            <span className="bg-[#DCAEB6] text-[#30251F] font-semibold text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full shadow-xs">
+            <span className="bg-[#B8976F] text-[#E8C77B] font-semibold text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full shadow-xs">
               New
             </span>
           )}
 
           {product.offer?.active && (
-            <Badge className="bg-[#073C35]/90 text-white font-medium text-[8px] sm:text-[9px] px-1.5 py-0.5 shadow-xs backdrop-blur-xs border-0">
+            <Badge className="bg-[#B8976F]/95 text-[#0F0D0B] font-medium text-[8px] sm:text-[9px] px-1.5 py-0.5 shadow-xs backdrop-blur-xs border-0">
               {product.offer.label || `${product.offer.value}% OFF`}
             </Badge>
           )}
@@ -135,8 +135,8 @@ export function ProductCard({ product }: ProductCardProps) {
           aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
           className={`absolute top-2 right-2 z-10 h-7 w-7 sm:h-8 sm:w-8 rounded-full flex items-center justify-center transition-all ${
             isFavorited
-              ? "bg-white/95 text-red-500 shadow-sm"
-              : "bg-white/80 text-[#073C35] hover:bg-white hover:text-[#073C35] shadow-xs backdrop-blur-xs"
+              ? "bg-[#1A1612]/95 text-red-500 shadow-sm"
+              : "bg-[#1A1612]/80 text-[#C9A87C] hover:bg-[#1A1612] hover:text-[#C9A87C] shadow-xs backdrop-blur-xs"
           }`}
         >
           <Heart className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${isFavorited ? "fill-red-500" : ""}`} />
@@ -147,7 +147,7 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="pt-2 sm:pt-2.5 space-y-1 text-left flex flex-col justify-between flex-1">
         <Link
           href={`/products/${product.slug}`}
-          className="text-[11px] sm:text-[13px] md:text-sm font-medium text-[#30251F] hover:text-[#073C35] transition-colors line-clamp-2 leading-tight h-7.5 sm:h-9 overflow-hidden text-ellipsis text-left"
+          className="text-[11px] sm:text-[13px] md:text-sm font-medium text-[#E8C77B] hover:text-[#C9A87C] transition-colors line-clamp-2 leading-tight h-7.5 sm:h-9 overflow-hidden text-ellipsis text-left"
           title={product.name}
         >
           {product.name}
@@ -155,11 +155,11 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="flex items-center justify-between gap-1 pt-0.5 mt-auto">
           <div className="flex items-baseline gap-1.5 flex-wrap">
-            <span className="text-[11.5px] sm:text-[13.5px] font-semibold text-[#30251F]">
+            <span className="text-[11.5px] sm:text-[13.5px] font-semibold text-[#E8C77B]">
               ₹{Math.round(effectivePrice).toLocaleString("en-IN")}
             </span>
             {hasDiscount && (
-              <span className="text-[9.5px] sm:text-xs text-[#6B5A4A] line-through">
+              <span className="text-[9.5px] sm:text-xs text-[#C4A25E] line-through">
                 ₹{Math.round(originalPrice).toLocaleString("en-IN")}
               </span>
             )}
@@ -170,7 +170,7 @@ export function ProductCard({ product }: ProductCardProps) {
               type="button"
               onClick={handleAddToCart}
               aria-label={`Add ${product.name} to cart`}
-              className="h-7 w-7 sm:h-7.5 sm:w-7.5 rounded-full flex items-center justify-center text-[#30251F] hover:text-[#073C35] hover:bg-[#073C35]/10 active:scale-90 transition-all shrink-0"
+              className="h-7 w-7 sm:h-7.5 sm:w-7.5 rounded-full flex items-center justify-center text-[#E8C77B] hover:text-[#C9A87C] hover:bg-[#C9A87C]/10 active:scale-90 transition-all shrink-0"
               title="Add to cart"
             >
               <ShoppingBag className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
