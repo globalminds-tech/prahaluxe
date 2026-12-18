@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "@/components/store/header";
 import { Footer } from "@/components/store/footer";
@@ -19,6 +20,7 @@ const MAPS_EMBED_URL =
   "https://maps.google.com/maps?q=Al%20Warqa%201%20Dubai%20UAE&t=&z=14&ie=UTF8&iwloc=&output=embed";
 
 export default async function ContactPage() {
+  await connection();
   const categoryRepo = new CategoryRepository();
   const categories = await categoryRepo.list().catch(() => []);
 
