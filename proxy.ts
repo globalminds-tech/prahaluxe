@@ -1,5 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+// Admin pages reachable without a session (sign-in and password reset)
+const isPublicAdminPath = (pathname: string) =>
+  pathname.startsWith("/admin/login") ||
+  pathname.startsWith("/admin/forgot-password") ||
+  pathname.startsWith("/admin/reset-password");
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const hostname = request.headers.get("host") || "";
@@ -21,7 +27,7 @@ export function proxy(request: NextRequest) {
     }
 
     // Protect /admin routes (except /admin/login)
-    if (pathname.startsWith("/admin") && !pathname.startsWith("/admin/login")) {
+    if (pathname.startsWith("/admin") && !isPublicAdminPath(pathname)) {
       if (!sessionCookie) {
         const loginUrl = new URL("/admin/login", request.url);
         loginUrl.searchParams.set("from", pathname);
@@ -45,7 +51,7 @@ export function proxy(request: NextRequest) {
   if (pathname.startsWith("/admin")) {
     // Allow local development on localhost:3000/admin for developer convenience
     if (isLocalhost) {
-      if (!pathname.startsWith("/admin/login") && !sessionCookie) {
+      if (!isPublicAdminPath(pathname) && !sessionCookie) {
         const loginUrl = new URL("/admin/login", request.url);
         loginUrl.searchParams.set("from", pathname);
         return NextResponse.redirect(loginUrl);
