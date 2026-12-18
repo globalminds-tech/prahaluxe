@@ -78,9 +78,11 @@ export class ZohoItemMapper {
 
     // Primary image: route through secure internal proxy which streams Zoho photo or serves brand placeholder.
     // Include last_modified_time timestamp as cache-busting query parameter so browser refreshes immediately on photo updates.
-    const v = raw.last_modified_time
+    // Zoho's image document id changes with every new photo, so it is the most reliable version.
+    const modifiedAt = raw.last_modified_time
       ? new Date(String(raw.last_modified_time)).getTime()
       : undefined;
+    const v = raw.image_document_id ? String(raw.image_document_id) : modifiedAt;
 
     // 1. Gallery images
     const galleryRaw = this.getCustomFieldValue(raw, "gallery_images");
@@ -99,12 +101,12 @@ export class ZohoItemMapper {
     let primaryImageUrl: string | null = null;
     if (raw.image_name || raw.image_document_id) {
       primaryImageUrl = raw.item_id
-        ? `/api/images/zoho/${raw.item_id}${v && !isNaN(v) ? `?v=${v}` : ""}`
+        ? `/api/images/zoho/${raw.item_id}${v ? `?v=${v}` : ""}`
         : null;
     } else if (galleryUrls.length > 0) {
       primaryImageUrl = galleryUrls[0];
     } else if (raw.item_id) {
-      primaryImageUrl = `/api/images/zoho/${raw.item_id}${v && !isNaN(v) ? `?v=${v}` : ""}`;
+      primaryImageUrl = `/api/images/zoho/${raw.item_id}${v ? `?v=${v}` : ""}`;
     }
 
     // 2. Display tags
