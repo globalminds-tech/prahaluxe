@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { AuthShell } from "./auth-shell";
+import { Shield } from "lucide-react";
 import { LoginForm } from "./login-form";
+import { ReturnToStoreLink } from "./return-to-store-link";
 
 export const instant = false;
 
@@ -11,16 +12,46 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminLoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ reset?: string }>;
-}) {
+export default async function AdminLoginPage() {
   await connection();
-  const { reset } = await searchParams;
   return (
-    <AuthShell>
-      <LoginForm passwordWasReset={reset === "1"} />
-    </AuthShell>
+    <main
+      className="min-h-screen flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden"
+      style={{
+        background:
+          "radial-gradient(circle at 50% 25%, rgba(255, 252, 245, 0.85) 0%, rgba(244, 238, 227, 0.95) 45%, #E4DDCD 100%)",
+      }}
+    >
+      {/* Decorative ambient background motifs */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-25"
+        style={{
+          backgroundImage:
+            "radial-gradient(#C9A45C 0.75px, transparent 0.75px), radial-gradient(#1C1712 0.75px, #E4DDCD 0.75px)",
+          backgroundSize: "36px 36px",
+          backgroundPosition: "0 0, 18px 18px",
+        }}
+      />
+
+      {/* Top Header Navigation */}
+      <div className="w-full max-w-md flex items-center justify-between mb-6 relative z-10">
+        <ReturnToStoreLink />
+
+        <div className="flex items-center gap-1.5 text-xs text-[#30251F]/80 font-mono bg-[#1C1712]/8 px-3 py-1.5 rounded-full border border-[#1C1712]/20 shadow-2xs">
+          <Shield className="h-3.5 w-3.5 text-[#1C1712]" />
+          <span className="font-medium">Super Admin Portal</span>
+        </div>
+      </div>
+
+      {/* Login Card Form */}
+      <div className="w-full max-w-md relative z-10">
+        <LoginForm />
+      </div>
+
+      {/* Subtle brand copyright */}
+      <p className="mt-8 text-xs text-[#6B5A4A] text-center font-serif tracking-wide relative z-10">
+        Praha Luxe Luxury Handcrafted Sarees &copy; {new Date().getFullYear()} · All Rights Reserved
+      </p>
+    </main>
   );
 }
