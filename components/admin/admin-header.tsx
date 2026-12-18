@@ -28,38 +28,22 @@ interface AdminHeaderProps {
   hideZohoBooks?: boolean;
 }
 
+/** Store address for an admin host, or null when the store is on the same host. */
+function getStorefrontUrl({ protocol, host }: Location): string | null {
+  if (host === "prahaluxe-admin.vercel.app") return "https://prahaluxe.vercel.app/";
+  if (host.startsWith("admin.")) return `${protocol}//${host.slice("admin.".length)}/`;
+  return null;
+}
+
 export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [storefrontHref, setStorefrontHref] = useState("/");
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const host = window.location.host;
-      if (host.startsWith("admin.")) {
-        const rootHost = host.replace(/^admin\./, "");
-        setStorefrontHref(`${window.location.protocol}//${rootHost}/`);
-      } else {
-        setStorefrontHref("/");
-      }
-    }
+    const storeUrl = getStorefrontUrl(window.location);
+    if (storeUrl) setStorefrontHref(storeUrl);
   }, []);
-
-  const handleStorefrontClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (typeof window !== "undefined") {
-      const host = window.location.host;
-      if (host.startsWith("admin.")) {
-        e.preventDefault();
-        const rootHost = host.replace(/^admin\./, "");
-        const targetUrl = `${window.location.protocol}//${rootHost}/`;
-        if (e.metaKey || e.ctrlKey) {
-          window.open(targetUrl, "_blank");
-        } else {
-          window.location.href = targetUrl;
-        }
-      }
-    }
-  };
 
   // 4 Primary Section Navigation Tabs for the desktop header
   const desktopNavItems = [
@@ -133,16 +117,9 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 alt="Praha Luxe"
                 className="h-14 xl:h-16 2xl:h-18 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
-              <div className="flex flex-col text-left justify-center">
-                <span className="font-serif text-lg xl:text-xl 2xl:text-2xl font-bold tracking-wide text-[#1C1712] leading-none">
-                  PRAHA LUXE
-                </span>
-                <div>
-                  <span className="gold-quote text-[0.85rem] xl:text-[0.95rem] 2xl:text-[1.05rem] leading-tight select-none mt-0.5 whitespace-nowrap">
-                    Woven with Tradition, Styled for Today.
-                  </span>
-                </div>
-              </div>
+              <span className="hidden 2xl:inline font-serif text-2xl font-bold tracking-wide text-[#1C1712] leading-none whitespace-nowrap">
+                PRAHA LUXE
+              </span>
             </Link>
 
             {/* Desktop Navigation: 5 Section Tabs */}
@@ -177,7 +154,6 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             {/* View Storefront */}
             <Link
               href={storefrontHref}
-              onClick={handleStorefrontClick}
               title="Navigate to Customer Storefront"
               className={buttonVariants({
                 variant: "outline",
@@ -210,13 +186,12 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               </a>
             )}
 
-            {/* Admin Badge: Full pill on 2xl, compact user icon on xl */}
+            {/* Admin Badge: Compact icon, email shown on hover */}
             <div
               title={adminEmail}
               className="hidden xl:flex items-center gap-1.5 text-xs text-[#30251F]/85 font-mono bg-[#1C1712]/8 border border-[#1C1712]/15 px-2.5 py-1 rounded-full shadow-2xs cursor-default"
             >
               <User className="h-3.5 w-3.5 text-[#1C1712]" />
-              <span className="hidden 2xl:inline truncate max-w-[140px] font-medium">{adminEmail}</span>
             </div>
 
             {/* Sign Out */}
@@ -303,10 +278,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 <div className="pt-3 border-t border-[#D5CCBB] mt-3 space-y-1">
                   <Link
                     href={storefrontHref}
-                    onClick={(e) => {
-                      setMobileMenuOpen(false);
-                      handleStorefrontClick(e);
-                    }}
+                    onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#1C1712] hover:bg-[#1C1712]/8 cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
