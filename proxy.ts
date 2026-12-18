@@ -8,6 +8,7 @@ export function proxy(request: NextRequest) {
   const isLocalhost = hostname.includes("localhost");
   const isAdminSubdomain =
     hostname.startsWith("admin.") ||
+    hostname === "prahaluxe-admin.vercel.app" ||
     (isLocalhost && hostname.startsWith("admin.localhost"));
 
   // ---------------------------------------------------------------------------
