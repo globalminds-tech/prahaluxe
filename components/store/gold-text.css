@@ -1,0 +1,58 @@
+.gold-wrap {
+  display: inline-block;
+  filter: drop-shadow(0 1px 2px rgba(28, 23, 18, 0.12));
+}
+
+.gold-text {
+  font-size: clamp(1.75rem, 5.5vw, 2.15rem);
+  line-height: 1.45;
+  margin: 0;
+  padding: 0.25em 0.2em;
+  letter-spacing: normal !important;
+  word-spacing: 0.15em;
+  overflow: visible;
+
+  /* Burnished antique gold gradient legible on warm ivory canvas */
+  background: linear-gradient(
+    110deg,
+    #6e4b14 0%,
+    #9e7328 28%,
+    #b58536 52%,
+    #8c621b 78%,
+    #5c3d0e 100%
+  );
+  background-size: 100% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.gold-quote {
+  font-family: var(--font-great-vibes), "Great Vibes", cursive !important;
+  letter-spacing: normal !important;
+  display: inline-block;
+  line-height: 1.45 !important;
+  padding: 0.25em 0.35em !important;
+  background: linear-gradient(
+    110deg,
+    #785319 0%,
+    #a87b2d 30%,
+    #b88838 52%,
+    #91661d 76%,
+    #634210 100%
+  );
+  background-size: 100% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(28, 23, 18, 0.1));
+}
+
+/* Tablet & Desktop: Restore original expansive heading size */
+@media (min-width: 640px) {
+  .gold-text {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+  }
+}

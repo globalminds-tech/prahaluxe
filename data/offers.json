@@ -1,0 +1,27 @@
+[
+  {
+    "id": "offer_1791544958921",
+    "name": "Diwali Offer",
+    "type": "percent",
+    "value": 10,
+    "label": "10% OFF",
+    "expiry": "2026-10-30",
+    "active": true,
+    "productIds": [
+      "4251796000000034184",
+      "4251796000000253001",
+      "4251796000000054001"
+    ],
+    "bannerImageUrl": "https://pub-795aa9319c5e4defb0d6afcfe46c6662.r2.dev/banners/offer_1791544958921_1797402139415.png",
+    "bannerTitle": null,
+    "bannerSubtitle": null,
+    "bannerCtaText": null,
+    "createdAt": "2026-10-09T11:22:38.921Z",
+    "updatedAt": "2026-12-16T06:22:23.580Z",
+    "displayOrder": 0,
+    "imagePosition": "83% 92%",
+    "imagePositionX": 83,
+    "imagePositionY": 92,
+    "showOverlay": false
+  }
+]
