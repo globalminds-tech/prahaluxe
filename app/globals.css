@@ -1674,3 +1674,9 @@ body:has([data-admin-header]) input:-webkit-autofill:focus {
   backdrop-filter: blur(14px);
 }
 
+/* Home: no rubber-band scrolling past the footer (it lifted the footer and showed the video under it) */
+html:has(.home-video),
+html:has(.home-video) body {
+  overscroll-behavior-y: none;
+}
+
