@@ -12,7 +12,8 @@ export type AdminActionResult<T> =
   | { success: false; error: string };
 
 const UpdateHeroBannerSchema = z.object({
-  imageUrl: z.string().trim().min(1, "Image URL is required").optional(),
+  imageUrl: z.string().trim().optional(),
+  videoUrl: z.string().trim().nullable().optional(),
   active: z.boolean().optional(),
   displayOrder: z.number().int().optional(),
   tagline: z.string().trim().nullable().optional(),
@@ -110,6 +111,22 @@ export async function uploadHeroBannerAction(
       success: false,
       error: err instanceof Error ? err.message : "Failed to upload hero banner.",
     };
+  }
+}
+
+export async function getHeroVideoUploadUrlAction(
+  contentType: "video/mp4" | "video/webm",
+): Promise<AdminActionResult<{ uploadUrl: string; publicUrl: string }>> {
+  try {
+    await container.adminAuth.requireAdmin();
+    if (contentType !== "video/mp4" && contentType !== "video/webm") {
+      return { success: false, error: "Upload an MP4 or WebM video." };
+    }
+    const { uploadUrl, publicUrl } = await container.createBannerVideoUploadUrl(contentType);
+    return { success: true, data: { uploadUrl, publicUrl } };
+  } catch (err: unknown) {
+    console.error("Failed generating hero video upload URL:", err);
+    return { success: false, error: "Failed to prepare the video upload." };
   }
 }
 

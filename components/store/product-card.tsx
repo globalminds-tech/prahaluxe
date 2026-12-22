@@ -81,7 +81,7 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
   return (
     <div className="group relative flex flex-col h-full bg-transparent border-0 shadow-none p-0 text-center">
       {/* Media container - Portrait 3:4 aspect ratio matching reference */}
-      <div className="relative overflow-hidden rounded-2xl bg-[#EFE9DC]/60 border border-[#D8CEBE]/80 shadow-xs" suppressHydrationWarning>
+      <div className="relative overflow-hidden rounded-2xl bg-[#EFE9DC]/60 border border-[#F7D174]/70 shadow-xs" suppressHydrationWarning>
         <Link href={`/products/${product.slug}`} className="block relative w-full" suppressHydrationWarning>
           <AspectRatio ratio={3 / 4} className="bg-[#EFE9DC]/60" suppressHydrationWarning>
             {product.primaryImageUrl ? (
@@ -170,7 +170,7 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
             {hasDiscount && (
               <span
                 className={`text-[9.5px] sm:text-xs line-through ${
-                  darkSurface ? "text-[#C9A87C]" : "text-[#9E7D45]"
+                  darkSurface ? "text-[#E2B85C]" : "text-[#9E7D45]"
                 }`}
               >
                 ₹{Math.round(originalPrice).toLocaleString("en-IN")}

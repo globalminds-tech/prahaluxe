@@ -22,7 +22,7 @@ interface ZohoItemDetailResponse {
 
 export class ZohoProductRepository implements ProductRepository {
   private static readonly DETAIL_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
-  private static readonly LIST_CACHE_TTL_MS = 3 * 60 * 1000; // 3 minutes
+  private static readonly LIST_CACHE_TTL_MS = 15 * 1000; // 15 seconds, so admin changes reach other server instances quickly
   private static readonly detailCache = new Map<string, { product: Product; timestamp: number }>();
   private static readonly listCache = new Map<string, { products: readonly Product[]; timestamp: number }>();
 

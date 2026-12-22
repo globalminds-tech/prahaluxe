@@ -48,6 +48,7 @@ import {
 import {
   updateHeroBannerAction,
   uploadHeroBannerAction,
+  getHeroVideoUploadUrlAction,
   resetHeroBannerAction,
   reorderAllCarouselSlidesAction,
 } from "@/app/actions/admin-hero-banner";
@@ -128,6 +129,8 @@ export function OfferManager({
   // Initial Hero Banner Dialog State
   const [heroDialogOpen, setHeroDialogOpen] = useState(false);
   const [heroImageUrl, setHeroImageUrl] = useState(heroBanner.imageUrl);
+  const [heroVideoUrl, setHeroVideoUrl] = useState(heroBanner.videoUrl || "");
+  const [heroVideoProgress, setHeroVideoProgress] = useState<number | null>(null);
   const [heroTagline, setHeroTagline] = useState(heroBanner.tagline || "");
   const [heroTitle, setHeroTitle] = useState(heroBanner.title || "");
   const [heroSubtitle, setHeroSubtitle] = useState(heroBanner.subtitle || "");
@@ -495,7 +498,8 @@ export function OfferManager({
 
   // Open Hero Banner Edit Modal
   const openHeroDialog = () => {
-    setHeroImageUrl(heroBanner.imageUrl || "/nivi-hero-banner-v2.jpg");
+    setHeroImageUrl(heroBanner.imageUrl ?? "");
+    setHeroVideoUrl(heroBanner.videoUrl || "");
     setHeroTagline(heroBanner.tagline || "");
     setHeroTitle(heroBanner.title || "");
     setHeroSubtitle(heroBanner.subtitle || "");
@@ -531,14 +535,64 @@ export function OfferManager({
     }
   };
 
+  // Upload a banner video straight from the browser to Cloudflare R2 (videos are too big for a server action)
+  const uploadHeroVideo = async (file: File) => {
+    const type = file.type === "video/webm" ? "video/webm" : file.type === "video/mp4" ? "video/mp4" : null;
+    if (!type) {
+      toast.error("Please upload an MP4 or WebM video.");
+      return;
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      toast.error("Video is larger than 100 MB. Compress it and try again.");
+      return;
+    }
+
+    setIsUploadingHero(true);
+    setHeroVideoProgress(0);
+    try {
+      const signed = await getHeroVideoUploadUrlAction(type);
+      if (!signed.success) {
+        toast.error(signed.error);
+        return;
+      }
+
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("PUT", signed.data.uploadUrl);
+        xhr.setRequestHeader("Content-Type", type);
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) setHeroVideoProgress(Math.round((ev.loaded / ev.total) * 100));
+        };
+        xhr.onload = () =>
+          xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`Upload failed (${xhr.status})`));
+        xhr.onerror = () =>
+          reject(new Error("Upload blocked. Allow PUT requests from this site in the R2 bucket's CORS settings."));
+        xhr.send(file);
+      });
+
+      setHeroVideoUrl(signed.data.publicUrl);
+      toast.success("Banner video uploaded. Press Save to publish it.");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Failed uploading the banner video.");
+    } finally {
+      setIsUploadingHero(false);
+      setHeroVideoProgress(null);
+    }
+  };
+
   // Upload Initial Hero Banner Image to Cloudflare R2 (Auto-detects 3:1 ratio)
   const handleHeroFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     e.target.value = "";
 
+    if (file.type.startsWith("video/")) {
+      uploadHeroVideo(file);
+      return;
+    }
+
     if (!file.type.startsWith("image/")) {
-      toast.error("Please upload an image file (JPEG, PNG, or WebP).");
+      toast.error("Please upload an image (JPEG, PNG, WebP) or a video (MP4, WebM).");
       return;
     }
 
@@ -579,14 +633,15 @@ export function OfferManager({
   const handleSaveHeroBanner = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!heroImageUrl.trim()) {
-      toast.error("Please provide or upload a banner image.");
+    if (!heroImageUrl.trim() && !heroVideoUrl.trim()) {
+      toast.error("Please upload a banner image or video.");
       return;
     }
 
     startTransition(async () => {
       const res = await updateHeroBannerAction({
         imageUrl: heroImageUrl.trim(),
+        videoUrl: heroVideoUrl.trim() || null,
         tagline: heroTagline.trim() || null,
         title: heroTitle.trim() || null,
         subtitle: heroSubtitle.trim() || null,
@@ -620,6 +675,7 @@ export function OfferManager({
       if (res.success) {
         setHeroBanner(res.data.heroBanner);
         setHeroImageUrl(res.data.heroBanner.imageUrl);
+        setHeroVideoUrl(res.data.heroBanner.videoUrl || "");
         setHeroPositionX(res.data.heroBanner.imagePositionX);
         setHeroPositionY(res.data.heroBanner.imagePositionY);
         setHeroDialogOpen(false);
@@ -995,7 +1051,7 @@ export function OfferManager({
             <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1712]">
               Offers & Banners
             </h1>
-            <span className="text-[10px] uppercase tracking-wider font-mono bg-[#1C1712]/10 text-[#1C1712] border border-[#1C1712]/25 font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
+            <span className="text-[10px] uppercase tracking-wider font-mono bg-[#111111]/10 text-[#1C1712] border border-[#1C1712]/25 font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
               {activeCampaigns.length} Active Offers
             </span>
           </div>
@@ -1009,7 +1065,7 @@ export function OfferManager({
             <>
               <Button
                 onClick={openHeroDialog}
-                className="gap-2 shadow-xs bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] rounded-xl font-semibold cursor-pointer"
+                className="gap-2 shadow-xs bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] rounded-xl font-semibold cursor-pointer"
               >
                 <Sliders className="h-4 w-4" />
                 <span>Adjust Initial Banner</span>
@@ -1017,7 +1073,7 @@ export function OfferManager({
               <Button
                 onClick={handleResetHeroBanner}
                 variant="outline"
-                className="gap-1.5 shadow-2xs border-[#D5CCBB] bg-[#FFFCF5] text-[#30251F] hover:bg-[#1C1712]/8 hover:text-[#1C1712] rounded-xl font-medium cursor-pointer"
+                className="gap-1.5 shadow-2xs border-[#D5CCBB] bg-[#FFFCF5] text-[#30251F] hover:bg-[#111111]/8 hover:text-[#1C1712] rounded-xl font-medium cursor-pointer"
                 title="Reset to default Praha Luxe banner"
                 disabled={isPending}
               >
@@ -1028,7 +1084,7 @@ export function OfferManager({
           ) : (
             <Button
               onClick={openCreateDialog}
-              className="gap-2 shadow-xs bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] rounded-xl font-semibold cursor-pointer"
+              className="gap-2 shadow-xs bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] rounded-xl font-semibold cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>New Offer Campaign</span>
@@ -1043,8 +1099,8 @@ export function OfferManager({
           type="button"
           onClick={() => setActiveTab("banners")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${activeTab === "banners"
-            ? "bg-[#1C1712] text-[#FFFCF5] shadow-xs border border-[#C9A45C]/40"
-            : "text-[#6B5A4A] hover:text-[#1C1712] hover:bg-[#1C1712]/5"
+            ? "bg-[#111111] text-[#FFFCF5] shadow-xs border border-[#C9A45C]/40"
+            : "text-[#6B5A4A] hover:text-[#1C1712] hover:bg-[#111111]/5"
             }`}
         >
           <ImageIcon className="h-4 w-4 text-[#C9A45C]" />
@@ -1062,8 +1118,8 @@ export function OfferManager({
           type="button"
           onClick={() => setActiveTab("offers")}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer ${activeTab === "offers"
-            ? "bg-[#1C1712] text-[#FFFCF5] shadow-xs border border-[#C9A45C]/40"
-            : "text-[#6B5A4A] hover:text-[#1C1712] hover:bg-[#1C1712]/5"
+            ? "bg-[#111111] text-[#FFFCF5] shadow-xs border border-[#C9A45C]/40"
+            : "text-[#6B5A4A] hover:text-[#1C1712] hover:bg-[#111111]/5"
             }`}
         >
           <Tag className="h-4 w-4 text-[#C9A45C]" />
@@ -1117,7 +1173,7 @@ export function OfferManager({
                     size="icon"
                     onClick={handleToggleHeroActive}
                     className={`h-8 w-8 ${heroBanner.active
-                      ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50"
+                      ? "text-[#F7D174] hover:text-[#F7D174] hover:bg-[#F7D174]/10"
                       : "text-primary hover:bg-primary/10"
                       }`}
                     title={heroBanner.active ? "Pause initial banner" : "Activate initial banner"}
@@ -1363,7 +1419,7 @@ export function OfferManager({
                               size="icon"
                               onClick={() => (isHero ? handleToggleHeroActive() : handleToggleCampaign(slide.id))}
                               className={`h-7 w-7 ${slide.active
-                                ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50"
+                                ? "text-[#F7D174] hover:text-[#F7D174] hover:bg-[#F7D174]/10"
                                 : "text-primary hover:bg-primary/10"
                                 }`}
                               title={slide.active ? "Pause slide" : "Activate slide"}
@@ -1605,7 +1661,7 @@ export function OfferManager({
                             size="icon"
                             onClick={() => (isHero ? handleToggleHeroActive() : handleToggleCampaign(slide.id))}
                             className={`h-8 w-8 ${slide.active
-                              ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50"
+                              ? "text-[#F7D174] hover:text-[#F7D174] hover:bg-[#F7D174]/10"
                               : "text-primary hover:bg-primary/10"
                               }`}
                             title={slide.active ? "Pause slide" : "Activate slide"}
@@ -1695,7 +1751,7 @@ export function OfferManager({
                   <Badge
                     variant="outline"
                     className={`font-mono text-xs px-2.5 py-1 ${activeCarouselOffers.length >= 5
-                      ? "border-amber-500/60 text-amber-700 bg-amber-50"
+                      ? "border-amber-500/60 text-[#F7D174] bg-[#F7D174]/15"
                       : "border-primary/40 text-primary bg-primary/5"
                       }`}
                   >
@@ -1779,7 +1835,7 @@ export function OfferManager({
                                 {camp.active ? "Active" : "Paused"}
                               </Badge>
                               {camp.active && hasBanner && (
-                                <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-amber-500/50 text-amber-700 bg-amber-50/60 font-sans">
+                                <Badge variant="outline" className="text-[9px] px-1.5 py-0 border-amber-500/50 text-[#F7D174] bg-[#F7D174]/15 font-sans">
                                   In Carousel
                                 </Badge>
                               )}
@@ -1839,7 +1895,7 @@ export function OfferManager({
                             variant="outline"
                             size="icon"
                             onClick={() => handleToggleCampaign(camp.id)}
-                            className={`h-8 w-8 ${camp.active ? "text-amber-600 hover:text-amber-700 hover:bg-amber-50" : "text-primary hover:bg-primary/10"
+                            className={`h-8 w-8 ${camp.active ? "text-[#F7D174] hover:text-[#F7D174] hover:bg-[#F7D174]/10" : "text-primary hover:bg-primary/10"
                               }`}
                             title={camp.active ? "Pause offer" : "Activate offer"}
                             disabled={isPending}
@@ -1888,15 +1944,29 @@ export function OfferManager({
               {/* Image Upload Box */}
               <div className="space-y-2">
                 <FieldLabel className="text-xs font-semibold">Banner Image *</FieldLabel>
-                {heroImageUrl ? (
+                {heroImageUrl || heroVideoUrl ? (
                   <div className="relative rounded-xl overflow-hidden border border-border bg-neutral-950 h-36 sm:h-44 w-full group">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={heroImageUrl}
-                      alt="Initial Banner Preview"
-                      className="w-full h-full object-cover transition-all"
-                      style={{ objectPosition: `${heroPositionX}% ${heroPositionY}%` }}
-                    />
+                    {heroVideoUrl ? (
+                      <video
+                        key={heroVideoUrl}
+                        src={heroVideoUrl}
+                        poster={heroImageUrl || undefined}
+                        autoPlay
+                        muted
+                        loop
+                        playsInline
+                        className="w-full h-full object-cover transition-all"
+                        style={{ objectPosition: `${heroPositionX}% ${heroPositionY}%` }}
+                      />
+                    ) : (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={heroImageUrl}
+                        alt="Initial Banner Preview"
+                        className="w-full h-full object-cover transition-all"
+                        style={{ objectPosition: `${heroPositionX}% ${heroPositionY}%` }}
+                      />
+                    )}
 
                     {/* Gradient Overlay Preview */}
                     {heroShowOverlay && (
@@ -1913,10 +1983,10 @@ export function OfferManager({
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                       <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background text-foreground text-xs font-medium shadow-sm hover:bg-muted transition-colors">
                         <UploadCloud className="h-3.5 w-3.5 text-primary" />
-                        <span>Upload New Image</span>
+                        <span>Upload New Image / Video</span>
                         <input
                           type="file"
-                          accept="image/jpeg,image/png,image/webp"
+                          accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
                           className="hidden"
                           onChange={handleHeroFileUpload}
                           disabled={isUploadingHero || isPending}
@@ -1939,14 +2009,14 @@ export function OfferManager({
                         <UploadCloud className="h-6 w-6 text-muted-foreground" />
                       )}
                       <span className="text-xs font-medium text-foreground">
-                        {isUploadingHero ? "Uploading to Cloudflare R2..." : "Click to Upload Banner Image"}
+                        {isUploadingHero ? "Uploading to Cloudflare R2..." : "Click to Upload Banner Image or Video"}
                       </span>
                       <span className="text-[10px] text-muted-foreground">
                         Recommended: 1200×400 or 2400×800 px (Canva 3:1 Standard) • Auto-crops if other sizes
                       </span>
                       <input
                         type="file"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept="image/jpeg,image/png,image/webp,video/mp4,video/webm"
                         className="hidden"
                         onChange={handleHeroFileUpload}
                         disabled={isUploadingHero || isPending}
@@ -1954,8 +2024,52 @@ export function OfferManager({
                     </label>
                   </div>
                 )}
+                {heroVideoProgress !== null && (
+                  <div className="space-y-1">
+                    <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                      <div className="h-full bg-primary transition-all" style={{ width: `${heroVideoProgress}%` }} />
+                    </div>
+                    <p className="text-[11px] text-muted-foreground">Uploading video… {heroVideoProgress}%</p>
+                  </div>
+                )}
+                {(heroImageUrl || heroVideoUrl) && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {heroVideoUrl && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-8 gap-1.5 text-xs text-destructive hover:text-destructive"
+                        disabled={isUploadingHero || isPending}
+                        onClick={() => {
+                          setHeroVideoUrl("");
+                          toast.info("Video removed. Press Save to publish the change.");
+                        }}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Delete video</span>
+                      </Button>
+                    )}
+                    {heroImageUrl && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-8 gap-1.5 text-xs text-destructive hover:text-destructive"
+                        disabled={isUploadingHero || isPending}
+                        onClick={() => {
+                          setHeroImageUrl("");
+                          toast.info("Image removed. Press Save to publish the change.");
+                        }}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                        <span>Delete image</span>
+                      </Button>
+                    )}
+                  </div>
+                )}
                 <p className="text-[11px] text-muted-foreground">
-                  Standard 3:1 banner format detected (1200×400 / 2400×800)
+                  Image: 3:1 (1200×400 / 2400×800). Video: MP4 or WebM up to 100 MB, plays muted on a loop; the image is shown until it loads.
                 </p>
               </div>
 
@@ -2168,9 +2282,9 @@ export function OfferManager({
                                       setUrlDropdownOpen(false);
                                     }}
                                     className={cn(
-                                      "group flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#1C1712] hover:text-[#FFFCF5]",
+                                      "group flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#111111] hover:text-[#FFFCF5]",
                                       isSelected
-                                        ? "bg-[#1C1712]/10 text-[#1C1712] font-semibold hover:bg-[#1C1712] hover:text-[#FFFCF5]"
+                                        ? "bg-[#111111]/10 text-[#1C1712] font-semibold hover:bg-[#111111] hover:text-[#FFFCF5]"
                                         : "text-[#221811]"
                                     )}
                                   >
@@ -2201,9 +2315,9 @@ export function OfferManager({
                                           setUrlDropdownOpen(false);
                                         }}
                                         className={cn(
-                                          "group flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#1C1712] hover:text-[#FFFCF5]",
+                                          "group flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#111111] hover:text-[#FFFCF5]",
                                           isSelected
-                                            ? "bg-[#1C1712]/10 text-[#1C1712] font-semibold hover:bg-[#1C1712] hover:text-[#FFFCF5]"
+                                            ? "bg-[#111111]/10 text-[#1C1712] font-semibold hover:bg-[#111111] hover:text-[#FFFCF5]"
                                             : "text-[#221811]"
                                         )}
                                       >
@@ -2228,9 +2342,9 @@ export function OfferManager({
                                   setUrlDropdownOpen(false);
                                 }}
                                 className={cn(
-                                  "group flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#1C1712] hover:text-[#FFFCF5]",
+                                  "group flex w-full items-center justify-between px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-[#111111] hover:text-[#FFFCF5]",
                                   heroIsCustomUrl
-                                    ? "bg-[#1C1712]/10 text-[#1C1712] font-semibold hover:bg-[#1C1712] hover:text-[#FFFCF5]"
+                                    ? "bg-[#111111]/10 text-[#1C1712] font-semibold hover:bg-[#111111] hover:text-[#FFFCF5]"
                                     : "text-[#221811]"
                                 )}
                               >
@@ -2736,7 +2850,7 @@ export function OfferManager({
                             </>
                           )}
                           <span>•</span>
-                          <span className={p.stock > 0 ? "text-amber-600 font-medium" : "text-destructive"}>
+                          <span className={p.stock > 0 ? "text-[#F7D174] font-medium" : "text-destructive"}>
                             {p.stock > 0 ? `${p.stock} in stock` : "Out of stock"}
                           </span>
                         </div>
@@ -2745,7 +2859,7 @@ export function OfferManager({
 
                     <div className="shrink-0 pl-3">
                       {isLockedOther ? (
-                        <Badge variant="outline" className="text-[10px] text-amber-700 border-amber-400 bg-amber-50">
+                        <Badge variant="outline" className="text-[10px] text-[#F7D174] border-[#F7D174]/40 bg-[#F7D174]/15">
                           Locked: {otherEnrollment?.campaignName}
                         </Badge>
                       ) : isSelected ? (

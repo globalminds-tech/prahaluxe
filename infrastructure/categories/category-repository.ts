@@ -1,10 +1,24 @@
 import "server-only";
 import fs from "node:fs/promises";
+import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import path from "node:path";
 import type { Category } from "@/core/domain/entities/category";
 import { container } from "@/infrastructure/di/container";
 
 const IMAGES_FILE = path.join(process.cwd(), "data", "category-images.json");
+/** Hosting platforms keep the project files read-only, so the image list also lives in R2 where admin changes persist. */
+const R2_IMAGES_KEY = "settings/category-images.json";
+
+function r2Client(): { client: S3Client; bucketName: string } | null {
+  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME } = process.env;
+  if (!R2_ACCOUNT_ID || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY || !R2_BUCKET_NAME) return null;
+  const client = new S3Client({
+    region: "auto",
+    endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+    credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
+  });
+  return { client, bucketName: R2_BUCKET_NAME };
+}
 
 interface ZohoCategoryRaw {
   category_id: string;
@@ -23,6 +37,18 @@ interface ZohoCategoriesResponse {
 
 export class CategoryRepository {
   private async getImageMap(): Promise<Record<string, string>> {
+    const r2 = r2Client();
+    if (r2) {
+      try {
+        const res = await r2.client.send(new GetObjectCommand({ Bucket: r2.bucketName, Key: R2_IMAGES_KEY }));
+        const text = await res.Body?.transformToString();
+        if (text) return JSON.parse(text);
+      } catch (err: unknown) {
+        if ((err as { name?: string })?.name !== "NoSuchKey") {
+          console.warn("[CategoryRepository] R2 read failed, using project file:", err);
+        }
+      }
+    }
     try {
       const content = await fs.readFile(IMAGES_FILE, "utf-8");
       return JSON.parse(content);
@@ -32,11 +58,22 @@ export class CategoryRepository {
   }
 
   private async saveImageMap(map: Record<string, string>): Promise<void> {
+    const json = JSON.stringify(map, null, 2);
+    const r2 = r2Client();
+    if (r2) {
+      try {
+        await r2.client.send(
+          new PutObjectCommand({ Bucket: r2.bucketName, Key: R2_IMAGES_KEY, Body: json, ContentType: "application/json" }),
+        );
+      } catch (err) {
+        console.error("[CategoryRepository] Failed saving category images to R2:", err);
+      }
+    }
     try {
       await fs.mkdir(path.dirname(IMAGES_FILE), { recursive: true });
-      await fs.writeFile(IMAGES_FILE, JSON.stringify(map, null, 2), "utf-8");
-    } catch (err) {
-      console.error("[CategoryRepository] Failed writing category-images.json:", err);
+      await fs.writeFile(IMAGES_FILE, json, "utf-8");
+    } catch {
+      // read-only file system on the hosting platform: R2 above is the stored copy
     }
   }
 
@@ -166,11 +203,14 @@ export class CategoryRepository {
         c.slug.toLowerCase() === slugOrId.toLowerCase(),
     );
 
-    if (target && target.id && /^\d+$/.test(target.id)) {
+    if (!target) throw new Error("Category not found. It may already be deleted.");
+    if (/^\d+$/.test(target.id)) {
       try {
         await http.delete(`categories/${target.id}`);
       } catch (err) {
         console.error(`[CategoryRepository] Failed deleting category ${target.id} from Zoho:`, err);
+        // Report it: hiding this error made the category look deleted while it stayed on the store
+        throw new Error("Zoho Books did not delete this category. Please try again.");
       }
     }
 

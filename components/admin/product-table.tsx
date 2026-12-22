@@ -192,7 +192,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
               onClick={() => handleStatusFilterChange("all")}
               className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                 statusFilter === "all"
-                  ? "bg-[#1C1712] text-[#FFFCF5] shadow-xs"
+                  ? "bg-[#111111] text-[#FFFCF5] shadow-xs"
                   : "text-[#6B5A4A] hover:text-[#1C1712]"
               }`}
             >
@@ -203,7 +203,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
               onClick={() => handleStatusFilterChange("active")}
               className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                 statusFilter === "active"
-                  ? "bg-[#1C1712] text-[#FFFCF5] shadow-xs"
+                  ? "bg-[#111111] text-[#FFFCF5] shadow-xs"
                   : "text-[#6B5A4A] hover:text-[#1C1712]"
               }`}
             >
@@ -214,7 +214,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
               onClick={() => handleStatusFilterChange("inactive")}
               className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                 statusFilter === "inactive"
-                  ? "bg-[#1C1712] text-[#FFFCF5] shadow-xs"
+                  ? "bg-[#111111] text-[#FFFCF5] shadow-xs"
                   : "text-[#6B5A4A] hover:text-[#1C1712]"
               }`}
             >
@@ -229,7 +229,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
             size="sm"
             onClick={handleSync}
             disabled={isSyncing}
-            className="gap-2 border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#1C1712]/8 text-[#1C1712] rounded-xl shadow-2xs font-medium h-10"
+            className="gap-2 border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#111111]/8 text-[#1C1712] rounded-xl shadow-2xs font-medium h-10"
           >
             {isSyncing ? (
               <Spinner className="h-4 w-4" />
@@ -244,7 +244,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
             className={buttonVariants({
               size: "sm",
               className:
-                "gap-1.5 bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] rounded-xl shadow-xs font-semibold h-10",
+                "gap-1.5 bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] rounded-xl shadow-xs font-semibold h-10",
             })}
           >
             <Package className="h-4 w-4" />
@@ -256,7 +256,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
       {/* Products Table Card */}
       <div className="rounded-2xl border border-[#D5CCBB] bg-[#FFFCF5] overflow-hidden shadow-[0_4px_20px_rgba(28,23,18,0.05)]">
         <Table>
-          <TableHeader className="bg-[#E4DDCD]/40 border-b border-[#D5CCBB]">
+          <TableHeader className="bg-[#111111] border-b border-[#F7D174]/30">
             <TableRow className="hover:bg-transparent">
               <TableHead className="w-[80px] font-semibold text-[#1C1712] text-xs uppercase tracking-wider">Image</TableHead>
               <TableHead className="font-semibold text-[#1C1712] text-xs uppercase tracking-wider">Product & SKU</TableHead>
@@ -288,7 +288,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
                     : `https://books.zoho.in/app#/items/${product.id}`;
 
                 return (
-                  <TableRow key={product.id} className="group hover:bg-[#1C1712]/2 border-b border-[#D5CCBB]/50 transition-colors">
+                  <TableRow key={product.id} className="group hover:bg-[#111111]/2 border-b border-[#D5CCBB]/50 transition-colors">
                     {/* Primary Image Thumbnail */}
                     <TableCell>
                       <div className="relative h-12 w-12 rounded-xl border border-[#D5CCBB] bg-[#E4DDCD]/30 overflow-hidden flex items-center justify-center shadow-2xs">
@@ -316,7 +316,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
                           {product.name}
                         </Link>
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-mono text-[11px] text-[#6B5A4A] bg-[#1C1712]/5 px-2 py-0.5 rounded border border-[#1C1712]/15">
+                          <span className="font-mono text-[11px] text-[#6B5A4A] bg-[#111111]/5 px-2 py-0.5 rounded border border-[#1C1712]/15">
                             {product.sku}
                           </span>
                           {product.category && (
@@ -335,7 +335,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
                                 <Badge
                                   key={tag}
                                   variant="secondary"
-                                  className="text-[10px] px-2 py-0.5 font-normal bg-stone-100 text-[#30251F] border border-stone-200 rounded-full capitalize"
+                                  className="text-[10px] px-2 py-0.5 font-normal bg-[#161616] text-[#F5E9CC] border border-[#F7D174]/40 rounded-full capitalize"
                                 >
                                   {tag.replace(/_/g, " ")}
                                 </Badge>
@@ -384,7 +384,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
                         variant={product.status === "active" ? "default" : "secondary"}
                         className={`capitalize text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                           product.status === "active"
-                            ? "bg-amber-100 text-amber-800 border border-amber-200"
+                            ? "bg-[#F7D174]/15 text-[#F7D174] border border-[#F7D174]/40"
                             : "bg-stone-100 text-stone-600 border border-stone-200"
                         }`}
                       >
@@ -397,7 +397,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
                       <DropdownMenu>
                         <DropdownMenuTrigger
                           render={
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-[#6B5A4A] hover:text-[#1C1712] hover:bg-[#1C1712]/8 rounded-lg">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-[#6B5A4A] hover:text-[#1C1712] hover:bg-[#111111]/8 rounded-lg">
                               <MoreHorizontal className="h-4 w-4" />
                               <span className="sr-only">Actions</span>
                             </Button>
@@ -430,7 +430,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
                                 </>
                               ) : (
                                 <>
-                                  <CheckCircle2 className="h-3.5 w-3.5 text-amber-600" />
+                                  <CheckCircle2 className="h-3.5 w-3.5 text-[#F7D174]" />
                                   <span>Mark as Active</span>
                                 </>
                               )}
@@ -519,7 +519,7 @@ export function ProductTable({ products, zohoOrgId, hideZoho = false }: ProductT
               <ChevronLeft className="h-4 w-4" />
             </Button>
 
-            <span className="px-3 py-1 font-mono font-medium text-xs text-[#1C1712] bg-[#1C1712]/8 rounded-lg border border-[#1C1712]/15">
+            <span className="px-3 py-1 font-mono font-medium text-xs text-[#1C1712] bg-[#111111]/8 rounded-lg border border-[#1C1712]/15">
               Page {safeCurrentPage} of {totalPages}
             </span>
 

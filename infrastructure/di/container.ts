@@ -211,6 +211,10 @@ export const container = {
     const storage = imageStorage() as R2ImageStorage;
     return storage.uploadCategoryDirect(slug, buffer, contentType);
   },
+  createBannerVideoUploadUrl: async (contentType: "video/mp4" | "video/webm") => {
+    const storage = imageStorage() as R2ImageStorage;
+    return storage.createBannerVideoUploadUrl(contentType);
+  },
   uploadProductGallery: async (sku: string, index: number, buffer: Uint8Array, contentType: "image/jpeg" | "image/png" | "image/webp") => {
     const storage = imageStorage() as R2ImageStorage;
     return storage.uploadGalleryDirect(sku as any, index, buffer, contentType);

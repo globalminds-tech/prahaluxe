@@ -105,7 +105,7 @@ export function ShippingManager({ initialOptions }: ShippingManagerProps) {
             <Button
               onClick={handleUpdateStandard}
               disabled={isUpdatingStandard}
-              className="w-full bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] font-semibold rounded-xl shadow-xs gap-2 h-10 cursor-pointer"
+              className="w-full bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] font-semibold rounded-xl shadow-xs gap-2 h-10 cursor-pointer"
             >
               {isUpdatingStandard ? (
                 <>
@@ -123,7 +123,7 @@ export function ShippingManager({ initialOptions }: ShippingManagerProps) {
         <Card className="border border-[#D5CCBB] bg-[#FFFCF5] shadow-[0_4px_20px_rgba(28,23,18,0.05)] rounded-2xl overflow-hidden">
           <CardHeader className="pb-3 border-b border-[#D5CCBB]/60 bg-[#E4DDCD]/25">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-[#1C1712]/10 text-[#1C1712]">
+              <div className="p-2 rounded-xl bg-[#111111]/10 text-[#1C1712]">
                 <Zap className="h-5 w-5" />
               </div>
               <CardTitle className="text-base font-serif font-bold text-[#30251F]">Express Delivery</CardTitle>
@@ -154,7 +154,7 @@ export function ShippingManager({ initialOptions }: ShippingManagerProps) {
             <Button
               onClick={handleUpdateExpress}
               disabled={isUpdatingExpress}
-              className="w-full bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] font-semibold rounded-xl shadow-xs gap-2 h-10 cursor-pointer"
+              className="w-full bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] font-semibold rounded-xl shadow-xs gap-2 h-10 cursor-pointer"
             >
               {isUpdatingExpress ? (
                 <>

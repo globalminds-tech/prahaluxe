@@ -140,22 +140,22 @@ export function QuizResultsView({
   return (
     <div className="container mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
       {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs text-[#C4A25E]">
-        <Link href="/" className="hover:text-[#C9A87C] transition-colors">
+      <nav className="flex items-center gap-2 text-xs text-[#E2B85C]">
+        <Link href="/" className="hover:text-[#E2B85C] transition-colors">
           Home
         </Link>
         <ChevronRight className="h-3 w-3 text-[#B0A292]" />
-        <Link href="/quiz" className="hover:text-[#C9A87C] transition-colors">
+        <Link href="/quiz" className="hover:text-[#E2B85C] transition-colors">
           Find Your Match
         </Link>
         <ChevronRight className="h-3 w-3 text-[#B0A292]" />
-        <span className="font-semibold text-[#C9A87C] bg-[#C9A87C]/8 px-2 py-0.5 rounded">
+        <span className="font-semibold text-[#E2B85C] bg-[#E2B85C]/8 px-2 py-0.5 rounded">
           Your Saree Match
         </span>
       </nav>
 
       {/* Grand Regal Editorial Hero Banner */}
-      <div className="relative rounded-3xl bg-linear-to-br from-[#FFFDF9] via-[#FAF4EA] to-[#F3E8D5] text-[#221811] p-7 sm:p-11 lg:p-13 shadow-[0_12px_45px_rgba(78,52,24,0.07)] overflow-hidden border border-[#332B23]">
+      <div className="relative rounded-3xl bg-linear-to-br from-[#FFFDF9] via-[#FAF4EA] to-[#F3E8D5] text-[#221811] p-7 sm:p-11 lg:p-13 shadow-[0_12px_45px_rgba(78,52,24,0.07)] overflow-hidden border border-[#2a2a2a]">
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-[#C9A45C]/15 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-1/3 -mb-20 w-80 h-80 bg-[#C9A45C]/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -163,7 +163,7 @@ export function QuizResultsView({
           {/* Left Column: Title, Focus, Story */}
           <div className="lg:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF0DC] text-[#694208] text-xs font-semibold border border-[#D4B26F]/60 shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF0DC] text-[#E2B85C] text-xs font-semibold border border-[#D4B26F]/60 shadow-2xs">
                 <Sparkles className="h-3.5 w-3.5 text-[#8C6D37]" />
                 <span>Curated Style Recommendation</span>
               </div>
@@ -174,7 +174,7 @@ export function QuizResultsView({
             </h1>
 
             {recommendation.styleFocus && (
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#C9A45C]/15 border border-[#C9A45C]/40 text-[#694208] text-xs font-semibold tracking-wide">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#C9A45C]/15 border border-[#C9A45C]/40 text-[#E2B85C] text-xs font-semibold tracking-wide">
                 <span>Style Focus:</span>
                 <span className="font-bold text-[#E8C77B]">{recommendation.styleFocus}</span>
               </div>
@@ -189,7 +189,7 @@ export function QuizResultsView({
               <button
                 type="button"
                 onClick={handleNextMatch}
-                className="inline-flex items-center gap-2 text-xs font-semibold px-5 py-2.5 rounded-full bg-[#C9A87C] hover:bg-[#B8976F]/95 text-[#0F0D0B] shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95 select-none"
+                className="inline-flex items-center gap-2 text-xs font-semibold px-5 py-2.5 rounded-full bg-[#E2B85C] hover:bg-[#D9B25A]/95 text-[#050505] shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-95 select-none"
                 aria-label="Find Another Match"
               >
                 <RefreshCw className="h-3.5 w-3.5 text-[#C9A45C]" />
@@ -198,7 +198,7 @@ export function QuizResultsView({
 
               <Link
                 href={editQuizUrl}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border border-[#332B23] text-[#5C4D3C] hover:bg-[#1A1612] hover:text-[#C9A87C] transition-all cursor-pointer shadow-2xs"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-2 rounded-full border border-[#2a2a2a] text-[#5C4D3C] hover:bg-[#0f0f0f] hover:text-[#E2B85C] transition-all cursor-pointer shadow-2xs"
               >
                 <span>Edit Preferences</span>
               </Link>
@@ -206,13 +206,13 @@ export function QuizResultsView({
           </div>
 
           {/* Right Column: Style Blueprint Card */}
-          <div className="lg:col-span-5 bg-[#FFFCF7] border border-[#332B23] rounded-2xl p-6 sm:p-7 space-y-4 shadow-[0_4px_20px_rgba(78,52,24,0.05)]">
+          <div className="lg:col-span-5 bg-[#FFFCF7] border border-[#2a2a2a] rounded-2xl p-6 sm:p-7 space-y-4 shadow-[0_4px_20px_rgba(78,52,24,0.05)]">
             <div className="flex items-center justify-between border-b border-[#E5DAC6] pb-3">
               <div className="flex items-center gap-2">
                 <div className="h-7 w-7 rounded-lg bg-[#C9A45C]/15 flex items-center justify-center text-[#8C6D37]">
                   <Crown className="h-4 w-4" />
                 </div>
-                <span className="font-serif text-xs font-bold uppercase tracking-widest text-[#694208]">
+                <span className="font-serif text-xs font-bold uppercase tracking-widest text-[#E2B85C]">
                   Style Blueprint
                 </span>
               </div>
@@ -223,19 +223,19 @@ export function QuizResultsView({
 
             <div className="space-y-3 text-xs sm:text-sm">
               <div className="flex justify-between items-center gap-2 pb-2.5 border-b border-[#E5DAC6]/60">
-                <span className="text-[#C4A25E]">Signature Weave</span>
+                <span className="text-[#E2B85C]">Signature Weave</span>
                 <span className="font-semibold text-[#221811] text-right">{recommendation.fabric}</span>
               </div>
               <div className="flex justify-between items-center gap-2 pb-2.5 border-b border-[#E5DAC6]/60">
-                <span className="text-[#C4A25E]">Occasions</span>
+                <span className="text-[#E2B85C]">Occasions</span>
                 <span className="font-semibold text-[#221811] text-right">{recommendation.occasions}</span>
               </div>
               <div className="flex justify-between items-center gap-2 pb-2.5 border-b border-[#E5DAC6]/60">
-                <span className="text-[#C4A25E]">Selected Border</span>
+                <span className="text-[#E2B85C]">Selected Border</span>
                 <span className="font-semibold text-[#221811] text-right">{answers.border || "Harmonized"}</span>
               </div>
               <div className="flex justify-between items-center gap-2">
-                <span className="text-[#C4A25E]">Colour Palette</span>
+                <span className="text-[#E2B85C]">Colour Palette</span>
                 <span className="font-semibold text-[#221811] text-right">
                   {answers.colourPalette?.split("—")[0] || "Curated"}
                 </span>
@@ -247,16 +247,16 @@ export function QuizResultsView({
 
       {/* SECTION 2: In-Stock Matching Sarees Showcase */}
       <div className="space-y-6 pt-2">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#332B23] pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#2a2a2a] pb-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9A87C]/10 text-[#C9A87C] text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E2B85C]/10 text-[#E2B85C] text-xs font-bold uppercase tracking-wider">
               <Sparkles className="h-3.5 w-3.5 text-[#C9A45C]" />
               <span>Ready to Choose</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-[#221811]">
               Curated Handcrafted Sarees
             </h2>
-            <p className="text-xs sm:text-sm text-[#C4A25E]">
+            <p className="text-xs sm:text-sm text-[#E2B85C]">
               {hasSpecificMatch
                 ? `In-stock masterweaves matching your ${recommendation.fabric} recommendation and occasion profile.`
                 : `Handcrafted in-stock sarees from our atelier curated to complement your silhouette and styling profile.`}
@@ -267,15 +267,15 @@ export function QuizResultsView({
             <button
               type="button"
               onClick={handleNextMatch}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#C9A87C] hover:text-[#C9A87C]/80 transition-colors cursor-pointer select-none"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-[#E2B85C] hover:text-[#E2B85C]/80 transition-colors cursor-pointer select-none"
             >
-              <RefreshCw className="h-3.5 w-3.5 text-[#C9A87C]" />
+              <RefreshCw className="h-3.5 w-3.5 text-[#E2B85C]" />
               <span>Find Another Match</span>
             </button>
             <span className="text-[#B0A292] text-xs">|</span>
             <Link
               href={editQuizUrl}
-              className="text-xs font-semibold text-[#C4A25E] hover:text-[#C9A87C] transition-colors"
+              className="text-xs font-semibold text-[#E2B85C] hover:text-[#E2B85C] transition-colors"
             >
               Edit Preferences
             </Link>
@@ -289,16 +289,16 @@ export function QuizResultsView({
             ))}
           </div>
         ) : (
-          <div className="text-center py-16 px-4 bg-[#FFFCF7] border border-[#332B23] rounded-3xl space-y-3">
+          <div className="text-center py-16 px-4 bg-[#FFFCF7] border border-[#2a2a2a] rounded-3xl space-y-3">
             <p className="font-serif text-lg font-semibold text-[#221811]">
               Currently crafting more sarees in this weave
             </p>
-            <p className="text-xs sm:text-sm text-[#C4A25E] max-w-md mx-auto">
+            <p className="text-xs sm:text-sm text-[#E2B85C] max-w-md mx-auto">
               Our master artisans are weaving new editions. In the meantime, explore all handcrafted sarees in our catalog.
             </p>
             <Link
               href="/collections"
-              className="inline-block mt-3 text-xs font-semibold px-6 py-2.5 rounded-full bg-[#B8976F] text-[#0F0D0B] hover:bg-[#C9A87C]/90 transition-all shadow-xs"
+              className="inline-block mt-3 text-xs font-semibold px-6 py-2.5 rounded-full bg-[#D9B25A] text-[#050505] hover:bg-[#E2B85C]/90 transition-all shadow-xs"
             >
               Explore All Collections
             </Link>
@@ -315,14 +315,14 @@ export function QuizResultsView({
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#221811]">
             Complete Styling &amp; Drape Guide
           </h2>
-          <p className="text-xs sm:text-sm text-[#C4A25E]">
+          <p className="text-xs sm:text-sm text-[#E2B85C]">
             Comprehensive artisan advice on draping, blouse tailoring, and accent pairings tailored specifically for your profile.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
           {/* WING 1: The Saree Silhouette & Draping Technique */}
-          <div className="bg-gradient-to-b from-[#FFFDF8] to-[#FAF3E5] border border-[#332B23] rounded-3xl p-7 sm:p-9 shadow-[0_8px_30px_rgba(60,35,5,0.05)] space-y-6 flex flex-col justify-between">
+          <div className="bg-gradient-to-b from-[#FFFDF8] to-[#FAF3E5] border border-[#2a2a2a] rounded-3xl p-7 sm:p-9 shadow-[0_8px_30px_rgba(60,35,5,0.05)] space-y-6 flex flex-col justify-between">
             <div className="space-y-6">
               <div className="flex items-center justify-between border-b border-[#E5DAC6] pb-4">
                 <div className="flex items-center gap-3">
@@ -363,7 +363,7 @@ export function QuizResultsView({
 
               {(personalizedAdvice?.drapingNote || personalizedAdvice?.bodyShapeNote || personalizedAdvice?.heightNote) && (
                 <div className="bg-[#FAF0DC]/80 border border-[#D4B26F]/50 rounded-2xl p-4 sm:p-5 space-y-2 text-xs text-[#5C3A06]">
-                  <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[11px] text-[#694208]">
+                  <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[11px] text-[#E2B85C]">
                     <Sparkles className="h-4 w-4 text-[#8C6D37]" />
                     <span>Tailored Silhouette Advice</span>
                   </div>
@@ -386,14 +386,14 @@ export function QuizResultsView({
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#E5DAC6]/70 flex items-center justify-between text-xs text-[#C4A25E]">
+            <div className="pt-4 border-t border-[#E5DAC6]/70 flex items-center justify-between text-xs text-[#E2B85C]">
               <span>Fabric Focus: <strong className="text-[#221811]">{recommendation.fabric}</strong></span>
               <span>Occasion: <strong className="text-[#221811]">{answers.occasion || "Versatile"}</strong></span>
             </div>
           </div>
 
           {/* WING 2: The Ensemble, Blouse & Accent Harmony */}
-          <div className="bg-gradient-to-b from-[#FFFDF8] to-[#FAF3E5] border border-[#332B23] rounded-3xl p-7 sm:p-9 shadow-[0_8px_30px_rgba(60,35,5,0.05)] space-y-6 flex flex-col justify-between">
+          <div className="bg-gradient-to-b from-[#FFFDF8] to-[#FAF3E5] border border-[#2a2a2a] rounded-3xl p-7 sm:p-9 shadow-[0_8px_30px_rgba(60,35,5,0.05)] space-y-6 flex flex-col justify-between">
             <div className="space-y-6">
               <div className="flex items-center justify-between border-b border-[#E5DAC6] pb-4">
                 <div className="flex items-center gap-3">
@@ -444,7 +444,7 @@ export function QuizResultsView({
 
               {personalizedAdvice?.undertoneNote && (
                 <div className="bg-[#FAF0DC]/80 border border-[#D4B26F]/50 rounded-2xl p-4 sm:p-5 space-y-1.5 text-xs text-[#5C3A06]">
-                  <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[11px] text-[#694208]">
+                  <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-[11px] text-[#E2B85C]">
                     <Sparkles className="h-4 w-4 text-[#8C6D37]" />
                     <span>Complexion &amp; Metal Harmony</span>
                   </div>
@@ -455,7 +455,7 @@ export function QuizResultsView({
               )}
             </div>
 
-            <div className="pt-4 border-t border-[#E5DAC6]/70 flex items-center justify-between text-xs text-[#C4A25E]">
+            <div className="pt-4 border-t border-[#E5DAC6]/70 flex items-center justify-between text-xs text-[#E2B85C]">
               <span>Palette: <strong className="text-[#221811]">{answers.colourPalette?.split("—")[0] || "Curated"}</strong></span>
               <span>Border: <strong className="text-[#221811]">{answers.border || "Harmonized"}</strong></span>
             </div>
@@ -469,7 +469,7 @@ export function QuizResultsView({
           <h3 className="font-serif text-xl font-bold text-[#221811]">
             Shopping for another special occasion?
           </h3>
-          <p className="text-xs sm:text-sm text-[#C4A25E] max-w-xl">
+          <p className="text-xs sm:text-sm text-[#E2B85C] max-w-xl">
             Explore tailored advice for a wedding, family festival, daily comfort, or formal office wear with a fresh matchmaker session.
           </p>
         </div>
@@ -478,14 +478,14 @@ export function QuizResultsView({
           <button
             type="button"
             onClick={handleNextMatch}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-7 py-3 rounded-full bg-[#C9A87C] text-[#FAF7F0] hover:bg-[#C9A87C]/90 transition-all shrink-0 shadow-md hover:shadow-lg active:scale-95 cursor-pointer select-none"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-7 py-3 rounded-full bg-[#E2B85C] text-[#FAF7F0] hover:bg-[#E2B85C]/90 transition-all shrink-0 shadow-md hover:shadow-lg active:scale-95 cursor-pointer select-none"
           >
             <RefreshCw className="h-4 w-4 text-[#C9A45C]" />
             <span>Find Another Match</span>
           </button>
           <Link
             href="/quiz"
-            className="text-xs font-semibold text-[#C4A25E] hover:text-[#C9A87C] underline underline-offset-4 px-2 py-1"
+            className="text-xs font-semibold text-[#E2B85C] hover:text-[#E2B85C] underline underline-offset-4 px-2 py-1"
           >
             Start Completely Fresh
           </Link>

@@ -155,23 +155,23 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
 
         <Card className="border border-[#D5CCBB]/80 bg-white shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-medium text-amber-800">Publicly Visible</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-amber-600" />
+            <CardTitle className="text-xs font-medium text-[#F7D174]">Publicly Visible</CardTitle>
+            <CheckCircle2 className="h-4 w-4 text-[#F7D174]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-amber-700">{visibleCount}</div>
-            <p className="text-[11px] text-amber-600/80 mt-0.5">Live on customer product pages</p>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#F7D174]">{visibleCount}</div>
+            <p className="text-[11px] text-[#F7D174]/80 mt-0.5">Live on customer product pages</p>
           </CardContent>
         </Card>
 
         <Card className="border border-[#D5CCBB]/80 bg-white shadow-xs">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
-            <CardTitle className="text-xs font-medium text-amber-800">Hidden Reviews</CardTitle>
-            <EyeOff className="h-4 w-4 text-amber-600" />
+            <CardTitle className="text-xs font-medium text-[#F7D174]">Hidden Reviews</CardTitle>
+            <EyeOff className="h-4 w-4 text-[#F7D174]" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-amber-700">{hiddenCount}</div>
-            <p className="text-[11px] text-amber-600/80 mt-0.5">Hidden by store admin</p>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#F7D174]">{hiddenCount}</div>
+            <p className="text-[11px] text-[#F7D174]/80 mt-0.5">Hidden by store admin</p>
           </CardContent>
         </Card>
 
@@ -231,7 +231,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 }}
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   statusFilter === "all"
-                    ? "bg-[#1C1712] text-white font-semibold"
+                    ? "bg-[#111111] text-white font-semibold"
                     : "text-[#786960] hover:text-[#1C1712]"
                 }`}
               >
@@ -246,7 +246,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   statusFilter === "visible"
                     ? "bg-amber-700 text-white font-semibold"
-                    : "text-[#786960] hover:text-amber-700"
+                    : "text-[#786960] hover:text-[#F7D174]"
                 }`}
               >
                 Visible ({visibleCount})
@@ -260,7 +260,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 className={`px-3 py-1.5 rounded-lg transition-colors ${
                   statusFilter === "hidden"
                     ? "bg-amber-700 text-white font-semibold"
-                    : "text-[#786960] hover:text-amber-700"
+                    : "text-[#786960] hover:text-[#F7D174]"
                 }`}
               >
                 Hidden ({hiddenCount})
@@ -290,7 +290,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
       {/* Reviews List */}
       {paginatedReviews.length === 0 ? (
         <Card className="border border-[#D5CCBB]/80 bg-white p-12 text-center">
-          <div className="w-12 h-12 rounded-full bg-[#1C1712]/10 text-[#1C1712] flex items-center justify-center mx-auto mb-3">
+          <div className="w-12 h-12 rounded-full bg-[#111111]/10 text-[#1C1712] flex items-center justify-center mx-auto mb-3">
             <MessageSquare className="w-6 h-6 opacity-60" />
           </div>
           <p className="font-serif text-base font-semibold text-[#30251F]">No reviews match your filters</p>
@@ -311,7 +311,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                 key={r.id}
                 className={`border transition-all bg-white shadow-2xs ${
                   isHidden
-                    ? "border-amber-300/80 bg-amber-50/20"
+                    ? "border-[#F7D174]/40 bg-[#F7D174]/15"
                     : "border-[#D5CCBB]/80 hover:border-[#1C1712]/40"
                 }`}
               >
@@ -350,7 +350,7 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                           ) : (
                             <span className="font-medium text-xs sm:text-sm text-[#30251F]">{product?.name || r.sku}</span>
                           )}
-                          <span className="text-[10px] font-mono text-[#786960] bg-[#1C1712]/6 px-1.5 py-0.5 rounded">
+                          <span className="text-[10px] font-mono text-[#786960] bg-[#111111]/6 px-1.5 py-0.5 rounded">
                             SKU: {r.sku}
                           </span>
                         </div>
@@ -368,8 +368,8 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                             ))}
                           </div>
                           <span className="font-semibold text-[#30251F]">{r.authorName}</span>
-                          <span className="text-[10px] text-amber-800 bg-amber-50 px-1.5 py-0.2 rounded border border-amber-200/60 inline-flex items-center gap-1">
-                            <ShieldCheck className="w-3 h-3 text-amber-600" />
+                          <span className="text-[10px] text-[#F7D174] bg-[#F7D174]/15 px-1.5 py-0.2 rounded border border-[#F7D174]/40 inline-flex items-center gap-1">
+                            <ShieldCheck className="w-3 h-3 text-[#F7D174]" />
                             Verified
                           </span>
                           <span className="text-[11px] text-[#786960]">
@@ -401,17 +401,17 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                       {isHidden ? (
                         <Badge
                           variant="outline"
-                          className="text-[10px] px-2 py-0.5 bg-amber-50 text-amber-800 border-amber-300 font-medium inline-flex items-center gap-1"
+                          className="text-[10px] px-2 py-0.5 bg-[#F7D174]/15 text-[#F7D174] border-[#F7D174]/40 font-medium inline-flex items-center gap-1"
                         >
-                          <EyeOff className="w-3 h-3 text-amber-600" />
+                          <EyeOff className="w-3 h-3 text-[#F7D174]" />
                           <span>Hidden from Store</span>
                         </Badge>
                       ) : (
                         <Badge
                           variant="outline"
-                          className="text-[10px] px-2 py-0.5 bg-amber-50 text-amber-800 border-amber-300 font-medium inline-flex items-center gap-1"
+                          className="text-[10px] px-2 py-0.5 bg-[#F7D174]/15 text-[#F7D174] border-[#F7D174]/40 font-medium inline-flex items-center gap-1"
                         >
-                          <Eye className="w-3 h-3 text-amber-600" />
+                          <Eye className="w-3 h-3 text-[#F7D174]" />
                           <span>Visible on Store</span>
                         </Badge>
                       )}
@@ -425,8 +425,8 @@ export function ReviewManager({ initialReviews, productsMap }: ReviewManagerProp
                         onClick={() => handleToggle(r)}
                         className={`text-xs h-8 px-3 rounded-xl gap-1.5 font-medium transition-all cursor-pointer ${
                           isHidden
-                            ? "bg-[#1C1712] hover:bg-[#1C1712]/90 text-white"
-                            : "text-amber-800 border-amber-300 hover:bg-amber-50 hover:text-amber-900"
+                            ? "bg-[#111111] hover:bg-[#111111]/90 text-white"
+                            : "text-[#F7D174] border-[#F7D174]/40 hover:bg-[#F7D174]/10 hover:text-[#F7D174]"
                         }`}
                       >
                         {isHidden ? (

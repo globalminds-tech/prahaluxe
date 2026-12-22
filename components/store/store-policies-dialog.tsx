@@ -49,18 +49,18 @@ export function StorePoliciesDialog({
 
   return (
     <div className="fixed inset-0 z-[5000] bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 animate-in fade-in duration-200">
-      <div className="bg-[#FAF7F0] text-[#E8C77B] rounded-2xl md:rounded-3xl border border-[#332B23] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-[#FAF7F0] text-[#E8C77B] rounded-2xl md:rounded-3xl border border-[#2a2a2a] shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="px-5 py-4 border-b border-[#332B23]/70 flex items-center justify-between bg-[#F4EFE6]">
+        <div className="px-5 py-4 border-b border-[#2a2a2a]/70 flex items-center justify-between bg-[#F4EFE6]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-[#C9A87C]/10 border border-[#C9A87C]/20 flex items-center justify-center text-[#C9A87C] shrink-0">
+            <div className="w-8 h-8 rounded-full bg-[#E2B85C]/10 border border-[#E2B85C]/20 flex items-center justify-center text-[#E2B85C] shrink-0">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-serif text-lg md:text-xl font-bold text-[#C9A87C] leading-tight">
+              <h3 className="font-serif text-lg md:text-xl font-bold text-[#E2B85C] leading-tight">
                 Praha Luxe Store & Craft Policies
               </h3>
-              <p className="text-[11px] text-[#C4A25E]">
+              <p className="text-[11px] text-[#E2B85C]">
                 Woven with Tradition, Styled for Today.
               </p>
             </div>
@@ -68,7 +68,7 @@ export function StorePoliciesDialog({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-[#0F0D0B] text-[#C4A25E] hover:text-[#E8C77B] transition-colors"
+            className="p-1.5 rounded-full hover:bg-[#050505] text-[#E2B85C] hover:text-[#E8C77B] transition-colors"
             title="Close"
           >
             <X className="w-5 h-5" />
@@ -76,7 +76,7 @@ export function StorePoliciesDialog({
         </div>
 
         {/* 4 Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-[#332B23] bg-[#EDE6D8]/50 text-xs font-semibold">
+        <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-[#2a2a2a] bg-[#EDE6D8]/50 text-xs font-semibold">
           {TAB_CONFIG.map((t) => {
             const Icon = t.icon;
             const isActive = activeTab === t.key;
@@ -87,11 +87,11 @@ export function StorePoliciesDialog({
                 onClick={() => setActiveTab(t.key)}
                 className={`py-3 px-2 flex items-center justify-center gap-1.5 transition-all cursor-pointer border-b-2 text-center ${
                   isActive
-                    ? "border-[#C9A87C] bg-[#FAF7F0] text-[#C9A87C] font-bold shadow-2xs"
-                    : "border-transparent text-[#C4A25E] hover:text-[#E8C77B] hover:bg-[#FAF7F0]/60"
+                    ? "border-[#E2B85C] bg-[#FAF7F0] text-[#E2B85C] font-bold shadow-2xs"
+                    : "border-transparent text-[#E2B85C] hover:text-[#E8C77B] hover:bg-[#FAF7F0]/60"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#C9A87C]" : "text-[#C4A25E]"}`} />
+                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#E2B85C]" : "text-[#E2B85C]"}`} />
                 <span className="truncate">{t.label}</span>
               </button>
             );
@@ -101,11 +101,11 @@ export function StorePoliciesDialog({
         {/* Tab Content (Scrollable) */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-5 text-xs sm:text-[13px] leading-relaxed">
           {/* Badge & Title */}
-          <div className="flex items-center justify-between gap-2 border-b border-[#332B23]/50 pb-3">
-            <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#C9A87C]">
+          <div className="flex items-center justify-between gap-2 border-b border-[#2a2a2a]/50 pb-3">
+            <h4 className="font-serif text-xl sm:text-2xl font-bold text-[#E2B85C]">
               {currentPolicy.title}
             </h4>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#C9A87C]/10 text-[#C9A87C] border border-[#C9A87C]/20">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E2B85C]/10 text-[#E2B85C] border border-[#E2B85C]/20">
               {currentPolicy.badge}
             </span>
           </div>
@@ -148,17 +148,17 @@ export function StorePoliciesDialog({
                         c.type === "warning"
                           ? "bg-amber-500/10 border-amber-600/30 text-amber-950"
                           : c.type === "success"
-                          ? "bg-[#C9A87C]/15 border-[#C9A87C]/35 text-emerald-950"
-                          : "bg-[#C9A87C]/10 border-[#C9A87C]/20 text-[#C9A87C]"
+                          ? "bg-[#E2B85C]/15 border-[#E2B85C]/35 text-emerald-950"
+                          : "bg-[#E2B85C]/10 border-[#E2B85C]/20 text-[#E2B85C]"
                       }`}
                     >
                       <div className="flex items-center gap-1.5 font-semibold text-xs mb-1">
                         {c.type === "warning" ? (
-                          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                          <AlertTriangle className="w-4 h-4 text-[#F7D174] shrink-0" />
                         ) : c.type === "success" ? (
-                          <CheckCircle2 className="w-4 h-4 text-[#C9A87C] shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#E2B85C] shrink-0" />
                         ) : (
-                          <Info className="w-4 h-4 text-[#C9A87C] shrink-0" />
+                          <Info className="w-4 h-4 text-[#E2B85C] shrink-0" />
                         )}
                         <span>{c.title}</span>
                       </div>
@@ -174,12 +174,12 @@ export function StorePoliciesDialog({
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-[#332B23] bg-[#F4EFE6] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#C4A25E]">
+        <div className="px-5 py-3 border-t border-[#2a2a2a] bg-[#F4EFE6] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#E2B85C]">
           <span>Need help? WhatsApp/Phone: +971 54 528 1812 | Email: namaste@prahaluxe.com</span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-[#C9A87C] hover:bg-[#B8976F]/95 text-[#0F0D0B] font-semibold text-xs shadow-xs transition-colors"
+            className="px-4 py-1.5 rounded-lg bg-[#E2B85C] hover:bg-[#D9B25A]/95 text-[#050505] font-semibold text-xs shadow-xs transition-colors"
           >
             I Understand
           </button>

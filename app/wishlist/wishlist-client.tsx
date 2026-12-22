@@ -40,7 +40,7 @@ export function WishlistClient({ products }: WishlistClientProps) {
           </div>
           <Link
             href="/collections"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#B8976F] via-[#B8976F] to-[#9F7E54] text-white text-xs font-semibold tracking-wide shadow-md hover:shadow-lg transition-all duration-300"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#D9B25A] via-[#D9B25A] to-[#9F7E54] text-white text-xs font-semibold tracking-wide shadow-md hover:shadow-lg transition-all duration-300"
           >
             <span>Explore Handloom Collections</span>
           </Link>

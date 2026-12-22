@@ -4,14 +4,22 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, Store } from "lucide-react";
 
+/** Storefront address for the admin host: admin.example.com -> example.com, shop-admin.vercel.app -> shop.vercel.app, admin.localhost -> localhost. */
+function storefrontFor(host: string): string | null {
+  if (host.startsWith("admin.")) return host.replace(/^admin\./, "");
+  if (/-admin\.vercel\.app(:\d+)?$/.test(host)) {
+    return host.replace(/-admin(\.vercel\.app)/, "$1");
+  }
+  return null;
+}
+
 export function ReturnToStoreLink() {
   const [storefrontHref, setStorefrontHref] = useState("/");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const host = window.location.host;
-      if (host.startsWith("admin.")) {
-        const rootHost = host.replace(/^admin\./, "");
+      const rootHost = storefrontFor(window.location.host);
+      if (rootHost) {
         setStorefrontHref(`${window.location.protocol}//${rootHost}/`);
       } else {
         setStorefrontHref("/");
@@ -21,10 +29,9 @@ export function ReturnToStoreLink() {
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (typeof window !== "undefined") {
-      const host = window.location.host;
-      if (host.startsWith("admin.")) {
+      const rootHost = storefrontFor(window.location.host);
+      if (rootHost) {
         e.preventDefault();
-        const rootHost = host.replace(/^admin\./, "");
         const targetUrl = `${window.location.protocol}//${rootHost}/`;
         if (e.metaKey || e.ctrlKey) {
           window.open(targetUrl, "_blank");

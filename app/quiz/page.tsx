@@ -13,17 +13,17 @@ export const metadata: Metadata = {
 
 export default function SareeQuizPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#0F0D0B]">
+    <div className="min-h-screen flex flex-col bg-[#050505]">
       <Header />
       <main className="grow py-4 sm:py-6 px-3 sm:px-6 flex flex-col justify-center">
         {/* Compact, elegant luxury masthead */}
         <div className="max-w-2xl mx-auto text-center mb-3 sm:mb-5 space-y-1 flex flex-col items-center">
           <div className="flex items-center justify-center gap-2.5">
-            <span className="h-px w-5 sm:w-8 bg-[#8C6D37]/50" />
+            <span className="h-px w-5 sm:w-8 bg-[#D9B25A]/50" />
             <span className="text-[10px] sm:text-[11px] font-bold text-[#8C6D37] tracking-[0.2em] uppercase">
               Personalized Saree Matchmaker
             </span>
-            <span className="h-px w-5 sm:w-8 bg-[#8C6D37]/50" />
+            <span className="h-px w-5 sm:w-8 bg-[#D9B25A]/50" />
           </div>
           <div className="block leading-tight">
             <GoldText>Find Your Perfect Saree</GoldText>
@@ -33,7 +33,7 @@ export default function SareeQuizPage() {
           </p>
         </div>
 
-        <Suspense fallback={<div className="text-center py-12 text-[#C4A25E] font-serif text-sm">Loading matchmaker...</div>}>
+        <Suspense fallback={<div className="text-center py-12 text-[#E2B85C] font-serif text-sm">Loading matchmaker...</div>}>
           <SareeQuizFlow />
         </Suspense>
       </main>

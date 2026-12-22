@@ -67,7 +67,7 @@ export function StoryVideoCard() {
   return (
     <div
       ref={containerRef}
-      className="group relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#C9A87C]/45 bg-[#0A0806] shadow-lg"
+      className="group relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#E2B85C]/45 bg-[#0A0806] shadow-lg"
     >
       <video
         ref={videoRef}
@@ -100,7 +100,7 @@ export function StoryVideoCard() {
         <span className="mt-3 font-serif text-lg sm:text-xl font-semibold tracking-[0.22em] text-[#E8C77B] uppercase">
           PRAHA LUXE
         </span>
-        <span className="mt-1 font-script text-lg sm:text-xl text-[#C4A25E]">
+        <span className="mt-1 font-script text-lg sm:text-xl text-[#E2B85C]">
           Woven with Tradition, Styled for Today
         </span>
       </div>
@@ -110,7 +110,7 @@ export function StoryVideoCard() {
         type="button"
         onClick={toggleMute}
         aria-label={isMuted ? "Unmute video" : "Mute video"}
-        className="absolute bottom-3 right-3 z-20 h-9 w-9 rounded-full bg-[#0F0D0B]/75 hover:bg-[#C9A87C] border border-[#C9A87C]/45 text-[#E8C77B] hover:text-[#0F0D0B] flex items-center justify-center backdrop-blur-xs transition-all cursor-pointer"
+        className="absolute bottom-3 right-3 z-20 h-9 w-9 rounded-full bg-[#050505]/75 hover:bg-[#E2B85C] border border-[#E2B85C]/45 text-[#E8C77B] hover:text-[#050505] flex items-center justify-center backdrop-blur-xs transition-all cursor-pointer"
       >
         {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
       </button>

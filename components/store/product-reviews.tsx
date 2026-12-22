@@ -146,7 +146,7 @@ export function ProductReviews({
                       <div className="flex items-center gap-2">
                         <Badge
                           variant="secondary"
-                          className="text-[10px] bg-[#C9A87C]/15 text-[#E8C77B] dark:text-[#E8C77B] font-mono gap-1 px-1.5 py-0"
+                          className="text-[10px] bg-[#E2B85C]/15 text-[#E8C77B] dark:text-[#E8C77B] font-mono gap-1 px-1.5 py-0"
                         >
                           <ShieldCheck className="w-3 h-3" />
                           <span>Verified Purchase</span>
@@ -183,7 +183,7 @@ export function ProductReviews({
                   <button
                     type="button"
                     onClick={() => setIsExpanded((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[#C9A87C] bg-[#C9A87C]/6 hover:bg-[#C9A87C]/12 border border-[#C9A87C]/20 transition-all cursor-pointer shadow-2xs"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-[#E2B85C] bg-[#E2B85C]/6 hover:bg-[#E2B85C]/12 border border-[#E2B85C]/20 transition-all cursor-pointer shadow-2xs"
                   >
                     {isExpanded ? (
                       <>

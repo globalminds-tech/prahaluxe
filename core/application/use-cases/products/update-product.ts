@@ -1,6 +1,7 @@
 import { type Product, type ProductProps } from "../../../domain/entities/product";
 import { NotFoundError } from "../../../domain/errors/domain-errors";
 import { toCalendarDate } from "../../../domain/value-objects/calendar-date";
+import { toSku } from "../../../domain/value-objects/sku";
 import { Money } from "../../../domain/value-objects/money";
 import { createOffer } from "../../../domain/value-objects/offer";
 import type { ProductInputDto } from "../../dto/product.dto";
@@ -23,6 +24,9 @@ export class UpdateProduct {
 
     const updates: Partial<Mutable<ProductProps>> = {};
 
+    if (dto.sku !== undefined && dto.sku.toLowerCase() !== existing.sku.toLowerCase()) {
+      updates.sku = toSku(dto.sku);
+    }
     if (dto.name !== undefined) updates.name = dto.name;
     if (dto.description !== undefined) updates.description = dto.description;
     if (dto.price !== undefined) updates.price = Money.ofMajor(dto.price);

@@ -85,7 +85,7 @@ export function ProductActions({ sku, name, stock }: ProductActionsProps) {
           size="lg"
           disabled={isOutOfStock}
           onClick={handleAddToCart}
-          className="flex-1 h-11 gap-2 shadow-md text-sm rounded-full bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] font-semibold border border-brand/40 transition-all duration-300"
+          className="flex-1 h-11 gap-2 shadow-md text-sm rounded-full bg-[#E2B85C] hover:bg-[#f3d999] text-[#050505] font-semibold border border-brand/40 transition-all duration-300"
         >
           <ShoppingBag className="h-4 w-4" />
           <span>{isOutOfStock ? "Out of Stock" : "Add to Shopping Bag"}</span>
@@ -111,7 +111,7 @@ export function ProductActions({ sku, name, stock }: ProductActionsProps) {
         size="lg"
         disabled={isOutOfStock}
         onClick={handleCheckout}
-        className="w-full h-11 rounded-full bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] font-semibold text-sm gap-2 shadow-md transition-all"
+        className="w-full h-11 rounded-full bg-[#E2B85C] hover:bg-[#f3d999] text-[#050505] font-semibold text-sm gap-2 shadow-md transition-all"
       >
         <span>{isOutOfStock ? "Out of Stock" : "Proceed to Checkout"}</span>
         {!isOutOfStock && <ArrowRight className="h-4 w-4" />}

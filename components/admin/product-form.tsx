@@ -489,7 +489,7 @@ export function ProductForm({
         <div className="flex items-center gap-3">
           <Link
             href="/admin"
-            className={buttonVariants({ variant: "outline", size: "sm", className: "h-9 w-9 p-0 rounded-xl border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#1C1712]/8 text-[#1C1712]" })}
+            className={buttonVariants({ variant: "outline", size: "sm", className: "h-9 w-9 p-0 rounded-xl border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#111111]/8 text-[#1C1712]" })}
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
@@ -506,11 +506,11 @@ export function ProductForm({
         <div className="flex items-center gap-2">
           <Link
             href="/admin"
-            className={buttonVariants({ variant: "outline", size: "sm", className: "text-xs border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#1C1712]/8 text-[#30251F] rounded-xl" })}
+            className={buttonVariants({ variant: "outline", size: "sm", className: "text-xs border-[#D5CCBB] bg-[#FFFCF5] hover:bg-[#111111]/8 text-[#30251F] rounded-xl" })}
           >
             Cancel
           </Link>
-          <Button type="submit" disabled={isPending} className="gap-2 text-xs shadow-xs bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] font-semibold rounded-xl cursor-pointer">
+          <Button type="submit" disabled={isPending} className="gap-2 text-xs shadow-xs bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] font-semibold rounded-xl cursor-pointer">
             {isPending ? (
               <>
                 <Spinner className="h-3.5 w-3.5" />
@@ -533,16 +533,16 @@ export function ProductForm({
         className="w-full space-y-6"
       >
         <TabsList className="grid grid-cols-3 w-full h-12 bg-[#FFFCF5] border border-[#D5CCBB] p-1 rounded-2xl shadow-2xs">
-          <TabsTrigger value="details" className="text-xs gap-1.5 data-[state=active]:bg-[#1C1712] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#1C1712]/15 data-[state=active]:bg-white/20 text-[#1C1712] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">1</span>
+          <TabsTrigger value="details" className="text-xs gap-1.5 data-[state=active]:bg-[#111111] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
+            <span className="w-4 h-4 rounded-full bg-[#111111]/15 data-[state=active]:bg-white/20 text-[#1C1712] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">1</span>
             <span className="truncate">Details</span>
           </TabsTrigger>
-          <TabsTrigger value="media" className="text-xs gap-1.5 data-[state=active]:bg-[#1C1712] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#1C1712]/15 data-[state=active]:bg-white/20 text-[#1C1712] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">2</span>
+          <TabsTrigger value="media" className="text-xs gap-1.5 data-[state=active]:bg-[#111111] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
+            <span className="w-4 h-4 rounded-full bg-[#111111]/15 data-[state=active]:bg-white/20 text-[#1C1712] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">2</span>
             <span className="truncate">Media ({totalPhotosCount + (imagePreview ? 1 : 0)})</span>
           </TabsTrigger>
-          <TabsTrigger value="tags" className="text-xs gap-1.5 data-[state=active]:bg-[#1C1712] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
-            <span className="w-4 h-4 rounded-full bg-[#1C1712]/15 data-[state=active]:bg-white/20 text-[#1C1712] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">3</span>
+          <TabsTrigger value="tags" className="text-xs gap-1.5 data-[state=active]:bg-[#111111] data-[state=active]:text-[#FFFCF5] data-[state=active]:shadow-xs rounded-xl font-medium">
+            <span className="w-4 h-4 rounded-full bg-[#111111]/15 data-[state=active]:bg-white/20 text-[#1C1712] data-[state=active]:text-white flex items-center justify-center text-[10px] font-bold">3</span>
             <span className="truncate">Tags ({tags.length})</span>
           </TabsTrigger>
         </TabsList>
@@ -565,7 +565,7 @@ export function ProductForm({
                     onChange={(e) => handleSkuChange(e.target.value)}
                     placeholder="e.g. SC-001"
                     className="font-mono text-sm uppercase"
-                    disabled={isPending || isEditing}
+                    disabled={isPending}
                   />
                   <FieldDescription>Unique inventory code (letters, numbers, hyphens)</FieldDescription>
                 </Field>

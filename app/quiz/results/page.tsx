@@ -134,7 +134,7 @@ export default async function QuizResultsPage({ searchParams }: QuizResultsPageP
     }));
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0F0D0B]">
+    <div className="min-h-screen flex flex-col bg-[#050505]">
       <Header products={allStoreProducts} />
       <main className="grow py-8 sm:py-12">
         <QuizResultsView

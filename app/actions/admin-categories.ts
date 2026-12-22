@@ -82,7 +82,7 @@ export async function deleteCategoryAction(
     return { success: true, data: { message: "Category deleted successfully." } };
   } catch (err: unknown) {
     console.error("Failed deleting category:", err);
-    return { success: false, error: "Failed to delete category." };
+    return { success: false, error: err instanceof Error ? err.message : "Failed to delete category." };
   }
 }
 

@@ -286,7 +286,7 @@ export function ImageCropperModal({
             type="button"
             onClick={handleCrop}
             disabled={isProcessing}
-            className="flex-1 py-2.5 bg-[#1C1712] hover:bg-[#1C1712]/90 text-white font-semibold rounded-xl text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
+            className="flex-1 py-2.5 bg-[#111111] hover:bg-[#111111]/90 text-white font-semibold rounded-xl text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 disabled:opacity-50"
           >
             {isProcessing ? (
               "Cropping..."

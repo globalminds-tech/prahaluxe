@@ -1,5 +1,8 @@
 export interface HeroBannerConfig {
+  /** Banner picture (also the still shown while the video loads). May be empty when a video is set. */
   imageUrl: string;
+  /** Looping muted video for the banner; null when removed. */
+  videoUrl?: string | null;
   active: boolean;
   displayOrder: number;
   tagline?: string | null;
@@ -19,6 +22,7 @@ export interface HeroBannerConfig {
 
 export const DEFAULT_HERO_BANNER: HeroBannerConfig = {
   imageUrl: "https://pub-603a291ba647417fbd757fbd40d1b708.r2.dev/banners/hero_flagship_1791797443698.png",
+  videoUrl: "/hero-video.mp4",
   active: true,
   displayOrder: 0,
   tagline: "TIMELESS TRADITIONS",

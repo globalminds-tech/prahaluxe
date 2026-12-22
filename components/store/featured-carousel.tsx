@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/carousel";
 import { ProductCard, type StoreProductData } from "./product-card";
 import { GoldText } from "./gold-text";
+import { SectionHeading } from "./section-heading";
 
 interface FeaturedCarouselProps {
   products: StoreProductData[];
@@ -17,6 +18,8 @@ interface FeaturedCarouselProps {
   viewAllHref?: string;
   compact?: boolean;
   darkSurface?: boolean;
+  /** Serif maroon title with a lotus divider (the home page look) instead of the gold script */
+  maroonTitle?: boolean;
 }
 
 export function FeaturedCarousel({
@@ -25,6 +28,7 @@ export function FeaturedCarousel({
   viewAllHref,
   compact = false,
   darkSurface = false,
+  maroonTitle = false,
 }: FeaturedCarouselProps) {
   if (products.length === 0) return null;
 
@@ -32,7 +36,9 @@ export function FeaturedCarousel({
     <section className={compact ? "space-y-1.5 sm:space-y-3" : "space-y-2.5 sm:space-y-6"}>
       {/* Header */}
       <div className={`flex flex-col items-center gap-0.5 ${compact ? "mb-1 sm:mb-2.5" : "mb-2 sm:mb-6"}`}>
-        {darkSurface ? (
+        {maroonTitle ? (
+          <SectionHeading title={title} />
+        ) : darkSurface ? (
           <h2 className="font-script text-3xl sm:text-4xl md:text-5xl text-[#F7D174] leading-tight py-1">
             {title}
           </h2>
@@ -84,14 +90,14 @@ export function FeaturedCarousel({
         <CarouselPrevious
           className={`hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -left-3 sm:-left-4 lg:-left-5 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full backdrop-blur-md border shadow-md transition-all z-20 ${
             darkSurface
-              ? "bg-[#2B210B]/95 border-[#F7D174]/40 text-[#F7D174] hover:bg-[#F7D174] hover:text-[#2B210B] hover:border-[#F7D174]"
+              ? "bg-[#111111]/95 border-[#F7D174]/40 text-[#F7D174] hover:bg-[#F7D174] hover:text-[#111111] hover:border-[#F7D174]"
               : "bg-[#FFFDF8]/95 border-[#D8CEBE] text-[#9E7D45] hover:bg-[#C6A778] hover:text-[#1C1712] hover:border-[#C6A778]"
           }`}
         />
         <CarouselNext
           className={`hidden sm:inline-flex inset-y-auto top-[40%] -translate-y-1/2 -right-3 sm:-right-4 lg:-right-5 h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 rounded-full backdrop-blur-md border shadow-md transition-all z-20 ${
             darkSurface
-              ? "bg-[#2B210B]/95 border-[#F7D174]/40 text-[#F7D174] hover:bg-[#F7D174] hover:text-[#2B210B] hover:border-[#F7D174]"
+              ? "bg-[#111111]/95 border-[#F7D174]/40 text-[#F7D174] hover:bg-[#F7D174] hover:text-[#111111] hover:border-[#F7D174]"
               : "bg-[#FFFDF8]/95 border-[#D8CEBE] text-[#9E7D45] hover:bg-[#C6A778] hover:text-[#1C1712] hover:border-[#C6A778]"
           }`}
         />

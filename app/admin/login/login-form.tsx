@@ -65,7 +65,7 @@ export function LoginForm() {
                 type="email"
                 autoComplete="email"
                 required
-                placeholder="admin@nivi.in"
+                placeholder="admin@prahaluxe.com"
                 disabled={isPending}
                 className="pl-10 h-11 bg-[#FFFDF8] dark:bg-[#FFFDF8] border-[#D5CCBB] text-[#30251F] dark:text-[#30251F] placeholder:text-[#6B5A4A]/60 dark:placeholder:text-[#6B5A4A]/60 focus-visible:border-[#1C1712] focus-visible:ring-[#1C1712] rounded-xl shadow-2xs"
               />
@@ -108,7 +108,7 @@ export function LoginForm() {
         <CardFooter className="pt-3 pb-6 px-6 flex flex-col gap-3">
           <Button
             type="submit"
-            className="w-full h-11 bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] font-semibold text-sm rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer"
+            className="w-full h-11 bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] font-semibold text-sm rounded-xl shadow-md transition-all active:scale-[0.99] cursor-pointer"
             disabled={isPending}
           >
             {isPending ? (

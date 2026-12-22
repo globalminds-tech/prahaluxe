@@ -135,7 +135,9 @@ export class HeroBannerRepository {
 
   private mergeWithDefault(parsed: Partial<HeroBannerConfig>): HeroBannerConfig {
     return {
-      imageUrl: parsed.imageUrl || DEFAULT_HERO_BANNER.imageUrl,
+      // An empty picture is allowed when the banner is a video
+      imageUrl: parsed.imageUrl ?? DEFAULT_HERO_BANNER.imageUrl,
+      videoUrl: parsed.videoUrl !== undefined ? parsed.videoUrl : DEFAULT_HERO_BANNER.videoUrl,
       active: parsed.active ?? DEFAULT_HERO_BANNER.active,
       displayOrder: parsed.displayOrder ?? DEFAULT_HERO_BANNER.displayOrder,
       tagline: parsed.tagline !== undefined ? parsed.tagline : DEFAULT_HERO_BANNER.tagline,

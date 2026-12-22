@@ -81,7 +81,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open Navigation Menu"
-              className="h-10 w-10 flex items-center justify-center text-[#1C1712] hover:text-[#1C1712] hover:bg-[#1C1712]/10 active:bg-[#1C1712]/15 rounded-xl -ml-1 transition-colors cursor-pointer select-none touch-manipulation"
+              className="h-10 w-10 flex items-center justify-center text-[#1C1712] hover:text-[#1C1712] hover:bg-[#111111]/10 active:bg-[#111111]/15 rounded-xl -ml-1 transition-colors cursor-pointer select-none touch-manipulation"
             >
               <Menu className="h-6 w-6 stroke-[2.2px]" />
             </button>
@@ -130,8 +130,8 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                     aria-current={active ? "page" : undefined}
                     className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs 2xl:text-[13px] font-medium tracking-wide transition-all duration-200 relative shrink-0 whitespace-nowrap ${
                       active
-                        ? "text-[#1C1712] bg-[#1C1712]/8 font-semibold"
-                        : "text-[#30251F]/75 hover:text-[#1C1712] hover:bg-[#1C1712]/5"
+                        ? "text-[#1C1712] bg-[#111111]/8 font-semibold"
+                        : "text-[#30251F]/75 hover:text-[#1C1712] hover:bg-[#111111]/5"
                     }`}
                   >
                     <Icon className={`h-3.5 w-3.5 2xl:h-4 2xl:w-4 ${active ? "text-[#1C1712]" : "text-[#30251F]/60"}`} />
@@ -156,7 +156,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 variant: "outline",
                 size: "sm",
                 className:
-                  "gap-1.5 text-xs text-[#1C1712] bg-[#FFFCF5]/70 border-[#D5CCBB] hover:bg-[#1C1712]/10 hover:border-[#1C1712]/30 rounded-lg shadow-2xs font-medium px-2.5 sm:px-3 cursor-pointer",
+                  "gap-1.5 text-xs text-[#1C1712] bg-[#FFFCF5]/70 border-[#D5CCBB] hover:bg-[#111111]/10 hover:border-[#1C1712]/30 rounded-lg shadow-2xs font-medium px-2.5 sm:px-3 cursor-pointer",
               })}
             >
               <Store className="h-3.5 w-3.5" />
@@ -175,7 +175,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                   variant: "ghost",
                   size: "sm",
                   className:
-                    "hidden 2xl:inline-flex gap-1.5 text-xs text-[#30251F]/70 hover:text-[#1C1712] hover:bg-[#1C1712]/8 rounded-lg",
+                    "hidden 2xl:inline-flex gap-1.5 text-xs text-[#30251F]/70 hover:text-[#1C1712] hover:bg-[#111111]/8 rounded-lg",
                 })}
               >
                 <span>Zoho Books</span>
@@ -187,7 +187,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
             <div
               data-admin-badge
               title={adminEmail}
-              className="hidden xl:flex items-center gap-1.5 text-xs text-[#30251F]/85 font-mono bg-[#1C1712]/8 border border-[#1C1712]/15 px-2.5 py-1 rounded-full shadow-2xs cursor-default"
+              className="hidden xl:flex items-center gap-1.5 text-xs text-[#30251F]/85 font-mono bg-[#111111]/8 border border-[#1C1712]/15 px-2.5 py-1 rounded-full shadow-2xs cursor-default"
             >
               <User className="h-3.5 w-3.5 text-[#1C1712]" />
             </div>
@@ -214,7 +214,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
         <div className="fixed inset-0 z-50 xl:hidden flex">
           {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-[#1C1712]/40 backdrop-blur-xs transition-opacity animate-in fade-in-50"
+            className="fixed inset-0 bg-[#111111]/40 backdrop-blur-xs transition-opacity animate-in fade-in-50"
             onClick={() => setMobileMenuOpen(false)}
           />
 
@@ -245,7 +245,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                   variant="ghost"
                   size="icon-sm"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-[#1C1712] hover:bg-[#1C1712]/8 rounded-lg"
+                  className="text-[#1C1712] hover:bg-[#111111]/8 rounded-lg"
                 >
                   <X className="h-5 w-5" />
                 </Button>
@@ -263,8 +263,8 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                       onClick={() => setMobileMenuOpen(false)}
                       className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all ${
                         active
-                          ? "bg-[#1C1712] text-white font-semibold shadow-xs"
-                          : "text-[#30251F]/80 hover:bg-[#1C1712]/8 hover:text-[#1C1712]"
+                          ? "bg-[#111111] text-white font-semibold shadow-xs"
+                          : "text-[#30251F]/80 hover:bg-[#111111]/8 hover:text-[#1C1712]"
                       }`}
                     >
                       <Icon className={`h-4 w-4 ${active ? "text-white" : "text-[#1C1712]"}`} />
@@ -277,7 +277,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                   <Link
                     href={storefrontHref}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#1C1712] hover:bg-[#1C1712]/8 cursor-pointer"
+                    className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#1C1712] hover:bg-[#111111]/8 cursor-pointer"
                   >
                     <div className="flex items-center gap-3">
                       <Store className="h-4 w-4" />
@@ -291,7 +291,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                       href="https://books.zoho.in"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#30251F]/80 hover:bg-[#1C1712]/8"
+                      className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-[#30251F]/80 hover:bg-[#111111]/8"
                     >
                       <span>Open Zoho Books</span>
                       <ExternalLink className="h-3.5 w-3.5 opacity-60" />
@@ -303,7 +303,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
 
             {/* Drawer Footer with Admin Email & Sign Out */}
             <div className="p-4 border-t border-[#D5CCBB] space-y-3 bg-[#FFFCF5]/80">
-              <div className="flex items-center gap-2 text-xs text-[#30251F]/80 font-mono bg-[#1C1712]/8 border border-[#1C1712]/15 px-3 py-2 rounded-xl">
+              <div className="flex items-center gap-2 text-xs text-[#30251F]/80 font-mono bg-[#111111]/8 border border-[#1C1712]/15 px-3 py-2 rounded-xl">
                 <User className="h-4 w-4 text-[#1C1712] shrink-0" />
                 <span className="truncate">{adminEmail}</span>
               </div>

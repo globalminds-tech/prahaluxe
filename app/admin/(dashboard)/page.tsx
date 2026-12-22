@@ -79,7 +79,7 @@ export default async function AdminProductsPage() {
             <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#1C1712]">
               Product Catalog
             </h1>
-            <span className="text-[10px] uppercase tracking-wider font-mono bg-[#1C1712]/10 text-[#1C1712] border border-[#1C1712]/25 font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
+            <span className="text-[10px] uppercase tracking-wider font-mono bg-[#111111]/10 text-[#1C1712] border border-[#1C1712]/25 font-bold px-2.5 py-0.5 rounded-full shadow-2xs">
               Zoho Synced
             </span>
           </div>
@@ -109,7 +109,7 @@ export default async function AdminProductsPage() {
         <Card className="shadow-[0_2px_12px_rgba(28,23,18,0.04)] border-[#D5CCBB] bg-[#FFFCF5] hover:border-[#1C1712]/40 transition-all rounded-2xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs font-semibold text-[#6B5A4A] tracking-wider uppercase font-mono">Total Items</CardTitle>
-            <div className="h-7 w-7 rounded-lg bg-[#1C1712]/8 flex items-center justify-center text-[#1C1712]">
+            <div className="h-7 w-7 rounded-lg bg-[#111111]/8 flex items-center justify-center text-[#1C1712]">
               <Package className="h-4 w-4" />
             </div>
           </CardHeader>
@@ -122,12 +122,12 @@ export default async function AdminProductsPage() {
         <Card className="shadow-[0_2px_12px_rgba(28,23,18,0.04)] border-[#D5CCBB] bg-[#FFFCF5] hover:border-amber-500/40 transition-all rounded-2xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs font-semibold text-[#6B5A4A] tracking-wider uppercase font-mono">Active Catalog</CardTitle>
-            <div className="h-7 w-7 rounded-lg bg-amber-50 flex items-center justify-center text-amber-700">
+            <div className="h-7 w-7 rounded-lg bg-[#F7D174]/15 flex items-center justify-center text-[#F7D174]">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-amber-800">{activeCount}</div>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#F7D174]">{activeCount}</div>
             <p className="text-xs text-[#6B5A4A] mt-1">Live on storefront</p>
           </CardContent>
         </Card>
@@ -135,7 +135,7 @@ export default async function AdminProductsPage() {
         <Card className="shadow-[0_2px_12px_rgba(28,23,18,0.04)] border-[#D5CCBB] bg-[#FFFCF5] hover:border-[#C9A45C]/50 transition-all rounded-2xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs font-semibold text-[#6B5A4A] tracking-wider uppercase font-mono">In Stock</CardTitle>
-            <div className="h-7 w-7 rounded-lg bg-[#C9A45C]/15 flex items-center justify-center text-[#8C6D37]">
+            <div className="h-7 w-7 rounded-lg bg-[#C9A45C]/15 flex items-center justify-center text-[#D9B25A]">
               <Package className="h-4 w-4" />
             </div>
           </CardHeader>
@@ -148,12 +148,12 @@ export default async function AdminProductsPage() {
         <Card className="shadow-[0_2px_12px_rgba(28,23,18,0.04)] border-[#D5CCBB] bg-[#FFFCF5] hover:border-stone-400 transition-all rounded-2xl">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs font-semibold text-[#6B5A4A] tracking-wider uppercase font-mono">Inactive Catalog</CardTitle>
-            <div className="h-7 w-7 rounded-lg bg-stone-100 flex items-center justify-center text-stone-600">
+            <div className="h-7 w-7 rounded-lg bg-[#F7D174]/10 flex items-center justify-center text-[#C6A778]">
               <EyeOff className="h-4 w-4" />
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl sm:text-3xl font-bold font-mono text-stone-700">{inactiveCount}</div>
+            <div className="text-2xl sm:text-3xl font-bold font-mono text-[#C6A778]">{inactiveCount}</div>
             <p className="text-xs text-[#6B5A4A] mt-1">Hidden from storefront</p>
           </CardContent>
         </Card>

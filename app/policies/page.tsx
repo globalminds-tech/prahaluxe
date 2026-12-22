@@ -31,23 +31,23 @@ export default async function PoliciesPage({ searchParams }: PoliciesPageProps) 
         <div className="text-center space-y-2">
           <Link
             href="/"
-            className="inline-flex items-center text-xs font-medium text-[#C4A25E] hover:text-[#C9A87C] transition-colors mb-2"
+            className="inline-flex items-center text-xs font-medium text-[#E2B85C] hover:text-[#E2B85C] transition-colors mb-2"
           >
             <ArrowLeft className="mr-1.5 h-3.5 w-3.5" />
             Back to Home
           </Link>
           <div className="flex items-center justify-center gap-2">
-            <h1 className="font-script text-4xl sm:text-5xl md:text-6xl text-[#C9A87C] leading-tight">
+            <h1 className="font-script text-4xl sm:text-5xl md:text-6xl text-[#E2B85C] leading-tight">
               Store & Craft Policies
             </h1>
           </div>
-          <p className="text-xs sm:text-sm text-[#C4A25E] max-w-lg mx-auto">
+          <p className="text-xs sm:text-sm text-[#E2B85C] max-w-lg mx-auto">
             Please review our shipping timelines, return prerequisites, unboxing video requirements, and handmade textile disclaimers.
           </p>
         </div>
 
         {/* Tab Links */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#EDE6D8]/60 p-1.5 rounded-2xl border border-[#332B23]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-[#EDE6D8]/60 p-1.5 rounded-2xl border border-[#2a2a2a]">
           {[
             { key: "shipping", label: "Shipping Policy", icon: Truck },
             { key: "returns", label: "Return & Exchange", icon: RotateCcw },
@@ -62,8 +62,8 @@ export default async function PoliciesPage({ searchParams }: PoliciesPageProps) 
                 href={`/policies?tab=${t.key}`}
                 className={`py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs font-semibold transition-all text-center ${
                   isActive
-                    ? "bg-[#B8976F] text-[#0F0D0B] shadow-xs"
-                    : "text-[#C4A25E] hover:text-[#E8C77B] hover:bg-[#FAF7F0]"
+                    ? "bg-[#D9B25A] text-[#050505] shadow-xs"
+                    : "text-[#F5E9CC] hover:text-[#F7D174] hover:bg-[#F7D174]/10"
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -78,12 +78,12 @@ export default async function PoliciesPage({ searchParams }: PoliciesPageProps) 
           const currentPolicy = STORE_POLICIES[activeTab] || STORE_POLICIES.shipping;
 
           return (
-            <div className="bg-[#1A1612] rounded-3xl border border-[#332B23] p-6 sm:p-8 shadow-xs space-y-6">
-              <div className="flex items-center justify-between border-b border-[#332B23]/60 pb-4">
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#C9A87C]">
+            <div className="bg-[#0f0f0f] rounded-3xl border border-[#2a2a2a] p-6 sm:p-8 shadow-xs space-y-6">
+              <div className="flex items-center justify-between border-b border-[#2a2a2a]/60 pb-4">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#E2B85C]">
                   {currentPolicy.title}
                 </h2>
-                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#C9A87C]/10 text-[#C9A87C] border border-[#C9A87C]/20">
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-[#E2B85C]/10 text-[#E2B85C] border border-[#E2B85C]/20">
                   {currentPolicy.badge}
                 </span>
               </div>
@@ -125,17 +125,17 @@ export default async function PoliciesPage({ searchParams }: PoliciesPageProps) 
                             c.type === "warning"
                               ? "bg-amber-500/10 border-amber-600/30 text-amber-950"
                               : c.type === "success"
-                              ? "bg-[#C9A87C]/15 border-[#C9A87C]/35 text-emerald-950"
-                              : "bg-[#C9A87C]/10 border-[#C9A87C]/20 text-[#C9A87C]"
+                              ? "bg-[#E2B85C]/15 border-[#E2B85C]/35 text-emerald-950"
+                              : "bg-[#E2B85C]/10 border-[#E2B85C]/20 text-[#E2B85C]"
                           }`}
                         >
                           <div className="flex items-center gap-2 font-semibold text-sm mb-1.5">
                             {c.type === "warning" ? (
-                              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+                              <AlertTriangle className="w-4 h-4 text-[#F7D174] shrink-0" />
                             ) : c.type === "success" ? (
-                              <CheckCircle2 className="w-4 h-4 text-[#C9A87C] shrink-0" />
+                              <CheckCircle2 className="w-4 h-4 text-[#E2B85C] shrink-0" />
                             ) : (
-                              <Info className="w-4 h-4 text-[#C9A87C] shrink-0" />
+                              <Info className="w-4 h-4 text-[#E2B85C] shrink-0" />
                             )}
                             <span>{c.title}</span>
                           </div>

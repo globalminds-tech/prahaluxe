@@ -163,7 +163,7 @@ export default async function CampaignOffersPage({ params }: PageProps) {
               <h1 className="font-serif text-xl sm:text-2xl font-bold tracking-tight text-foreground">
                 {campaign.bannerTitle || campaign.name}
               </h1>
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400/60 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-amber-700">
+              <span className="inline-flex items-center gap-1 rounded-full border border-[#F7D174]/40 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-[#F7D174]">
                 <span>{discountBadgeText}</span>
               </span>
             </div>

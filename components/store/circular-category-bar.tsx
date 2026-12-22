@@ -114,7 +114,7 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
                   className={`relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full overflow-hidden bg-[#120F0C] border shadow-[0_6px_20px_rgba(0,0,0,0.6)] transition-all duration-300 flex items-center justify-center p-2 ${
                     isOpen
                       ? "border-[#E8C77B] ring-2 ring-[#E8C77B]/40"
-                      : "border-[#C9A87C]/40 group-hover:border-[#E8C77B]"
+                      : "border-[#E2B85C]/40 group-hover:border-[#E8C77B]"
                   }`}
                 >
                   {category.imageUrl ? (
@@ -129,7 +129,7 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
                       />
                     </div>
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center text-[#C4A25E]/60 group-hover:text-[#E8C77B] transition-colors">
+                    <div className="w-full h-full flex items-center justify-center text-[#E2B85C]/60 group-hover:text-[#E8C77B] transition-colors">
                       <Layers className="w-6 h-6" />
                     </div>
                   )}
@@ -178,22 +178,22 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
       {/* Floating Sub-Categories Card (matching reference mega-card layout) */}
       {activeCategory && activeSubCategories.length > 0 && (
         <div className="absolute left-0 right-0 top-full px-4 sm:px-6 md:px-10 pt-2 z-40">
-          <div className="relative max-w-[1060px] mx-auto rounded-2xl bg-[#14100C] border border-[#C9A87C]/35 shadow-[0_24px_60px_rgba(0,0,0,0.88)] p-4 sm:p-6 animate-in fade-in-0 zoom-in-95 duration-150">
+          <div className="relative max-w-[1060px] mx-auto rounded-2xl bg-[#14100C] border border-[#E2B85C]/35 shadow-[0_24px_60px_rgba(0,0,0,0.88)] p-4 sm:p-6 animate-in fade-in-0 zoom-in-95 duration-150">
             <button
               type="button"
               onClick={() => setActiveCategoryId(null)}
               aria-label="Close sub-categories"
-              className="absolute top-3.5 right-3.5 h-8 w-8 rounded-full bg-[#1E1812] text-[#C9A87C] hover:text-[#E8C77B] hover:bg-[#2A2118] flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 h-8 w-8 rounded-full bg-[#1E1812] text-[#E2B85C] hover:text-[#E8C77B] hover:bg-[#2A2118] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-[270px_1fr] gap-5 sm:gap-6 items-stretch">
               {/* Left Featured Collection Panel */}
-              <div className="rounded-xl bg-[#090705] border border-[#C9A87C]/20 p-5 sm:p-6 flex flex-col justify-between min-h-[240px]">
+              <div className="rounded-xl bg-[#090705] border border-[#E2B85C]/20 p-5 sm:p-6 flex flex-col justify-between min-h-[240px]">
                 <div>
                   {activeCategory.imageUrl && (
-                    <div className="relative w-full h-36 sm:h-40 rounded-lg overflow-hidden bg-[#120F0C] border border-[#C9A87C]/25 mb-4 flex items-center justify-center p-2">
+                    <div className="relative w-full h-36 sm:h-40 rounded-lg overflow-hidden bg-[#120F0C] border border-[#E2B85C]/25 mb-4 flex items-center justify-center p-2">
                       <div className="relative w-full h-full">
                         <Image
                           src={activeCategory.imageUrl}
@@ -206,13 +206,13 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
                       </div>
                     </div>
                   )}
-                  <span className="inline-block text-[10px] font-cinzel uppercase tracking-[0.22em] text-[#C9A87C]">
+                  <span className="inline-block text-[10px] font-cinzel uppercase tracking-[0.22em] text-[#E2B85C]">
                     Featured Collection
                   </span>
                   <h3 className="font-bodoni text-2xl sm:text-3xl font-bold text-[#F2E8D5] mt-1.5 leading-tight">
                     {activeCategory.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#C9A87C]/85 mt-2 leading-relaxed line-clamp-2">
+                  <p className="text-xs sm:text-sm text-[#E2B85C]/85 mt-2 leading-relaxed line-clamp-2">
                     {activeCategory.description ||
                       `Explore our curated ${activeCategory.name} styles, handcrafted weaves, and signature pieces.`}
                   </p>
@@ -231,7 +231,7 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
               {/* Right Sub-Categories Grid (Circular style matching top category circles) */}
               <div className="flex flex-col justify-center">
                 <div className="mb-4">
-                  <span className="inline-block px-3 py-1 rounded-full bg-[#C9A87C]/15 border border-[#C9A87C]/35 text-[10px] font-cinzel font-semibold uppercase tracking-[0.18em] text-[#E8C77B]">
+                  <span className="inline-block px-3 py-1 rounded-full bg-[#E2B85C]/15 border border-[#E2B85C]/35 text-[10px] font-cinzel font-semibold uppercase tracking-[0.18em] text-[#E8C77B]">
                     {activeCategory.name} Sub-Categories
                   </span>
                 </div>
@@ -244,7 +244,7 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
                       onClick={() => setActiveCategoryId(null)}
                       className="group flex flex-col items-center shrink-0 focus:outline-none"
                     >
-                      <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full overflow-hidden bg-[#120F0C] border border-[#C9A87C]/40 group-hover:border-[#E8C77B] shadow-[0_6px_20px_rgba(0,0,0,0.6)] transition-all duration-300 flex items-center justify-center p-2">
+                      <div className="relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-full overflow-hidden bg-[#120F0C] border border-[#E2B85C]/40 group-hover:border-[#E8C77B] shadow-[0_6px_20px_rgba(0,0,0,0.6)] transition-all duration-300 flex items-center justify-center p-2">
                         {sub.imageUrl ? (
                           <div className="relative w-full h-full">
                             <Image
@@ -257,7 +257,7 @@ export function CircularCategoryBar({ categories = [] }: CircularCategoryBarProp
                             />
                           </div>
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center text-[#C4A25E]/60 group-hover:text-[#E8C77B] transition-colors">
+                          <div className="w-full h-full flex items-center justify-center text-[#E2B85C]/60 group-hover:text-[#E8C77B] transition-colors">
                             <Layers className="w-6 h-6" />
                           </div>
                         )}

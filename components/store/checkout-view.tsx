@@ -716,7 +716,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
           customerName: name.trim(),
         },
         theme: {
-          color: "#C9A87C",
+          color: "#E2B85C",
         },
         modal: {
           ondismiss: () => {
@@ -817,7 +817,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
           href="/"
           className={buttonVariants({
             variant: "default",
-            className: "gap-2 shadow-xs bg-[#C9A87C] hover:bg-[#052C27] text-white",
+            className: "gap-2 shadow-xs bg-[#E2B85C] hover:bg-[#052C27] text-white",
           })}
         >
           <ArrowLeft className="w-4 h-4" />
@@ -843,17 +843,17 @@ export function CheckoutView({ products }: CheckoutViewProps) {
   return (
     <div className="container max-w-4xl mx-auto py-4 sm:py-8 px-4 sm:px-6">
       {/* Top Navigation Bar & Stepper */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#332B23]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-[#2a2a2a]">
         <div className="flex items-center justify-between w-full sm:w-auto">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#F2E8D5] hover:text-[#C9A87C] font-medium transition-colors"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm text-[#F2E8D5] hover:text-[#E2B85C] font-medium transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Continue Shopping</span>
           </Link>
           <div className="flex sm:hidden items-center gap-1.5 text-xs font-medium text-[#F2E8D5]">
-            <Lock className="w-3.5 h-3.5 text-[#C9A87C]" />
+            <Lock className="w-3.5 h-3.5 text-[#E2B85C]" />
             <span>Secure Checkout</span>
           </div>
         </div>
@@ -865,15 +865,15 @@ export function CheckoutView({ products }: CheckoutViewProps) {
             onClick={() => setCurrentStep(1)}
             className={`flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
               currentStep === 1
-                ? "text-[#C9A87C] font-semibold"
-                : "text-[#F2E8D5] hover:text-[#C9A87C]"
+                ? "text-[#E2B85C] font-semibold"
+                : "text-[#F2E8D5] hover:text-[#E2B85C]"
             }`}
           >
             <span
               className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-bold transition-all ${
                 currentStep === 1
-                  ? "bg-[#B8976F] text-[#0F0D0B] shadow-xs"
-                  : "bg-[#C9A87C]/15 text-[#C9A87C]"
+                  ? "bg-[#D9B25A] text-[#050505] shadow-xs"
+                  : "bg-[#E2B85C]/15 text-[#E2B85C]"
               }`}
             >
               {currentStep > 1 ? <Check className="w-3.5 h-3.5" /> : "1"}
@@ -892,14 +892,14 @@ export function CheckoutView({ products }: CheckoutViewProps) {
             }}
             className={`flex items-center gap-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
               currentStep === 2
-                ? "text-[#C9A87C] font-semibold"
-                : "text-[#F2E8D5] hover:text-[#C9A87C]"
+                ? "text-[#E2B85C] font-semibold"
+                : "text-[#F2E8D5] hover:text-[#E2B85C]"
             }`}
           >
             <span
               className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center text-[11px] sm:text-xs font-bold transition-all ${
                 currentStep === 2
-                  ? "bg-[#B8976F] text-[#0F0D0B] shadow-xs"
+                  ? "bg-[#D9B25A] text-[#050505] shadow-xs"
                   : "bg-[#332B23] text-[#F2E8D5]"
               }`}
             >
@@ -910,7 +910,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
         </div>
 
         <div className="hidden sm:flex items-center gap-1.5 text-xs font-medium text-[#F2E8D5]">
-          <Lock className="w-3.5 h-3.5 text-[#C9A87C]" />
+          <Lock className="w-3.5 h-3.5 text-[#E2B85C]" />
           <span>Secure Checkout</span>
         </div>
       </div>
@@ -921,11 +921,11 @@ export function CheckoutView({ products }: CheckoutViewProps) {
         <button
           type="button"
           onClick={() => setMobileSummaryOpen(!mobileSummaryOpen)}
-          className="w-full flex items-center justify-between p-3.5 bg-[#1A1612] border border-[#332B23] rounded-xl text-xs font-medium text-[#E8C77B] shadow-xs cursor-pointer"
+          className="w-full flex items-center justify-between p-3.5 bg-[#0f0f0f] border border-[#2a2a2a] rounded-xl text-xs font-medium text-[#E8C77B] shadow-xs cursor-pointer"
         >
           <div className="flex items-center gap-2">
-            <ShoppingBag className="w-4 h-4 text-[#C9A87C]" />
-            <span className="text-[#C9A87C] font-semibold">
+            <ShoppingBag className="w-4 h-4 text-[#E2B85C]" />
+            <span className="text-[#E2B85C] font-semibold">
               {mobileSummaryOpen ? "Hide Order Summary" : `Show Order Summary (${totalItemCount} ${totalItemCount === 1 ? "Item" : "Items"})`}
             </span>
             {mobileSummaryOpen ? (
@@ -934,13 +934,13 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               <ChevronDown className="w-4 h-4 text-muted-foreground" />
             )}
           </div>
-          <span className="font-mono font-bold text-sm text-[#C9A87C]">
+          <span className="font-mono font-bold text-sm text-[#E2B85C]">
             {quote ? formatInr(displayedTotalMinor) : "—"}
           </span>
         </button>
 
         {mobileSummaryOpen && (
-          <Card className="mt-2 border border-[#332B23] bg-[#1A1612] shadow-sm p-4 space-y-4">
+          <Card className="mt-2 border border-[#2a2a2a] bg-[#0f0f0f] shadow-sm p-4 space-y-4">
             <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
               {items.map((item) => {
                 const product = products.find(
@@ -953,9 +953,9 @@ export function CheckoutView({ products }: CheckoutViewProps) {
 
                 return (
                   <div key={item.sku} className="flex items-center gap-3 text-xs py-2 border-b border-border/40 last:border-b-0">
-                    <div className="relative w-12 h-14 rounded-md bg-[#FAF4EA] overflow-hidden shrink-0 border border-[#332B23]">
+                    <div className="relative w-12 h-14 rounded-md bg-[#FAF4EA] overflow-hidden shrink-0 border border-[#2a2a2a]">
                       <div className="w-full h-full absolute inset-0 flex items-center justify-center bg-[#FAF4EA] text-[#B0A292]">
-                        <Package className="w-4 h-4 opacity-50 text-[#C4A25E]" />
+                        <Package className="w-4 h-4 opacity-50 text-[#E2B85C]" />
                       </div>
                       {imageUrl && (
                         /* eslint-disable-next-line @next/next/no-img-element */
@@ -969,7 +969,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           }}
                         />
                       )}
-                      <span className="absolute bottom-0 right-0 bg-[#B8976F] text-[#0F0D0B] text-[9px] font-mono px-1 rounded-tl-sm z-10">
+                      <span className="absolute bottom-0 right-0 bg-[#D9B25A] text-[#050505] text-[9px] font-mono px-1 rounded-tl-sm z-10">
                         ×{item.qty}
                       </span>
                     </div>
@@ -1003,7 +1003,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               <Separator />
               <div className="flex items-baseline justify-between text-sm font-semibold pt-1">
                 <span className="font-serif text-[#E8C77B]">Total Amount</span>
-                <span className="font-mono text-lg font-bold text-[#C9A87C]">
+                <span className="font-mono text-lg font-bold text-[#E2B85C]">
                   {quote ? formatInr(netSubtotalMinor) : "—"}
                 </span>
               </div>
@@ -1025,10 +1025,10 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               className="space-y-6 animate-in fade-in-50 duration-200"
             >
               {/* Customer Contact */}
-              <Card className="shadow-xs border border-[#332B23] bg-[#1A1612]">
+              <Card className="shadow-xs border border-[#2a2a2a] bg-[#0f0f0f]">
                 <CardHeader className="pb-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#C9A87C] uppercase tracking-wider">
-                    <span className="w-5 h-5 rounded-full bg-[#C9A87C]/10 text-[#C9A87C] inline-flex items-center justify-center font-bold text-[11px]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#E2B85C] uppercase tracking-wider">
+                    <span className="w-5 h-5 rounded-full bg-[#E2B85C]/10 text-[#E2B85C] inline-flex items-center justify-center font-bold text-[11px]">
                       1
                     </span>
                     <span>Contact Information</span>
@@ -1061,7 +1061,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           (touched.name || formErrors.name) && formErrors.name
                             ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                             : touched.name && !formErrors.name && name.trim().length >= 2
-                            ? "border-[#C9A87C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                            ? "border-[#E2B85C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
                             : ""
                         }`}
                       />
@@ -1069,7 +1069,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                         {(touched.name || formErrors.name) && formErrors.name ? (
                           <AlertCircle className="w-4 h-4 text-destructive" />
                         ) : touched.name && !formErrors.name && name.trim().length >= 2 ? (
-                          <Check className="w-4 h-4 text-[#C9A87C]" />
+                          <Check className="w-4 h-4 text-[#E2B85C]" />
                         ) : null}
                       </div>
                     </div>
@@ -1103,7 +1103,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             (touched.email || formErrors.email) && formErrors.email
                               ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                               : touched.email && !formErrors.email && email.trim()
-                              ? "border-[#C9A87C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                              ? "border-[#E2B85C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
                               : ""
                           }`}
                         />
@@ -1111,7 +1111,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           {(touched.email || formErrors.email) && formErrors.email ? (
                             <AlertCircle className="w-4 h-4 text-destructive" />
                           ) : touched.email && !formErrors.email && email.trim() ? (
-                            <Check className="w-4 h-4 text-[#C9A87C]" />
+                            <Check className="w-4 h-4 text-[#E2B85C]" />
                           ) : null}
                         </div>
                       </div>
@@ -1122,7 +1122,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                         </p>
                       ) : touched.email && !formErrors.email && email.trim() ? (
                         <p className="text-[11px] text-[#E8C77B] flex items-center gap-1 font-medium">
-                          <Check className="w-3 h-3 text-[#C9A87C] shrink-0" />
+                          <Check className="w-3 h-3 text-[#E2B85C] shrink-0" />
                           <span>Order confirmation and invoice will be sent here</span>
                         </p>
                       ) : (
@@ -1144,7 +1144,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           </span>
                         )}
                         {countryCode !== "+91" && (
-                          <span className="text-[10px] text-[#C9A87C] font-sans font-medium">
+                          <span className="text-[10px] text-[#E2B85C] font-sans font-medium">
                             International Number
                           </span>
                         )}
@@ -1183,7 +1183,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                                 : (countryCode === "+91"
                                     ? phone.length === 10 && /^[6-9]/.test(phone)
                                     : phone.replace(/\D/g, "").length >= 6)
-                                ? "border-[#C9A87C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                                ? "border-[#E2B85C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
                                 : ""
                             }`}
                           />
@@ -1193,7 +1193,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             ) : (countryCode === "+91"
                                 ? phone.length === 10 && /^[6-9]/.test(phone)
                                 : phone.replace(/\D/g, "").length >= 6) ? (
-                              <Check className="w-4 h-4 text-[#C9A87C]" />
+                              <Check className="w-4 h-4 text-[#E2B85C]" />
                             ) : null}
                           </div>
                         </div>
@@ -1205,12 +1205,12 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                         </p>
                       ) : countryCode === "+91" && phone.length === 10 && /^[6-9]/.test(phone) ? (
                         <p className="text-[11px] text-[#E8C77B] flex items-center gap-1 font-medium">
-                          <Check className="w-3 h-3 text-[#C9A87C] shrink-0" />
+                          <Check className="w-3 h-3 text-[#E2B85C] shrink-0" />
                           <span>Verified 10-digit Indian mobile format</span>
                         </p>
                       ) : countryCode !== "+91" && phone.replace(/\D/g, "").length >= 6 ? (
                         <p className="text-[11px] text-[#E8C77B] flex items-center gap-1 font-medium">
-                          <Check className="w-3 h-3 text-[#C9A87C] shrink-0" />
+                          <Check className="w-3 h-3 text-[#E2B85C] shrink-0" />
                           <span>Valid international mobile format ({countryCode})</span>
                         </p>
                       ) : (
@@ -1224,10 +1224,10 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               </Card>
 
               {/* Delivery Address */}
-              <Card className="shadow-xs border border-[#332B23] bg-[#1A1612]">
+              <Card className="shadow-xs border border-[#2a2a2a] bg-[#0f0f0f]">
                 <CardHeader className="pb-4">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-[#C9A87C] uppercase tracking-wider">
-                    <span className="w-5 h-5 rounded-full bg-[#C9A87C]/10 text-[#C9A87C] inline-flex items-center justify-center font-bold text-[11px]">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#E2B85C] uppercase tracking-wider">
+                    <span className="w-5 h-5 rounded-full bg-[#E2B85C]/10 text-[#E2B85C] inline-flex items-center justify-center font-bold text-[11px]">
                       2
                     </span>
                     <span>Delivery Address</span>
@@ -1244,12 +1244,12 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <Label htmlFor="shipping-pincode" className="text-xs font-medium text-[#E8C77B] flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#C9A87C]" />
+                        <MapPin className="w-3.5 h-3.5 text-[#E2B85C]" />
                         <span>PIN Code *</span>
                       </Label>
                       {shippingPincodeSuccess && (
                         <span className="text-[11px] font-medium text-[#E8C77B] flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A87C]" />
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#E2B85C]" />
                           <span>Verified Postal Area</span>
                         </span>
                       )}
@@ -1270,17 +1270,17 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           (touched.shippingPincode || formErrors.shippingPincode) && formErrors.shippingPincode
                             ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                             : shippingPincodeSuccess
-                            ? "border-[#C9A87C]/70 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                            ? "border-[#E2B85C]/70 focus-visible:ring-emerald-600 bg-emerald-50/20"
                             : ""
                         }`}
                       />
                       <div className="absolute right-3 top-2.5">
                         {shippingPincodeLoading ? (
-                          <Loader2 className="w-4 h-4 animate-spin text-[#C9A87C]" />
+                          <Loader2 className="w-4 h-4 animate-spin text-[#E2B85C]" />
                         ) : (touched.shippingPincode || formErrors.shippingPincode) && formErrors.shippingPincode ? (
                           <AlertCircle className="w-4 h-4 text-destructive" />
                         ) : shippingPincodeSuccess ? (
-                          <CheckCircle2 className="w-4 h-4 text-[#C9A87C]" />
+                          <CheckCircle2 className="w-4 h-4 text-[#E2B85C]" />
                         ) : null}
                       </div>
                     </div>
@@ -1291,17 +1291,17 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                         <span>{formErrors.shippingPincode}</span>
                       </p>
                     ) : shippingPincodeLoading ? (
-                      <p className="text-[11px] text-[#C9A87C] flex items-center gap-1.5 font-medium">
+                      <p className="text-[11px] text-[#E2B85C] flex items-center gap-1.5 font-medium">
                         <Loader2 className="w-3 h-3 animate-spin" />
                         <span>Auto-detecting city and state from postal directory...</span>
                       </p>
                     ) : shippingPincodeSuccess ? (
                       <p className="text-[11px] text-[#E8C77B] font-medium flex items-center gap-1">
-                        <Check className="w-3 h-3 text-[#C9A87C]" />
+                        <Check className="w-3 h-3 text-[#E2B85C]" />
                         <span>Auto-detected: {shippingCity}, {shippingState}</span>
                       </p>
                     ) : shippingPincodeError ? (
-                      <p className="text-[11px] text-amber-700 flex items-center gap-1">
+                      <p className="text-[11px] text-[#F7D174] flex items-center gap-1">
                         <Info className="w-3.5 h-3.5 shrink-0" />
                         <span>{shippingPincodeError}</span>
                       </p>
@@ -1337,7 +1337,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             (touched.shippingCity || formErrors.shippingCity) && formErrors.shippingCity
                               ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                               : touched.shippingCity && !formErrors.shippingCity && shippingCity.trim().length >= 2
-                              ? "border-[#C9A87C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                              ? "border-[#E2B85C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
                               : ""
                           }`}
                         />
@@ -1345,7 +1345,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           {(touched.shippingCity || formErrors.shippingCity) && formErrors.shippingCity ? (
                             <AlertCircle className="w-4 h-4 text-destructive" />
                           ) : touched.shippingCity && !formErrors.shippingCity && shippingCity.trim().length >= 2 ? (
-                            <Check className="w-4 h-4 text-[#C9A87C]" />
+                            <Check className="w-4 h-4 text-[#E2B85C]" />
                           ) : null}
                         </div>
                       </div>
@@ -1415,7 +1415,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           (touched.shippingLine1 || formErrors.shippingLine1) && formErrors.shippingLine1
                             ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                             : touched.shippingLine1 && !formErrors.shippingLine1 && shippingLine1.trim().length >= 3
-                            ? "border-[#C9A87C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                            ? "border-[#E2B85C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
                             : ""
                         }`}
                       />
@@ -1423,7 +1423,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                         {(touched.shippingLine1 || formErrors.shippingLine1) && formErrors.shippingLine1 ? (
                           <AlertCircle className="w-4 h-4 text-destructive" />
                         ) : touched.shippingLine1 && !formErrors.shippingLine1 && shippingLine1.trim().length >= 3 ? (
-                          <Check className="w-4 h-4 text-[#C9A87C]" />
+                          <Check className="w-4 h-4 text-[#E2B85C]" />
                         ) : null}
                       </div>
                     </div>
@@ -1461,8 +1461,8 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                               onClick={() => setShippingLine2(place)}
                               className={`text-[11px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
                                 shippingLine2.toLowerCase() === place.toLowerCase()
-                                  ? "bg-[#B8976F] text-[#0F0D0B] border-[#C9A87C] font-medium shadow-2xs"
-                                  : "bg-muted/50 hover:bg-[#C9A87C]/10 border-border/80 text-[#E8C77B]"
+                                  ? "bg-[#D9B25A] text-[#050505] border-[#E2B85C] font-medium shadow-2xs"
+                                  : "bg-muted/50 hover:bg-[#E2B85C]/10 border-border/80 text-[#E8C77B]"
                               }`}
                             >
                               {place}
@@ -1489,7 +1489,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                   {/* Unfolded Billing Address if different */}
                   {!sameAsShipping && (
                     <div className="pt-3 space-y-4 border-t border-dashed border-border/80 animate-in fade-in-50 duration-150">
-                      <p className="text-xs font-semibold text-[#C9A87C] uppercase tracking-wider">
+                      <p className="text-xs font-semibold text-[#E2B85C] uppercase tracking-wider">
                         Billing Address
                       </p>
 
@@ -1497,12 +1497,12 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between">
                           <Label htmlFor="billing-pincode" className="text-xs font-medium text-[#E8C77B] flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-[#C9A87C]" />
+                            <MapPin className="w-3.5 h-3.5 text-[#E2B85C]" />
                             <span>Billing PIN Code *</span>
                           </Label>
                           {billingPincodeSuccess && (
                             <span className="text-[11px] font-medium text-[#E8C77B] flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5 text-[#C9A87C]" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#E2B85C]" />
                               <span>Verified</span>
                             </span>
                           )}
@@ -1523,17 +1523,17 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                               (touched.billingPincode || formErrors.billingPincode) && formErrors.billingPincode
                                 ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                                 : billingPincodeSuccess
-                                ? "border-[#C9A87C]/70 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                                ? "border-[#E2B85C]/70 focus-visible:ring-emerald-600 bg-emerald-50/20"
                                 : ""
                             }`}
                           />
                           <div className="absolute right-3 top-2.5">
                             {billingPincodeLoading ? (
-                              <Loader2 className="w-4 h-4 animate-spin text-[#C9A87C]" />
+                              <Loader2 className="w-4 h-4 animate-spin text-[#E2B85C]" />
                             ) : (touched.billingPincode || formErrors.billingPincode) && formErrors.billingPincode ? (
                               <AlertCircle className="w-4 h-4 text-destructive" />
                             ) : billingPincodeSuccess ? (
-                              <CheckCircle2 className="w-4 h-4 text-[#C9A87C]" />
+                              <CheckCircle2 className="w-4 h-4 text-[#E2B85C]" />
                             ) : null}
                           </div>
                         </div>
@@ -1543,17 +1543,17 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             <span>{formErrors.billingPincode}</span>
                           </p>
                         ) : billingPincodeLoading ? (
-                          <p className="text-[11px] text-[#C9A87C] flex items-center gap-1.5 font-medium">
+                          <p className="text-[11px] text-[#E2B85C] flex items-center gap-1.5 font-medium">
                             <Loader2 className="w-3 h-3 animate-spin" />
                             <span>Auto-detecting city and state...</span>
                           </p>
                         ) : billingPincodeSuccess ? (
                           <p className="text-[11px] text-[#E8C77B] font-medium flex items-center gap-1">
-                            <Check className="w-3 h-3 text-[#C9A87C]" />
+                            <Check className="w-3 h-3 text-[#E2B85C]" />
                             <span>Auto-detected: {billingCity}, {billingState}</span>
                           </p>
                         ) : billingPincodeError ? (
-                          <p className="text-[11px] text-amber-700 flex items-center gap-1">
+                          <p className="text-[11px] text-[#F7D174] flex items-center gap-1">
                             <Info className="w-3.5 h-3.5 shrink-0" />
                             <span>{billingPincodeError}</span>
                           </p>
@@ -1588,7 +1588,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                                 (touched.billingCity || formErrors.billingCity) && formErrors.billingCity
                                   ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                                   : touched.billingCity && !formErrors.billingCity && billingCity.trim().length >= 2
-                                  ? "border-[#C9A87C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                                  ? "border-[#E2B85C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
                                   : ""
                               }`}
                             />
@@ -1596,7 +1596,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                               {(touched.billingCity || formErrors.billingCity) && formErrors.billingCity ? (
                                 <AlertCircle className="w-4 h-4 text-destructive" />
                               ) : touched.billingCity && !formErrors.billingCity && billingCity.trim().length >= 2 ? (
-                                <Check className="w-4 h-4 text-[#C9A87C]" />
+                                <Check className="w-4 h-4 text-[#E2B85C]" />
                               ) : null}
                             </div>
                           </div>
@@ -1665,7 +1665,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                               (touched.billingLine1 || formErrors.billingLine1) && formErrors.billingLine1
                                 ? "border-destructive focus-visible:ring-destructive bg-destructive/5"
                                 : touched.billingLine1 && !formErrors.billingLine1 && billingLine1.trim().length >= 3
-                                ? "border-[#C9A87C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
+                                ? "border-[#E2B85C]/60 focus-visible:ring-emerald-600 bg-emerald-50/20"
                                 : ""
                             }`}
                           />
@@ -1673,7 +1673,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             {(touched.billingLine1 || formErrors.billingLine1) && formErrors.billingLine1 ? (
                               <AlertCircle className="w-4 h-4 text-destructive" />
                             ) : touched.billingLine1 && !formErrors.billingLine1 && billingLine1.trim().length >= 3 ? (
-                              <Check className="w-4 h-4 text-[#C9A87C]" />
+                              <Check className="w-4 h-4 text-[#E2B85C]" />
                             ) : null}
                           </div>
                         </div>
@@ -1708,8 +1708,8 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                                   onClick={() => setBillingLine2(place)}
                                   className={`text-[11px] px-2.5 py-1 rounded-full border transition-all cursor-pointer ${
                                     billingLine2.toLowerCase() === place.toLowerCase()
-                                      ? "bg-[#B8976F] text-[#0F0D0B] border-[#C9A87C] font-medium shadow-2xs"
-                                      : "bg-muted/50 hover:bg-[#C9A87C]/10 border-border/80 text-[#E8C77B]"
+                                      ? "bg-[#D9B25A] text-[#050505] border-[#E2B85C] font-medium shadow-2xs"
+                                      : "bg-muted/50 hover:bg-[#E2B85C]/10 border-border/80 text-[#E8C77B]"
                                   }`}
                                 >
                                   {place}
@@ -1730,7 +1730,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                     <Button
                       type="button"
                       onClick={handleContinueToStep2}
-                      className="w-full sm:w-auto px-8 h-12 text-sm font-semibold tracking-wide gap-2.5 rounded-full shadow-md cursor-pointer bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] transition-all"
+                      className="w-full sm:w-auto px-8 h-12 text-sm font-semibold tracking-wide gap-2.5 rounded-full shadow-md cursor-pointer bg-[#E2B85C] hover:bg-[#f3d999] text-[#050505] transition-all"
                     >
                       <span>Continue to Delivery Option</span>
                       <ArrowRight className="w-4 h-4" />
@@ -1745,16 +1745,16 @@ export function CheckoutView({ products }: CheckoutViewProps) {
           {currentStep === 2 && (
             <div className="space-y-4 sm:space-y-5 animate-in fade-in-50 duration-200">
               {/* Card 1: Ordered Items (with Delivery Option & Payment Mode inside) */}
-              <Card className="shadow-xs border border-[#332B23] bg-[#1A1612] rounded-xl sm:rounded-2xl overflow-hidden">
-                <CardHeader className="py-3 px-4 sm:px-5 border-b border-[#332B23]/70 bg-[#161310]/60">
+              <Card className="shadow-xs border border-[#2a2a2a] bg-[#0f0f0f] rounded-xl sm:rounded-2xl overflow-hidden">
+                <CardHeader className="py-3 px-4 sm:px-5 border-b border-[#2a2a2a]/70 bg-[#161310]/60">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <ShoppingBag className="w-4 h-4 text-[#C9A87C]" />
+                      <ShoppingBag className="w-4 h-4 text-[#E2B85C]" />
                       <span className="font-serif text-sm sm:text-base font-semibold text-[#E8C77B]">
                         Ordered Items
                       </span>
                     </div>
-                    <Badge variant="outline" className="text-[10px] sm:text-xs font-mono text-[#C9A87C] border-[#C9A87C]/30">
+                    <Badge variant="outline" className="text-[10px] sm:text-xs font-mono text-[#E2B85C] border-[#E2B85C]/30">
                       {totalItemCount} {totalItemCount === 1 ? "Item" : "Items"}
                     </Badge>
                   </div>
@@ -1774,9 +1774,9 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                       return (
                         <div key={item.sku} className="pt-3 first:pt-0 flex gap-3 sm:gap-4 items-start">
                           {/* Thumbnail */}
-                          <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-lg bg-[#FAF4EA] overflow-hidden shrink-0 border border-[#332B23]">
+                          <div className="relative w-16 h-20 sm:w-20 sm:h-24 rounded-lg bg-[#FAF4EA] overflow-hidden shrink-0 border border-[#2a2a2a]">
                             <div className="w-full h-full absolute inset-0 flex items-center justify-center bg-[#FAF4EA] text-[#B0A292]">
-                              <Package className="w-6 h-6 opacity-40 text-[#C4A25E]" />
+                              <Package className="w-6 h-6 opacity-40 text-[#E2B85C]" />
                             </div>
                             {imageUrl && (
                               /* eslint-disable-next-line @next/next/no-img-element */
@@ -1790,7 +1790,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                                 }}
                               />
                             )}
-                            <span className="absolute bottom-0 right-0 bg-[#B8976F] text-[#0F0D0B] text-[10px] font-mono px-1.5 py-0.5 rounded-tl-sm z-10">
+                            <span className="absolute bottom-0 right-0 bg-[#D9B25A] text-[#050505] text-[10px] font-mono px-1.5 py-0.5 rounded-tl-sm z-10">
                               ×{item.qty}
                             </span>
                           </div>
@@ -1802,7 +1802,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             </p>
                             <div className="flex items-center justify-between gap-2 pt-0.5">
                               <div className="flex items-center gap-2">
-                                <span className="font-mono text-sm sm:text-base font-bold text-[#C9A87C]">
+                                <span className="font-mono text-sm sm:text-base font-bold text-[#E2B85C]">
                                   {quoteLine
                                     ? formatInr(quoteLine.lineTotal.minor)
                                     : product
@@ -1830,7 +1830,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                   {/* Delivery Option & Payment Mode nested inside Ordered Items */}
                   <div className="space-y-4 pt-1">
                     <div className="flex items-center gap-2">
-                      <CreditCard className="w-4 h-4 text-[#C9A87C]" />
+                      <CreditCard className="w-4 h-4 text-[#E2B85C]" />
                       <span className="font-serif text-sm sm:text-base font-semibold text-[#E8C77B]">
                         Delivery Option &amp; Payment Mode
                       </span>
@@ -1850,7 +1850,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                       <div
                         role="tablist"
                         aria-label="Shipping Options"
-                        className="bg-[#F5EFE6] p-1.5 rounded-xl sm:rounded-2xl border border-[#332B23] grid grid-cols-2 gap-1.5 shadow-2xs"
+                        className="bg-[#F5EFE6] p-1.5 rounded-xl sm:rounded-2xl border border-[#2a2a2a] grid grid-cols-2 gap-1.5 shadow-2xs"
                       >
                         {/* Tab 1: Standard Delivery */}
                         <button
@@ -1860,8 +1860,8 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           onClick={() => setShippingMethod("standard")}
                           className={`p-3 sm:p-3.5 rounded-xl transition-all duration-200 cursor-pointer flex flex-col justify-between text-left ${
                             shippingMethod === "standard"
-                              ? "bg-[#1A1612] text-[#C9A87C] shadow-sm border border-[#C9A87C]/40 ring-2 ring-[#C9A87C]/15 font-semibold"
-                              : "bg-transparent text-[#C4A25E] hover:bg-[#1A1612]/60 hover:text-[#F2E8D5] border border-transparent"
+                              ? "bg-[#0f0f0f] text-[#E2B85C] shadow-sm border border-[#E2B85C]/40 ring-2 ring-[#E2B85C]/15 font-semibold"
+                              : "bg-transparent text-[#E2B85C] hover:bg-[#0f0f0f]/60 hover:text-[#F2E8D5] border border-transparent"
                           }`}
                         >
                           <div className="flex items-center justify-between w-full mb-1.5">
@@ -1869,7 +1869,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                               <div
                                 className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
                                   shippingMethod === "standard"
-                                    ? "bg-[#C9A87C]/10 text-[#C9A87C]"
+                                    ? "bg-[#E2B85C]/10 text-[#E2B85C]"
                                     : "bg-[#332B23] text-[#E8DFD3]"
                                 }`}
                               >
@@ -1883,21 +1883,21 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             <div
                               className={`w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all shrink-0 ${
                                 shippingMethod === "standard"
-                                  ? "border-[#C9A87C] bg-[#C9A87C]"
+                                  ? "border-[#E2B85C] bg-[#E2B85C]"
                                   : "border-[#C5B8A5]"
                               }`}
                             >
                               {shippingMethod === "standard" && (
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#1A1612]" />
+                                <div className="w-1.5 h-1.5 rounded-full bg-[#0f0f0f]" />
                               )}
                             </div>
                           </div>
 
-                          <div className="flex items-baseline justify-between pt-1.5 border-t border-[#332B23]/40">
+                          <div className="flex items-baseline justify-between pt-1.5 border-t border-[#2a2a2a]/40">
                             <span className="text-[10px] sm:text-xs text-[#F2E8D5]">Within India</span>
                             <span
                               className={`font-mono font-bold text-xs sm:text-sm ${
-                                shippingMethod === "standard" ? "text-[#C9A87C]" : "text-[#E8C77B]"
+                                shippingMethod === "standard" ? "text-[#E2B85C]" : "text-[#E8C77B]"
                               }`}
                             >
                               {(() => {
@@ -1917,8 +1917,8 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           onClick={() => setShippingMethod("express")}
                           className={`p-3 sm:p-3.5 rounded-xl transition-all duration-200 cursor-pointer flex flex-col justify-between text-left ${
                             shippingMethod === "express"
-                              ? "bg-[#1A1612] text-[#694208] shadow-sm border border-[#694208]/40 ring-2 ring-[#694208]/15 font-semibold"
-                              : "bg-transparent text-[#C4A25E] hover:bg-[#1A1612]/60 hover:text-[#F2E8D5] border border-transparent"
+                              ? "bg-[#0f0f0f] text-[#E2B85C] shadow-sm border border-[#E2B85C]/40 ring-2 ring-[#E2B85C]/15 font-semibold"
+                              : "bg-transparent text-[#E2B85C] hover:bg-[#0f0f0f]/60 hover:text-[#F2E8D5] border border-transparent"
                           }`}
                         >
                           <div className="flex items-center justify-between w-full mb-1.5">
@@ -1926,7 +1926,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                               <div
                                 className={`w-7 h-7 rounded-lg flex items-center justify-center transition-colors ${
                                   shippingMethod === "express"
-                                    ? "bg-[#694208]/10 text-[#694208]"
+                                    ? "bg-[#E2B85C]/10 text-[#E2B85C]"
                                     : "bg-[#332B23] text-[#E8DFD3]"
                                 }`}
                               >
@@ -1940,21 +1940,21 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                             <div
                               className={`w-4 h-4 rounded-full border-2 flex items-center justify-center transition-all shrink-0 ${
                                 shippingMethod === "express"
-                                  ? "border-[#694208] bg-[#694208]"
+                                  ? "border-[#E2B85C] bg-[#E2B85C]"
                                   : "border-[#C5B8A5]"
                               }`}
                             >
                               {shippingMethod === "express" && (
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#1A1612]" />
+                                <div className="w-1.5 h-1.5 rounded-full bg-[#0f0f0f]" />
                               )}
                             </div>
                           </div>
 
-                          <div className="flex items-baseline justify-between pt-1.5 border-t border-[#332B23]/40">
+                          <div className="flex items-baseline justify-between pt-1.5 border-t border-[#2a2a2a]/40">
                             <span className="text-[10px] sm:text-xs text-[#F2E8D5]">Express Priority</span>
                             <span
                               className={`font-mono font-bold text-xs sm:text-sm ${
-                                shippingMethod === "express" ? "text-[#694208]" : "text-[#E8C77B]"
+                                shippingMethod === "express" ? "text-[#E2B85C]" : "text-[#E8C77B]"
                               }`}
                             >
                               {(() => {
@@ -1969,8 +1969,8 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                     </div>
 
                     {/* Mandatory Continuous Unboxing Video Reminder */}
-                    <div className="p-3 rounded-lg bg-[#161310] border border-[#332B23] text-[11px] sm:text-xs text-[#F2E8D5] space-y-1">
-                      <p className="font-semibold text-[#C9A87C] flex items-center gap-1.5">
+                    <div className="p-3 rounded-lg bg-[#161310] border border-[#2a2a2a] text-[11px] sm:text-xs text-[#F2E8D5] space-y-1">
+                      <p className="font-semibold text-[#E2B85C] flex items-center gap-1.5">
                         <Info className="w-3.5 h-3.5" />
                         <span>Mandatory Unboxing Video Policy:</span>
                       </p>
@@ -1983,11 +1983,11 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               </Card>
 
               {/* Card 3: Delivery Address Card (Image 2 style) */}
-              <Card className="shadow-xs border border-[#332B23] bg-[#1A1612] rounded-xl sm:rounded-2xl">
-                <CardHeader className="py-3 px-4 sm:px-5 border-b border-[#332B23]/70 bg-[#161310]/60">
+              <Card className="shadow-xs border border-[#2a2a2a] bg-[#0f0f0f] rounded-xl sm:rounded-2xl">
+                <CardHeader className="py-3 px-4 sm:px-5 border-b border-[#2a2a2a]/70 bg-[#161310]/60">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-[#C9A87C]" />
+                      <MapPin className="w-4 h-4 text-[#E2B85C]" />
                       <span className="font-serif text-sm sm:text-base font-semibold text-[#E8C77B]">
                         Delivery Address
                       </span>
@@ -1997,7 +1997,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                       variant="outline"
                       size="sm"
                       onClick={() => setCurrentStep(1)}
-                      className="h-7 sm:h-8 text-xs border-[#C9A87C]/30 text-[#C9A87C] hover:bg-[#C9A87C]/10 shrink-0 gap-1 cursor-pointer font-medium"
+                      className="h-7 sm:h-8 text-xs border-[#E2B85C]/30 text-[#E2B85C] hover:bg-[#E2B85C]/10 shrink-0 gap-1 cursor-pointer font-medium"
                     >
                       <Edit2 className="w-3 h-3" />
                       <span>Edit</span>
@@ -2031,8 +2031,8 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               </Card>
 
               {/* Card 4: Price Details Card (with Policy Agreement combined inside) */}
-              <Card className="shadow-xs border border-[#332B23] bg-[#1A1612] rounded-xl sm:rounded-2xl overflow-hidden">
-                <CardHeader className="py-3 px-4 sm:px-5 border-b border-[#332B23]/70 bg-[#161310]/60">
+              <Card className="shadow-xs border border-[#2a2a2a] bg-[#0f0f0f] rounded-xl sm:rounded-2xl overflow-hidden">
+                <CardHeader className="py-3 px-4 sm:px-5 border-b border-[#2a2a2a]/70 bg-[#161310]/60">
                   <span className="font-serif text-sm sm:text-base font-semibold text-[#E8C77B]">
                     Price Details ({totalItemCount} {totalItemCount === 1 ? "Item" : "Items"})
                   </span>
@@ -2074,14 +2074,14 @@ export function CheckoutView({ products }: CheckoutViewProps) {
 
                   <div className="flex items-baseline justify-between text-base sm:text-lg font-semibold pt-1">
                     <span className="font-serif text-[#E8C77B]">Order Total</span>
-                    <span className="font-mono text-xl sm:text-2xl font-bold text-[#C9A87C]">
+                    <span className="font-mono text-xl sm:text-2xl font-bold text-[#E2B85C]">
                       {quote ? formatInr(displayedTotalMinor) : "—"}
                     </span>
                   </div>
                 </CardContent>
 
                 {/* Combined Policy Agreement Area */}
-                <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-t border-[#332B23] bg-[#161310]/60">
+                <div className="px-4 py-3 sm:px-5 sm:py-3.5 border-t border-[#2a2a2a] bg-[#161310]/60">
                   <label className="flex items-start gap-2.5 cursor-pointer select-none">
                     <Checkbox
                       id="policy-consent-step2"
@@ -2097,7 +2097,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           e.preventDefault();
                           openPolicyDialog("shipping");
                         }}
-                        className="text-[#C9A87C] font-semibold underline underline-offset-2 hover:text-[#694208] cursor-pointer"
+                        className="text-[#E2B85C] font-semibold underline underline-offset-2 hover:text-[#E2B85C] cursor-pointer"
                       >
                         Shipping
                       </button>
@@ -2108,7 +2108,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           e.preventDefault();
                           openPolicyDialog("returns");
                         }}
-                        className="text-[#C9A87C] font-semibold underline underline-offset-2 hover:text-[#694208] cursor-pointer"
+                        className="text-[#E2B85C] font-semibold underline underline-offset-2 hover:text-[#E2B85C] cursor-pointer"
                       >
                         Return &amp; Exchange (Unboxing Video)
                       </button>
@@ -2119,7 +2119,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                           e.preventDefault();
                           openPolicyDialog("disclaimers");
                         }}
-                        className="text-[#C9A87C] font-semibold underline underline-offset-2 hover:text-[#694208] cursor-pointer"
+                        className="text-[#E2B85C] font-semibold underline underline-offset-2 hover:text-[#E2B85C] cursor-pointer"
                       >
                         Handloom Disclaimers
                       </button>
@@ -2138,7 +2138,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                     type="button"
                     variant="outline"
                     onClick={() => setCurrentStep(1)}
-                    className="w-full sm:w-auto h-12 px-5 text-xs font-medium border-[#332B23] text-[#E8C77B] hover:bg-muted rounded-full cursor-pointer"
+                    className="w-full sm:w-auto h-12 px-5 text-xs font-medium border-[#2a2a2a] text-[#E8C77B] hover:bg-muted rounded-full cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 mr-1" />
                     <span>Back to Address</span>
@@ -2148,7 +2148,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                   <Button
                     onClick={handleProceedToPayment}
                     disabled={isQuoting || isProcessingPayment || isPending || items.length === 0 || !shippingMethod}
-                    className="w-full sm:flex-1 h-12 px-8 text-sm sm:text-base font-semibold tracking-wide gap-2.5 rounded-full cursor-pointer bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] shadow-md disabled:opacity-60 disabled:cursor-not-allowed transition-all"
+                    className="w-full sm:flex-1 h-12 px-8 text-sm sm:text-base font-semibold tracking-wide gap-2.5 rounded-full cursor-pointer bg-[#E2B85C] hover:bg-[#f3d999] text-[#050505] shadow-md disabled:opacity-60 disabled:cursor-not-allowed transition-all"
                   >
                     {isProcessingPayment ? (
                       <>
@@ -2186,9 +2186,9 @@ export function CheckoutView({ products }: CheckoutViewProps) {
           <div className="relative w-full max-w-md sm:max-w-lg rounded-3xl bg-[#FFFDF9] border-2 border-[#C9A45C] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 flex flex-col">
             
             {/* Modal Header */}
-            <div className="px-5 py-3 sm:py-3.5 bg-gradient-to-r from-[#04201c] via-[#C9A87C] to-[#0A483F] text-white flex items-center justify-between shrink-0">
+            <div className="px-5 py-3 sm:py-3.5 bg-gradient-to-r from-[#04201c] via-[#E2B85C] to-[#0A483F] text-white flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#C9A87C]/20 border border-emerald-400/40 flex items-center justify-center text-[#E8C77B]">
+                <div className="w-8 h-8 rounded-full bg-[#E2B85C]/20 border border-emerald-400/40 flex items-center justify-center text-[#E8C77B]">
                   <MessageCircle className="w-4 h-4" />
                 </div>
                 <div>
@@ -2204,7 +2204,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               <button
                 type="button"
                 onClick={() => setWhatsappOrderModalOpen(false)}
-                className="w-7 h-7 rounded-full bg-[#1A1612]/10 hover:bg-[#1A1612]/20 text-white flex items-center justify-center transition-colors cursor-pointer text-sm"
+                className="w-7 h-7 rounded-full bg-[#0f0f0f]/10 hover:bg-[#0f0f0f]/20 text-white flex items-center justify-center transition-colors cursor-pointer text-sm"
                 aria-label="Close modal"
               >
                 ✕
@@ -2217,22 +2217,22 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               {/* Order Total Highlight */}
               <div className="px-4 py-2.5 rounded-xl bg-[#FAF6EE] border border-[#C9A45C]/50 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-[#C4A25E] uppercase tracking-wider block">
+                  <span className="text-[10px] sm:text-[11px] font-semibold text-[#E2B85C] uppercase tracking-wider block">
                     Total Amount Due
                   </span>
-                  <span className="text-xl sm:text-2xl font-mono font-bold text-[#C9A87C] leading-none">
+                  <span className="text-xl sm:text-2xl font-mono font-bold text-[#E2B85C] leading-none">
                     {whatsappOrderData.totalFormatted}
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10.5px] text-[#E8C77B] bg-[#C9A87C]/15 font-semibold px-2.5 py-0.5 rounded-full border border-[#C9A87C]/50 inline-block">
+                  <span className="text-[10.5px] text-[#E8C77B] bg-[#E2B85C]/15 font-semibold px-2.5 py-0.5 rounded-full border border-[#E2B85C]/50 inline-block">
                     Concierge Ready
                   </span>
                 </div>
               </div>
 
               {/* UPI Payment QR Code Section - Scaled to fit comfortably without scrolling */}
-              <div className="text-center p-3 rounded-2xl bg-[#1A1612] border border-[#332B23] shadow-xs">
+              <div className="text-center p-3 rounded-2xl bg-[#0f0f0f] border border-[#2a2a2a] shadow-xs">
                 <div className="relative inline-block p-2 rounded-xl bg-[#161310] border-2 border-dashed border-[#C9A45C]/60 shadow-inner">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -2240,7 +2240,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                     alt="Praha Luxe UPI Payment QR Code"
                     width={180}
                     height={195}
-                    className="w-40 sm:w-44 mx-auto rounded-lg object-contain bg-[#1A1612] shadow-xs"
+                    className="w-40 sm:w-44 mx-auto rounded-lg object-contain bg-[#0f0f0f] shadow-xs"
                     suppressHydrationWarning
                   />
                   <div className="mt-2 flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-mono text-[#E8C77B]">
@@ -2251,7 +2251,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                         navigator.clipboard.writeText("svijisaravanan@okhdfcbank");
                         toast.success("UPI ID copied to clipboard!");
                       }}
-                      className="text-[#C9A87C] hover:text-[#C9A45C] transition-colors cursor-pointer p-0.5"
+                      className="text-[#E2B85C] hover:text-[#C9A45C] transition-colors cursor-pointer p-0.5"
                       title="Copy UPI ID"
                       aria-label="Copy UPI ID"
                     >
@@ -2262,12 +2262,12 @@ export function CheckoutView({ products }: CheckoutViewProps) {
               </div>
 
               {/* Customer & Item Preview */}
-              <div className="px-3 py-2 rounded-xl bg-[#161310] border border-[#332B23] text-[11px] sm:text-xs space-y-1">
-                <div className="flex justify-between text-[#C4A25E]">
+              <div className="px-3 py-2 rounded-xl bg-[#161310] border border-[#2a2a2a] text-[11px] sm:text-xs space-y-1">
+                <div className="flex justify-between text-[#E2B85C]">
                   <span>Customer:</span>
                   <span className="font-semibold text-[#E8C77B]">{whatsappOrderData.customerSummary}</span>
                 </div>
-                <div className="border-t border-[#332B23]/60 pt-1 text-[#F2E8D5] text-[10.5px] sm:text-[11px] whitespace-pre-line line-clamp-2">
+                <div className="border-t border-[#2a2a2a]/60 pt-1 text-[#F2E8D5] text-[10.5px] sm:text-[11px] whitespace-pre-line line-clamp-2">
                   {whatsappOrderData.itemsSummary}
                 </div>
               </div>
@@ -2282,7 +2282,7 @@ export function CheckoutView({ products }: CheckoutViewProps) {
                     clearCart();
                     toast.success("Opening WhatsApp with your order summary!");
                   }}
-                  className="w-full h-11 rounded-full bg-[#C9A87C] hover:bg-[#f3d999] text-[#0F0D0B] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
+                  className="w-full h-11 rounded-full bg-[#E2B85C] hover:bg-[#f3d999] text-[#050505] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Send Order to WhatsApp Concierge</span>

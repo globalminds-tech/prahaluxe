@@ -107,12 +107,12 @@ export function OrderSuccessView() {
   return (
     <div className="container max-w-3xl mx-auto py-12 px-4 sm:px-6">
       <div className="text-center space-y-4 mb-8">
-        <div className="w-20 h-20 rounded-full bg-[#C9A87C]/15 text-[#C9A87C] flex items-center justify-center mx-auto ring-8 ring-emerald-500/5">
+        <div className="w-20 h-20 rounded-full bg-[#E2B85C]/15 text-[#E2B85C] flex items-center justify-center mx-auto ring-8 ring-emerald-500/5">
           <CheckCircle className="w-10 h-10" />
         </div>
         <Badge
           variant="secondary"
-          className="bg-[#C9A87C]/15 text-[#E8C77B] dark:text-[#E8C77B] font-mono text-xs px-3 py-1"
+          className="bg-[#E2B85C]/15 text-[#E8C77B] dark:text-[#E8C77B] font-mono text-xs px-3 py-1"
         >
           Payment Verified &amp; Confirmed
         </Badge>
@@ -172,7 +172,7 @@ export function OrderSuccessView() {
                           {line.offerLabel && (
                             <Badge
                               variant="secondary"
-                              className="text-[9px] bg-amber-500/10 text-amber-700 dark:text-amber-400 border-none px-1.5 py-0 inline-flex items-center"
+                              className="text-[9px] bg-amber-500/10 text-[#F7D174] dark:text-amber-400 border-none px-1.5 py-0 inline-flex items-center"
                             >
                               <span>{line.offerLabel}</span>
                             </Badge>
@@ -202,7 +202,7 @@ export function OrderSuccessView() {
                   </div>
 
                   {quote.discount.minor > 0 && (
-                    <div className="flex items-center justify-between text-[#C9A87C] dark:text-[#C9A87C] font-medium">
+                    <div className="flex items-center justify-between text-[#E2B85C] dark:text-[#E2B85C] font-medium">
                       <span className="flex items-center gap-1.5">
                         <Tag className="w-3.5 h-3.5" />
                         <span>Promotional Offer Applied</span>
@@ -294,7 +294,7 @@ export function OrderSuccessView() {
                   className: "gap-1.5 shrink-0 w-full sm:w-auto",
                 })}
               >
-                <MessageCircle className="w-4 h-4 text-[#C9A87C]" />
+                <MessageCircle className="w-4 h-4 text-[#E2B85C]" />
                 <span>WhatsApp Concierge</span>
               </a>
             </div>
@@ -306,8 +306,8 @@ export function OrderSuccessView() {
           <Card className="border-primary/20 bg-primary/5 shadow-xs">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2">
-                <div className="p-1 rounded-md bg-amber-500/10 text-amber-600">
-                  <MessageSquare className="w-4 h-4 text-amber-600" />
+                <div className="p-1 rounded-md bg-amber-500/10 text-[#F7D174]">
+                  <MessageSquare className="w-4 h-4 text-[#F7D174]" />
                 </div>
                 <div>
                   <CardTitle className="font-serif text-lg font-medium">

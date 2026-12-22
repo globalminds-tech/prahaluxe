@@ -63,12 +63,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// The opening curtain plays only when a visit starts on the home page. This runs
-// before first paint, so repeat loads never flash it.
-const introScript = `(function(){var d=document.documentElement,seen;
-try{seen=sessionStorage.getItem("praha_intro_seen");sessionStorage.setItem("praha_intro_seen","1")}catch(e){}
-function done(){d.setAttribute("data-intro-done","")}
-if(seen||location.pathname!=="/")done();else setTimeout(done,3600)})()`;
+// No opening animation: mark the intro as already done so the page shows straight away.
+const introScript = `document.documentElement.setAttribute("data-intro-done","")`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -53,7 +53,8 @@ export function CollectionsView({
 
   // State
   const [products, setProducts] = useState<StoreProductData[]>(initialProducts);
-  const [pagination, setPagination] = useState<PaginationData>(initialPagination);
+  const [pagination, setPagination] =
+    useState<PaginationData>(initialPagination);
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState(initialCategory || "all");
   const [sort, setSort] = useState(initialSort || "featured");
@@ -75,7 +76,7 @@ export function CollectionsView({
       targetQuery: string,
       targetCategory: string,
       targetSort: string,
-      shouldScroll = false
+      shouldScroll = false,
     ) => {
       setIsLoading(true);
       try {
@@ -83,8 +84,10 @@ export function CollectionsView({
         params.set("page", String(targetPage));
         params.set("limit", "25");
         if (targetQuery.trim()) params.set("q", targetQuery.trim());
-        if (targetCategory && targetCategory !== "all") params.set("category", targetCategory);
-        if (targetSort && targetSort !== "featured") params.set("sort", targetSort);
+        if (targetCategory && targetCategory !== "all")
+          params.set("category", targetCategory);
+        if (targetSort && targetSort !== "featured")
+          params.set("sort", targetSort);
 
         const res = await fetch(`/api/products?${params.toString()}`);
         if (!res.ok) throw new Error("Failed to load products");
@@ -98,15 +101,22 @@ export function CollectionsView({
         // Update URL query parameters without reloading
         const urlParams = new URLSearchParams();
         if (targetQuery.trim()) urlParams.set("q", targetQuery.trim());
-        if (targetCategory && targetCategory !== "all") urlParams.set("category", targetCategory);
-        if (targetSort && targetSort !== "featured") urlParams.set("sort", targetSort);
+        if (targetCategory && targetCategory !== "all")
+          urlParams.set("category", targetCategory);
+        if (targetSort && targetSort !== "featured")
+          urlParams.set("sort", targetSort);
         if (targetPage > 1) urlParams.set("page", String(targetPage));
 
-        const newUrl = urlParams.toString() ? `/collections?${urlParams.toString()}` : "/collections";
+        const newUrl = urlParams.toString()
+          ? `/collections?${urlParams.toString()}`
+          : "/collections";
         window.history.replaceState(null, "", newUrl);
 
         if (shouldScroll && resultsRef.current) {
-          const top = resultsRef.current.getBoundingClientRect().top + window.scrollY - 100;
+          const top =
+            resultsRef.current.getBoundingClientRect().top +
+            window.scrollY -
+            100;
           window.scrollTo({ top, behavior: "smooth" });
         }
       } catch (err) {
@@ -115,7 +125,7 @@ export function CollectionsView({
         setIsLoading(false);
       }
     },
-    []
+    [],
   );
 
   // Debounced search effect
@@ -133,7 +143,12 @@ export function CollectionsView({
   }, [query, category, sort, fetchProducts]);
 
   const handlePageChange = (newPage: number) => {
-    if (newPage < 1 || newPage > pagination.totalPages || newPage === pagination.page) return;
+    if (
+      newPage < 1 ||
+      newPage > pagination.totalPages ||
+      newPage === pagination.page
+    )
+      return;
     fetchProducts(newPage, query, category, sort, true);
   };
 
@@ -151,98 +166,186 @@ export function CollectionsView({
 
   return (
     <div className="space-y-6 sm:space-y-8" ref={resultsRef}>
-      {/* Header Banner */}
-      <div className="text-center space-y-2 max-w-2xl mx-auto pt-2 pb-1 sm:pb-3">
-        <GoldText>{category !== "all" ? category : "Curated Collections"}</GoldText>
-        <p className="text-xs sm:text-sm text-[#9E7D45] max-w-lg mx-auto">
-          Explore our complete showcase of sarees, kurtas, ethnic wear, kids&apos; collections, accessories, and bespoke gifts.
-        </p>
+      {/* Header banner: gold floral corners, title, then the filters */}
+      <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-black pt-5 pb-8 sm:pt-7 sm:pb-10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/collections/corner-left.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 hidden h-[190px] w-auto mix-blend-lighten sm:block lg:h-[230px]"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/collections/corner-right.webp"
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-0 right-0 hidden h-[200px] w-auto mix-blend-lighten sm:block lg:h-[260px]"
+        />
+
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="relative mx-auto max-w-[620px] text-center">
+            <div className="relative px-6 pb-4 pt-4 sm:pt-6">
+              <GoldText className="[&_h2]:!text-5xl sm:[&_h2]:!text-6xl">
+                {category !== "all" ? category : "Curated Collections"}
+              </GoldText>
+              <div className="mt-2 flex items-center justify-center gap-2">
+                <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#F7D174]/80" />
+                <svg
+                  viewBox="0 0 32 20"
+                  className="h-5 w-8 text-[#F7D174] shrink-0"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.1"
+                  aria-hidden="true"
+                >
+                  <path d="M16 2c2.4 3 3.4 6 0 10-3.4-4-2.4-7 0-10Z" />
+                  <path d="M16 12C12 11 9 8 8 5c3 .4 6 3 8 7Zm0 0c4-1 7-4 8-7-3 .4-6 3-8 7Z" />
+                  <path d="M16 14c-4 .4-8-1-11-4 4-.8 8 .4 11 4Zm0 0c4 .4 8-1 11-4-4-.8-8 .4-11 4Z" />
+                </svg>
+                <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#F7D174]/80" />
+              </div>
+            </div>
+          </div>
+          {category === "all" && (
+            <p className="mx-auto mt-3 max-w-lg text-center text-xs text-[#F5E9CC] sm:text-sm">
+              Explore our complete showcase of sarees, kurtas, ethnic wear,
+              kids&apos; collections, accessories, and bespoke gifts.
+            </p>
+          )}
+
+          {/* Sleek Filter & Search Toolbar (Search, Category, and Sort with shadcn Select) */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-4xl mx-auto w-full">
+            {/* 1. Live Search Input */}
+            <div className="relative w-full sm:flex-1">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#F7D174]" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search sarees, kurtas, accessories, SKU..."
+                className="w-full h-10 pl-9 pr-8 rounded-full border border-[#F7D174]/80 bg-black/40 text-xs text-[#F5E9CC] placeholder:text-[#F5E9CC]/80 focus:outline-none focus:ring-1 focus:ring-[#B5945B] focus:border-[#B5945B] transition-all shadow-2xs"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9E7D45] hover:text-[#1C1712] p-0.5 cursor-pointer"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
+
+            {/* 2. Controls Group: Category & Sort shadcn Selects */}
+            <div className="flex items-center gap-2.5 w-full sm:w-auto">
+              {/* Category Select */}
+              <div className="flex-1 sm:w-52">
+                <Select
+                  value={category}
+                  onValueChange={(val) => setCategory(val ?? "all")}
+                >
+                  <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#F7D174]/80 bg-black/40 text-xs text-[#F5E9CC] shadow-2xs focus:ring-[#F7D174]">
+                    <SelectValue placeholder="All Categories" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#0b0804] border-[#F7D174]/50 text-[#F5E9CC] rounded-2xl shadow-lg">
+                    <SelectItem
+                      value="all"
+                      className="text-xs cursor-pointer focus:bg-[#EFE9DC]"
+                    >
+                      All Categories
+                    </SelectItem>
+                    {availableCategories.map((c) => (
+                      <SelectItem
+                        key={c}
+                        value={c}
+                        className="text-xs cursor-pointer focus:bg-[#EFE9DC]"
+                      >
+                        {c}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Sort Select */}
+              <div className="flex-1 sm:w-48">
+                <Select
+                  value={sort}
+                  onValueChange={(val) => setSort(val ?? "featured")}
+                >
+                  <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#F7D174]/80 bg-black/40 text-xs text-[#F5E9CC] shadow-2xs focus:ring-[#F7D174]">
+                    <SelectValue placeholder="Sort: Featured" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#0b0804] border-[#F7D174]/50 text-[#F5E9CC] rounded-2xl shadow-lg">
+                    <SelectItem
+                      value="featured"
+                      className="text-xs cursor-pointer focus:bg-[#EFE9DC]"
+                    >
+                      Featured First
+                    </SelectItem>
+                    <SelectItem
+                      value="price-asc"
+                      className="text-xs cursor-pointer focus:bg-[#EFE9DC]"
+                    >
+                      Price: Low to High
+                    </SelectItem>
+                    <SelectItem
+                      value="price-desc"
+                      className="text-xs cursor-pointer focus:bg-[#EFE9DC]"
+                    >
+                      Price: High to Low
+                    </SelectItem>
+                    <SelectItem
+                      value="name-asc"
+                      className="text-xs cursor-pointer focus:bg-[#EFE9DC]"
+                    >
+                      Name: A to Z
+                    </SelectItem>
+                    <SelectItem
+                      value="newest"
+                      className="text-xs cursor-pointer focus:bg-[#EFE9DC]"
+                    >
+                      Newest First
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+
+              {/* Reset button if active filters */}
+              {activeFiltersCount > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={handleResetFilters}
+                  className="h-10 px-3 text-xs text-[#F5E9CC] hover:text-[#F7D174] hover:bg-[#F7D174]/10 rounded-full shrink-0 cursor-pointer"
+                  title="Reset filters"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Reset</span>
+                </Button>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Sleek Filter & Search Toolbar (Search, Category, and Sort with shadcn Select) */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-4xl mx-auto w-full">
-        {/* 1. Live Search Input */}
-        <div className="relative w-full sm:flex-1">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#9E7D45]" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search sarees, kurtas, accessories, SKU..."
-            className="w-full h-10 pl-9 pr-8 rounded-full border border-[#D8CEBE] bg-[#FFFDF8] text-xs text-[#1C1712] placeholder:text-[#9E7D45]/75 focus:outline-none focus:ring-1 focus:ring-[#B5945B] focus:border-[#B5945B] transition-all shadow-2xs"
-          />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#9E7D45] hover:text-[#1C1712] p-0.5 cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
-
-        {/* 2. Controls Group: Category & Sort shadcn Selects */}
-        <div className="flex items-center gap-2.5 w-full sm:w-auto">
-          {/* Category Select */}
-          <div className="flex-1 sm:w-52">
-            <Select value={category} onValueChange={(val) => setCategory(val ?? "all")}>
-              <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#D8CEBE] bg-[#FFFDF8] text-xs text-[#1C1712] shadow-2xs focus:ring-[#B5945B]">
-                <SelectValue placeholder="All Categories" />
-              </SelectTrigger>
-              <SelectContent className="bg-[#FFFDF8] border-[#D8CEBE] text-[#1C1712] rounded-2xl shadow-lg">
-                <SelectItem value="all" className="text-xs cursor-pointer focus:bg-[#EFE9DC]">
-                  All Categories
-                </SelectItem>
-                {availableCategories.map((c) => (
-                  <SelectItem key={c} value={c} className="text-xs cursor-pointer focus:bg-[#EFE9DC]">
-                    {c}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Sort Select */}
-          <div className="flex-1 sm:w-48">
-            <Select value={sort} onValueChange={(val) => setSort(val ?? "featured")}>
-              <SelectTrigger className="w-full h-10 px-3.5 rounded-full border border-[#D8CEBE] bg-[#FFFDF8] text-xs text-[#1C1712] shadow-2xs focus:ring-[#B5945B]">
-                <SelectValue placeholder="Sort: Featured" />
-              </SelectTrigger>
-              <SelectContent className="bg-[#FFFDF8] border-[#D8CEBE] text-[#1C1712] rounded-2xl shadow-lg">
-                <SelectItem value="featured" className="text-xs cursor-pointer focus:bg-[#EFE9DC]">
-                  Featured First
-                </SelectItem>
-                <SelectItem value="price-asc" className="text-xs cursor-pointer focus:bg-[#EFE9DC]">
-                  Price: Low to High
-                </SelectItem>
-                <SelectItem value="price-desc" className="text-xs cursor-pointer focus:bg-[#EFE9DC]">
-                  Price: High to Low
-                </SelectItem>
-                <SelectItem value="name-asc" className="text-xs cursor-pointer focus:bg-[#EFE9DC]">
-                  Name: A to Z
-                </SelectItem>
-                <SelectItem value="newest" className="text-xs cursor-pointer focus:bg-[#EFE9DC]">
-                  Newest First
-                </SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          {/* Reset button if active filters */}
-          {activeFiltersCount > 0 && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={handleResetFilters}
-              className="h-10 px-3 text-xs text-[#9E7D45] hover:text-[#1C1712] hover:bg-[#EFE9DC] rounded-full shrink-0 cursor-pointer"
-              title="Reset filters"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Reset</span>
-            </Button>
-          )}
-        </div>
+      {/* Gold lotus divider above the results */}
+      <div className="flex items-center gap-3" aria-hidden="true">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#F7D174]/70" />
+        <svg
+          viewBox="0 0 32 20"
+          className="h-5 w-8 text-[#F7D174] shrink-0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          aria-hidden="true"
+        >
+          <path d="M16 2c2.4 3 3.4 6 0 10-3.4-4-2.4-7 0-10Z" />
+          <path d="M16 12C12 11 9 8 8 5c3 .4 6 3 8 7Zm0 0c4-1 7-4 8-7-3 .4-6 3-8 7Z" />
+          <path d="M16 14c-4 .4-8-1-11-4 4-.8 8 .4 11 4Zm0 0c4 .4 8-1 11-4-4-.8-8 .4-11 4Z" />
+        </svg>
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#F7D174]/70" />
       </div>
 
       {/* Results Header and Total Count */}
@@ -250,13 +353,19 @@ export function CollectionsView({
         <div>
           Showing{" "}
           <span className="font-semibold text-[#1C1712]">
-            {pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1}
+            {pagination.total === 0
+              ? 0
+              : (pagination.page - 1) * pagination.limit + 1}
           </span>{" "}
           –{" "}
           <span className="font-semibold text-[#1C1712]">
             {Math.min(pagination.page * pagination.limit, pagination.total)}
           </span>{" "}
-          of <span className="font-semibold text-[#1C1712]">{pagination.total}</span> pieces
+          of{" "}
+          <span className="font-semibold text-[#1C1712]">
+            {pagination.total}
+          </span>{" "}
+          pieces
           {isLoading && (
             <span className="inline-flex items-center gap-1 ml-2 text-[#9E7D45]">
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -265,7 +374,7 @@ export function CollectionsView({
           )}
         </div>
 
-        <div className="text-[11px] text-[#C4A25E]">
+        <div className="text-[11px] text-[#E2B85C]">
           Page {pagination.page} of {pagination.totalPages}
         </div>
       </div>
@@ -295,7 +404,8 @@ export function CollectionsView({
               No matching pieces found
             </h3>
             <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed">
-              We couldn&apos;t find any sarees matching your selected filters. Try clearing your search or switching categories.
+              We couldn&apos;t find any sarees matching your selected filters.
+              Try clearing your search or switching categories.
             </p>
           </div>
           <div className="pt-2">
@@ -333,7 +443,10 @@ export function CollectionsView({
 
             {/* Page number buttons */}
             <div className="flex items-center gap-1 px-1">
-              {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map((p) => {
+              {Array.from(
+                { length: pagination.totalPages },
+                (_, i) => i + 1,
+              ).map((p) => {
                 const isActive = p === pagination.page;
                 return (
                   <button

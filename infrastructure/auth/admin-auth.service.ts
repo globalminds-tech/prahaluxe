@@ -35,7 +35,7 @@ export class AdminAuthService {
     const cleanEmail = email.trim().toLowerCase();
 
     // 1. Primary Admin (Super Admin - full access including Zoho Books)
-    const adminEmail = (config.ADMIN_EMAIL || "admin@nivi.in").toLowerCase();
+    const adminEmail = (config.ADMIN_EMAIL || "admin@prahaluxe.com").toLowerCase();
     if (cleanEmail === adminEmail) {
       const adminHash = config.ADMIN_PASSWORD_HASH;
       const adminPlain = config.ADMIN_PASSWORD;

@@ -78,7 +78,8 @@ export class R2ImageStorage implements ImageStorage {
   ): Promise<PresignedUpload> {
     const { client, bucketName, bucketUrl } = this.getClient();
     const ext = contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg";
-    const key = `categories/${slug}.${ext}`;
+    // A new file name per upload, so browsers, the CDN and the image cache never serve the previous photo
+    const key = `categories/${slug}-${Date.now().toString(36)}.${ext}`;
 
     const command = new PutObjectCommand({
       Bucket: bucketName,
@@ -106,7 +107,8 @@ export class R2ImageStorage implements ImageStorage {
   ): Promise<string> {
     const { client, bucketName, bucketUrl } = this.getClient();
     const ext = contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg";
-    const key = `categories/${slug}.${ext}`;
+    // A new file name per upload, so browsers, the CDN and the image cache never serve the previous photo
+    const key = `categories/${slug}-${Date.now().toString(36)}.${ext}`;
 
     await client.send(
       new PutObjectCommand({
@@ -184,6 +186,24 @@ export class R2ImageStorage implements ImageStorage {
     );
 
     return `${bucketUrl.replace(/\/+$/, "")}/${key}`;
+  }
+
+  /** Presigned PUT for a banner video, so the large file goes from the browser straight to R2. */
+  async createBannerVideoUploadUrl(
+    contentType: "video/mp4" | "video/webm",
+    expiresInSeconds = 900,
+  ): Promise<PresignedUpload> {
+    const { client, bucketName, bucketUrl } = this.getClient();
+    const ext = contentType === "video/webm" ? "webm" : "mp4";
+    const key = `banners/hero_video_${Date.now().toString(36)}.${ext}`;
+
+    const uploadUrl = await getSignedUrl(
+      client,
+      new PutObjectCommand({ Bucket: bucketName, Key: key, ContentType: contentType }),
+      { expiresIn: expiresInSeconds },
+    );
+
+    return { uploadUrl, publicUrl: `${bucketUrl.replace(/\/+$/, "")}/${key}`, key };
   }
 
   async deleteImage(key: string): Promise<void> {

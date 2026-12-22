@@ -172,12 +172,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8 space-y-10">
         {/* Breadcrumb Navigation */}
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#C4A25E] flex-wrap">
-          <Link href="/" className="hover:text-[#C9A87C] transition-colors">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#E2B85C] flex-wrap">
+          <Link href="/" className="hover:text-[#E2B85C] transition-colors">
             Home
           </Link>
           <span>/</span>
-          <Link href="/collections" className="hover:text-[#C9A87C] transition-colors">
+          <Link href="/collections" className="hover:text-[#E2B85C] transition-colors">
             Collections
           </Link>
           <span>/</span>
@@ -198,12 +198,12 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             {/* Header: SKU, Badges & Title */}
             <div className="space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-[11px] text-[#C4A25E] tracking-wider uppercase bg-[#332B23]/35 px-2 py-0.5 rounded-sm">
+                <span className="font-mono text-[11px] text-[#E2B85C] tracking-wider uppercase bg-[#332B23]/35 px-2 py-0.5 rounded-sm">
                   SKU: {product.sku}
                 </span>
 
                 {product.offer?.active && (
-                  <Badge className="bg-[#C9A87C] text-[#FAF7F0] font-medium text-[11px] gap-1 border-0">
+                  <Badge className="bg-[#E2B85C] text-[#FAF7F0] font-medium text-[11px] gap-1 border-0">
                     <span>
                       {product.offer.label ||
                         `${product.offer.type === "percent" ? product.offer.percent : Money.toMajor(product.offer.amount)}% OFF`}
@@ -246,7 +246,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 }
                 size="lg"
               />
-              <p className="text-[11.5px] text-[#C4A25E] mt-1">
+              <p className="text-[11.5px] text-[#E2B85C] mt-1">
                 Inclusive of all taxes.
               </p>
             </div>
@@ -255,7 +255,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <div className="flex items-center gap-2 text-xs">
               <span
                 className={`h-2.5 w-2.5 rounded-full ${product.stock > 5
-                    ? "bg-[#C9A87C]"
+                    ? "bg-[#E2B85C]"
                     : product.stock > 0
                       ? "bg-amber-500"
                       : "bg-red-500"
@@ -279,8 +279,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Genuine Description from Zoho Books */}
             {product.description && (
-              <div className="pt-4 border-t border-[#332B23]/70 space-y-2">
-                <h3 className="text-xs font-cinzel font-bold text-[#C9A87C] uppercase tracking-[0.16em]">
+              <div className="pt-4 border-t border-[#2a2a2a]/70 space-y-2">
+                <h3 className="text-xs font-cinzel font-bold text-[#E2B85C] uppercase tracking-[0.16em]">
                   Description
                 </h3>
                 <p className="font-serif text-sm sm:text-base text-[#E8DFD3] font-medium leading-relaxed whitespace-pre-line">
@@ -291,17 +291,17 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
             {/* Real Product Specifications Grid (Only Non-Empty Attributes) */}
             {specItems.length > 0 && (
-              <div className="pt-4 border-t border-[#332B23]/70 space-y-3">
-                <h3 className="text-xs font-cinzel font-bold text-[#C9A87C] uppercase tracking-[0.16em]">
+              <div className="pt-4 border-t border-[#2a2a2a]/70 space-y-3">
+                <h3 className="text-xs font-cinzel font-bold text-[#E2B85C] uppercase tracking-[0.16em]">
                   Product Specifications
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                   {specItems.map((spec) => (
                     <div
                       key={spec.label}
-                      className="p-2.5 rounded-xl bg-[#161310] border border-[#332B23]"
+                      className="p-2.5 rounded-xl bg-[#161310] border border-[#2a2a2a]"
                     >
-                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#C4A25E] block">
+                      <span className="text-[10px] font-sans uppercase tracking-wider text-[#E2B85C] block">
                         {spec.label}
                       </span>
                       <div className="text-xs font-semibold text-[#E8C77B] mt-0.5">
@@ -310,7 +310,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                             {spec.value.map((v) => (
                               <span
                                 key={v}
-                                className="inline-block text-[10px] bg-[#C9A87C]/15 text-[#E8C77B] px-1.5 py-0.5 rounded font-sans font-medium"
+                                className="inline-block text-[10px] bg-[#E2B85C]/15 text-[#E8C77B] px-1.5 py-0.5 rounded font-sans font-medium"
                               >
                                 {v}
                               </span>
@@ -340,7 +340,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
         {/* Related Sarees from Active Collection */}
         {relatedProducts.length > 0 && (
-          <div className="pt-6 border-t border-[#332B23]/70">
+          <div className="pt-6 border-t border-[#2a2a2a]/70">
             <FeaturedCarousel
               products={relatedProducts}
               title="You May Also Cherish"

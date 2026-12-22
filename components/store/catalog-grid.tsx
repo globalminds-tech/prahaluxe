@@ -143,7 +143,7 @@ export function CatalogGrid({
               placeholder="Search sarees by name or tag..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-8.5 pr-7 h-9 text-xs bg-[#1A1612] rounded-full border-neutral-200"
+              className="pl-8.5 pr-7 h-9 text-xs bg-[#0f0f0f] rounded-full border-neutral-200"
             />
             {searchQuery && (
               <button
@@ -158,7 +158,7 @@ export function CatalogGrid({
 
           {/* Sort Selector */}
           <Select value={sortBy} onValueChange={(val) => setSortBy(val as SortOption)}>
-            <SelectTrigger className="w-[140px] sm:w-[160px] h-9 text-xs bg-[#1A1612] rounded-full border-neutral-200 gap-1">
+            <SelectTrigger className="w-[140px] sm:w-[160px] h-9 text-xs bg-[#0f0f0f] rounded-full border-neutral-200 gap-1">
               <ArrowUpDown className="h-3 w-3 text-neutral-400" />
               <SelectValue placeholder="Sort by" />
             </SelectTrigger>
@@ -202,7 +202,7 @@ export function CatalogGrid({
                   onClick={() => setSelectedCategory("all")}
                   className={`px-3 py-1.5 rounded-full font-medium transition-all whitespace-nowrap shrink-0 ${
                     selectedCategory === "all"
-                      ? "bg-gradient-to-r from-primary via-[#B8976F] to-primary text-white shadow-xs"
+                      ? "bg-gradient-to-r from-primary via-[#D9B25A] to-primary text-white shadow-xs"
                       : "bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
@@ -215,7 +215,7 @@ export function CatalogGrid({
                     onClick={() => setSelectedCategory(cat.name)}
                     className={`px-3 py-1.5 rounded-full font-medium transition-all whitespace-nowrap shrink-0 ${
                       selectedCategory.toLowerCase() === cat.name.toLowerCase()
-                        ? "bg-gradient-to-r from-primary via-[#B8976F] to-primary text-white shadow-xs"
+                        ? "bg-gradient-to-r from-primary via-[#D9B25A] to-primary text-white shadow-xs"
                         : "bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted"
                     }`}
                   >
@@ -247,7 +247,7 @@ export function CatalogGrid({
                 onClick={() => setSelectedTag("offers")}
                 className={`px-3 py-1 rounded-full font-medium transition-all inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
                   selectedTag === "offers"
-                    ? "bg-gradient-to-r from-primary via-[#B8976F] to-primary text-white shadow-xs"
+                    ? "bg-gradient-to-r from-primary via-[#D9B25A] to-primary text-white shadow-xs"
                     : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
                 }`}
               >

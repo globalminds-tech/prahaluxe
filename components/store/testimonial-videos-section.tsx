@@ -1,7 +1,7 @@
 "use client";
 
 import type { TestimonialVideo } from "@/core/domain/entities/testimonial";
-import { GoldText } from "./gold-text";
+import { RoyalTitle } from "./royal/ornaments";
 
 interface TestimonialVideosSectionProps {
   testimonials: TestimonialVideo[];
@@ -13,13 +13,11 @@ export function TestimonialVideosSection({
   if (!testimonials || testimonials.length === 0) return null;
 
   return (
-    <section className="w-full py-8 sm:py-10 bg-[#EFE9DC]/45 border-t border-[#D8CEBE]/70">
+    <section className="royal-clients w-full py-10 sm:py-14">
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 md:px-10">
         <div className="text-center mb-6 sm:mb-8 space-y-1">
-          <GoldText className="!text-2xl sm:!text-3xl md:!text-4xl">
-            Client Stories
-          </GoldText>
-          <p className="text-xs sm:text-sm text-[#9E7D45]">
+          <RoyalTitle>Client Stories</RoyalTitle>
+          <p className="royal-sub">
             Real moments shared by our Praha Luxe patrons
           </p>
         </div>
@@ -30,7 +28,7 @@ export function TestimonialVideosSection({
               key={item.id}
               className="rounded-2xl overflow-hidden bg-[#FFFDF8] border border-[#D8CEBE] shadow-[0_8px_24px_rgba(28,23,18,0.06)] flex flex-col"
             >
-              <div className="relative aspect-[4/5] w-full bg-[#1C1712] overflow-hidden">
+              <div className="relative aspect-[4/5] w-full bg-[#111111] overflow-hidden">
                 <video
                   src={item.videoUrl}
                   controls

@@ -98,7 +98,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
         <Header products={storeProducts} />
         <main className="flex-1 py-16 px-4">
           <div className="container max-w-md mx-auto text-center space-y-4">
-            <div className="w-16 h-16 rounded-full bg-[#C9A87C]/15 text-[#C9A87C] flex items-center justify-center mx-auto mb-2">
+            <div className="w-16 h-16 rounded-full bg-[#E2B85C]/15 text-[#E2B85C] flex items-center justify-center mx-auto mb-2">
               <CheckCircle className="w-8 h-8" />
             </div>
             <h1 className="font-serif text-2xl font-semibold">Review Already Submitted</h1>

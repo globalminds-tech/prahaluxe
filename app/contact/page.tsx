@@ -1,3 +1,4 @@
+import { VideoBackdrop } from "@/components/store/video-backdrop";
 import { connection } from "next/server";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "@/components/store/header";
@@ -25,10 +26,11 @@ export default async function ContactPage() {
   const categories = await categoryRepo.list().catch(() => []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6EE] text-[#1C1712] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
+    <div data-neutral="" className="min-h-screen flex flex-col isolate bg-black text-[#1C1712] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
+      <VideoBackdrop />
       <Header categories={categories} />
 
-      <main className="flex-1 flex items-center bg-[#FAF6EE] border-b border-[#D8CEBE]">
+      <main className="flex-1 flex items-center border-b border-[#D8CEBE]">
         <section className="w-full py-5 sm:py-7 lg:py-8">
           <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-12 space-y-6 lg:space-y-7">
             {/* Compact Header Title */}
@@ -59,7 +61,8 @@ export default async function ContactPage() {
                       Visit Our Store
                     </h2>
                     <p className="text-xs text-[#6D5B45] leading-relaxed mt-0.5">
-                      Praha Luxe General Trading LLC, Shop No 3, Al Zarouni Building 01, Al Warqa 1, Dubai, U.A.E
+                      Praha Luxe General Trading LLC, Shop No 3, Al Zarouni
+                      Building 01, Al Warqa 1, Dubai, U.A.E
                     </p>
                   </div>
                 </div>
@@ -122,7 +125,8 @@ export default async function ContactPage() {
                     Get in Touch
                   </h2>
                   <p className="text-xs sm:text-sm text-[#6D5B45] mt-1 leading-relaxed">
-                    Have a question, need styling advice or want to know more about our collections? Send us a message.
+                    Have a question, need styling advice or want to know more
+                    about our collections? Send us a message.
                   </p>
                 </div>
 

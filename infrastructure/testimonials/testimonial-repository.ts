@@ -1,12 +1,42 @@
 import "server-only";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { GetObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
 import type { TestimonialVideo } from "@/core/domain/entities/testimonial";
 
 const TESTIMONIALS_FILE = path.join(process.cwd(), "data", "testimonials.json");
 
+/** Hosting platforms keep the project files read-only, so the list also lives in R2 where admin changes persist. */
+const R2_KEY = "settings/testimonials.json";
+
+function r2Client(): { client: S3Client; bucketName: string } | null {
+  const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET_NAME } = process.env;
+  if (!R2_ACCOUNT_ID || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY || !R2_BUCKET_NAME) return null;
+  const client = new S3Client({
+    region: "auto",
+    endpoint: `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+    credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
+  });
+  return { client, bucketName: R2_BUCKET_NAME };
+}
+
 export class TestimonialRepository {
   private async readAll(): Promise<TestimonialVideo[]> {
+    const r2 = r2Client();
+    if (r2) {
+      try {
+        const res = await r2.client.send(new GetObjectCommand({ Bucket: r2.bucketName, Key: R2_KEY }));
+        const text = await res.Body?.transformToString();
+        if (text) {
+          const parsed = JSON.parse(text);
+          return Array.isArray(parsed) ? parsed : [];
+        }
+      } catch (err: unknown) {
+        if ((err as { name?: string })?.name !== "NoSuchKey") {
+          console.warn("[TestimonialRepository] R2 read failed, using project file:", err);
+        }
+      }
+    }
     try {
       const content = await fs.readFile(TESTIMONIALS_FILE, "utf-8");
       const parsed = JSON.parse(content);
@@ -17,8 +47,19 @@ export class TestimonialRepository {
   }
 
   private async writeAll(items: TestimonialVideo[]): Promise<void> {
-    await fs.mkdir(path.dirname(TESTIMONIALS_FILE), { recursive: true });
-    await fs.writeFile(TESTIMONIALS_FILE, JSON.stringify(items, null, 2), "utf-8");
+    const json = JSON.stringify(items, null, 2);
+    const r2 = r2Client();
+    if (r2) {
+      await r2.client.send(
+        new PutObjectCommand({ Bucket: r2.bucketName, Key: R2_KEY, Body: json, ContentType: "application/json" }),
+      );
+    }
+    try {
+      await fs.mkdir(path.dirname(TESTIMONIALS_FILE), { recursive: true });
+      await fs.writeFile(TESTIMONIALS_FILE, json, "utf-8");
+    } catch {
+      // read-only file system on the hosting platform: R2 above is the stored copy
+    }
   }
 
   async list(): Promise<TestimonialVideo[]> {

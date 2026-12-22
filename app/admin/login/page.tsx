@@ -16,10 +16,11 @@ export default async function AdminLoginPage() {
   await connection();
   return (
     <main
+      data-admin-header=""
       className="min-h-screen flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden"
       style={{
         background:
-          "radial-gradient(circle at 50% 25%, rgba(255, 252, 245, 0.85) 0%, rgba(244, 238, 227, 0.95) 45%, #E4DDCD 100%)",
+          "radial-gradient(circle at 50% 20%, rgba(247, 209, 116, 0.12) 0%, #000 60%)",
       }}
     >
       {/* Decorative ambient background motifs */}
@@ -27,9 +28,9 @@ export default async function AdminLoginPage() {
         className="absolute inset-0 pointer-events-none opacity-25"
         style={{
           backgroundImage:
-            "radial-gradient(#C9A45C 0.75px, transparent 0.75px), radial-gradient(#1C1712 0.75px, #E4DDCD 0.75px)",
+            "radial-gradient(#C9A45C 0.75px, transparent 0.75px)",
           backgroundSize: "36px 36px",
-          backgroundPosition: "0 0, 18px 18px",
+          backgroundPosition: "0 0",
         }}
       />
 
@@ -37,7 +38,7 @@ export default async function AdminLoginPage() {
       <div className="w-full max-w-md flex items-center justify-between mb-6 relative z-10">
         <ReturnToStoreLink />
 
-        <div className="flex items-center gap-1.5 text-xs text-[#30251F]/80 font-mono bg-[#1C1712]/8 px-3 py-1.5 rounded-full border border-[#1C1712]/20 shadow-2xs">
+        <div className="flex items-center gap-1.5 text-xs text-[#30251F]/80 font-mono bg-[#111111]/8 px-3 py-1.5 rounded-full border border-[#1C1712]/20 shadow-2xs">
           <Shield className="h-3.5 w-3.5 text-[#1C1712]" />
           <span className="font-medium">Super Admin Portal</span>
         </div>

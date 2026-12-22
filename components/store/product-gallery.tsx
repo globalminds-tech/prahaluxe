@@ -34,7 +34,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   return (
     <div className="w-full max-w-[460px] mx-auto space-y-3">
       {/* Main Image Container */}
-      <div className="relative w-full rounded-2xl border border-[#332B23]/80 overflow-hidden bg-[#FAF7F0] shadow-sm aspect-[4/5] max-h-[500px] flex items-center justify-center group">
+      <div className="relative w-full rounded-2xl border border-[#2a2a2a]/80 overflow-hidden bg-[#FAF7F0] shadow-sm aspect-[4/5] max-h-[500px] flex items-center justify-center group">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={activeImage}
@@ -57,7 +57,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           <button
             type="button"
             onClick={() => scrollThumbs("left")}
-            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full bg-[#1A1612]/80 border border-[#332B23]/60 shadow-sm hover:bg-[#1A1612] hover:border-[#C9A45C]/60 transition-colors cursor-pointer"
+            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full bg-[#0f0f0f]/80 border border-[#2a2a2a]/60 shadow-sm hover:bg-[#0f0f0f] hover:border-[#C9A45C]/60 transition-colors cursor-pointer"
             aria-label="Scroll thumbnails left"
           >
             <ChevronLeft className="w-4 h-4 text-neutral-600" />
@@ -77,7 +77,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                 className={`relative h-15 w-15 sm:h-16 sm:w-16 rounded-xl border overflow-hidden shrink-0 transition-all duration-200 cursor-pointer ${
                   selectedIdx === idx
                     ? "border-[#C9A45C] ring-2 ring-[#C9A45C]/40 shadow-xs scale-105"
-                    : "border-[#332B23]/70 opacity-65 hover:opacity-100 hover:border-[#C9A45C]/60"
+                    : "border-[#2a2a2a]/70 opacity-65 hover:opacity-100 hover:border-[#C9A45C]/60"
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -94,7 +94,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
           <button
             type="button"
             onClick={() => scrollThumbs("right")}
-            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full bg-[#1A1612]/80 border border-[#332B23]/60 shadow-sm hover:bg-[#1A1612] hover:border-[#C9A45C]/60 transition-colors cursor-pointer"
+            className="shrink-0 w-7 h-7 flex items-center justify-center rounded-full bg-[#0f0f0f]/80 border border-[#2a2a2a]/60 shadow-sm hover:bg-[#0f0f0f] hover:border-[#C9A45C]/60 transition-colors cursor-pointer"
             aria-label="Scroll thumbnails right"
           >
             <ChevronRight className="w-4 h-4 text-neutral-600" />

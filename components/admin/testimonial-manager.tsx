@@ -162,7 +162,7 @@ export function TestimonialManager({ initialTestimonials }: TestimonialManagerPr
             </h1>
             <Badge
               variant="outline"
-              className="font-mono text-xs text-[#1C1712] bg-[#1C1712]/10 border-[#1C1712]/25"
+              className="font-mono text-xs text-[#1C1712] bg-[#111111]/10 border-[#1C1712]/25"
             >
               {testimonials.length} Total
             </Badge>
@@ -174,7 +174,7 @@ export function TestimonialManager({ initialTestimonials }: TestimonialManagerPr
 
         <Button
           onClick={openCreateDialog}
-          className="gap-2 shadow-xs bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] rounded-xl font-semibold cursor-pointer"
+          className="gap-2 shadow-xs bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] rounded-xl font-semibold cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           <span>Upload Testimonial Video</span>
@@ -193,7 +193,7 @@ export function TestimonialManager({ initialTestimonials }: TestimonialManagerPr
           </p>
           <Button
             onClick={openCreateDialog}
-            className="mt-4 gap-2 text-xs bg-[#1C1712] hover:bg-[#3A2F24] text-[#FFFCF5] rounded-xl font-semibold"
+            className="mt-4 gap-2 text-xs bg-[#E2B85C] hover:bg-[#F7D174] text-[#111111] rounded-xl font-semibold"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Upload First Video</span>
@@ -243,7 +243,7 @@ export function TestimonialManager({ initialTestimonials }: TestimonialManagerPr
                   size="sm"
                   onClick={() => handleToggle(item)}
                   disabled={isPending}
-                  className="gap-1.5 text-[11px] h-7 px-2.5 border-[#D5CCBB] text-[#1C1712] hover:bg-[#1C1712]/8 rounded-lg cursor-pointer"
+                  className="gap-1.5 text-[11px] h-7 px-2.5 border-[#D5CCBB] text-[#1C1712] hover:bg-[#111111]/8 rounded-lg cursor-pointer"
                 >
                   {item.active ? (
                     <>

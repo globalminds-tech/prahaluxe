@@ -97,7 +97,7 @@ export function AboutInteractive() {
   };
 
   return (
-    <main className="flex-1 relative overflow-hidden pt-4 sm:pt-5 pb-6 sm:pb-8 bg-[#FAF6EE]">
+    <main className="flex-1 relative overflow-hidden pt-4 sm:pt-5 pb-6 sm:pb-8">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[640px] bg-gradient-to-b from-[#C6A778]/12 via-[#B5945B]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-6xl relative z-10 space-y-5">
@@ -118,7 +118,7 @@ export function AboutInteractive() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
         {/* 2. INTERACTIVE STORY & FOUNDERS SWITCHER */}
-        <section className="rounded-3xl bg-[#FFFDF8] border border-[#D8CEBE] shadow-[0_12px_32px_rgba(28,23,18,0.06)] p-5 sm:p-6 space-y-4 flex flex-col justify-center">
+        <section className="rounded-3xl bg-[#FFFDF8]/70 backdrop-blur-sm border border-[#D8CEBE] shadow-[0_12px_32px_rgba(28,23,18,0.06)] p-5 sm:p-6 space-y-4 flex flex-col justify-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
             {STORY_TABS.map((tab) => {
               const isSelected = tab.key === activeTab;
@@ -169,7 +169,7 @@ export function AboutInteractive() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="group rounded-2xl bg-[#FFFDF8] border border-[#D8CEBE] hover:border-[#B5945B] px-4 py-3 flex items-center justify-between gap-3 transition-all duration-200 hover:-translate-y-0.5 shadow-2xs"
+                className="group rounded-2xl bg-[#FFFDF8]/70 backdrop-blur-sm border border-[#D8CEBE] hover:border-[#B5945B] px-4 py-3 flex items-center justify-between gap-3 transition-all duration-200 hover:-translate-y-0.5 shadow-2xs"
               >
                 <div className="min-w-0">
                   <h4 className="font-serif text-base font-semibold text-[#1C1712] group-hover:text-[#9E7D45] transition-colors">
@@ -188,7 +188,7 @@ export function AboutInteractive() {
         </div>
 
         {/* 4. VISIT & CONNECT IN DUBAI */}
-        <section className="rounded-3xl bg-[#FFFDF8] border border-[#D8CEBE] p-4 sm:p-5 space-y-4 shadow-[0_12px_32px_rgba(28,23,18,0.06)]">
+        <section className="rounded-3xl bg-[#FFFDF8]/70 backdrop-blur-sm border border-[#D8CEBE] p-4 sm:p-5 space-y-4 shadow-[0_12px_32px_rgba(28,23,18,0.06)]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D8CEBE] pb-4">
             <div className="flex items-start gap-3.5">
               <div className="h-10 w-10 rounded-xl bg-[#EFE9DC] border border-[#D8CEBE] flex items-center justify-center shrink-0">

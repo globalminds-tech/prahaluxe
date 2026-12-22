@@ -67,7 +67,7 @@ export function ReviewForm({ token, sku, invoiceId, productName }: ReviewFormPro
   if (isSubmitted) {
     return (
       <Card className="max-w-md mx-auto text-center border-border/70 shadow-sm p-6">
-        <div className="w-16 h-16 rounded-full bg-[#C9A87C]/15 text-[#C9A87C] flex items-center justify-center mx-auto mb-4">
+        <div className="w-16 h-16 rounded-full bg-[#E2B85C]/15 text-[#E2B85C] flex items-center justify-center mx-auto mb-4">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <CardTitle className="font-serif text-2xl font-medium mb-2">
@@ -99,7 +99,7 @@ export function ReviewForm({ token, sku, invoiceId, productName }: ReviewFormPro
         <div className="flex items-center gap-2 mb-1">
           <Badge
             variant="secondary"
-            className="bg-[#C9A87C]/15 text-[#E8C77B] dark:text-[#E8C77B] font-mono text-[11px] gap-1 px-2"
+            className="bg-[#E2B85C]/15 text-[#E8C77B] dark:text-[#E8C77B] font-mono text-[11px] gap-1 px-2"
           >
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Verified Purchase</span>

@@ -3,7 +3,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import type { CacheInvalidator } from "@/core/application/ports/cache-invalidator";
 
 export class NextCacheInvalidator implements CacheInvalidator {
-  async revalidateTag(tag: string, profile: string | { expire?: number } = "max"): Promise<void> {
+  async revalidateTag(tag: string, profile: string | { expire?: number } = { expire: 0 }): Promise<void> {
     try {
       revalidateTag(tag, profile);
     } catch (err) {
