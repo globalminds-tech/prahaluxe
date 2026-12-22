@@ -1666,14 +1666,6 @@ body:has([data-admin-header]) input:-webkit-autofill:focus {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
 }
 
-/* Home: no header backdrop, the video shows through. The blur keeps the menu readable while scrolling. */
-.home-video header[data-theme="dark"] {
-  background: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  backdrop-filter: blur(14px);
-}
-
 /* Home: no rubber-band scrolling past the footer (it lifted the footer and showed the video under it) */
 html:has(.home-video),
 html:has(.home-video) body {
