@@ -1,4 +1,3 @@
-import { RoyalHero } from "@/components/store/royal/royal-hero";
 import { RoyalCategories } from "@/components/store/royal/royal-categories";
 import { LiveProducts, hasTag } from "@/components/store/royal/live-products";
 import { VideoBackdrop } from "@/components/store/video-backdrop";
@@ -12,7 +11,6 @@ import { Money } from "@/core/domain/value-objects/money";
 import { CategoryRepository } from "@/infrastructure/categories/category-repository";
 import { container } from "@/infrastructure/di/container";
 import { TestimonialVideosSection } from "@/components/store/testimonial-videos-section";
-import { heroBannerRepository } from "@/infrastructure/hero-banner/hero-banner-repository";
 import { testimonialRepository } from "@/infrastructure/testimonials/testimonial-repository";
 
 export const instant = false;
@@ -28,7 +26,6 @@ export default async function HomePage() {
   let storeProducts: StoreProductData[] = [];
   const categoryRepo = new CategoryRepository();
   const categories = await categoryRepo.list();
-  const heroBanner = await heroBannerRepository.get().catch(() => null);
   const testimonials = await testimonialRepository.listActive().catch(() => []);
 
   try {
@@ -80,11 +77,6 @@ export default async function HomePage() {
       <main className="flex-1">
         {/* Royal black-and-gold stage: a centred column, as in the reference video */}
         <div className="royal-stage">
-          {/* 2. HERO: velvet curtains, gold garlands, headline and button */}
-          <RoyalHero banner={heroBanner} />
-
-          <SectionDivider />
-
           <div className="royal-sides">
             {/* 3. SHOP BY CATEGORY */}
             <RoyalCategories categories={categories} />
