@@ -1,3 +1,4 @@
+import Silk from "../silk/Silk";
 import Link from "next/link";
 
 const InstagramIcon = () => (
@@ -71,6 +72,10 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
 export function RoyalFooter() {
   return (
     <footer aria-label="Praha Luxe footer" className="royal-foot">
+      {/* moving silk behind the footer */}
+      <div className="royal-foot-silk" aria-hidden="true">
+        <Silk color="#000000" intro={false} />
+      </div>
       <i className="royal-foot-corner royal-foot-corner-l" />
       <i className="royal-foot-corner royal-foot-corner-r" />
       <div className="royal-foot-grid">

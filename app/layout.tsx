@@ -63,8 +63,10 @@ export const viewport: Viewport = {
   ],
 };
 
-// No opening animation: mark the intro as already done so the page shows straight away.
-const introScript = `document.documentElement.setAttribute("data-intro-done","")`;
+// The opening curtain plays every time the home page is loaded afresh (not when moving to it from another page).
+const introScript = `(function(){var d=document.documentElement;
+function done(){d.setAttribute("data-intro-done","")}
+if(location.pathname!=="/")done();else setTimeout(done,3600)})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

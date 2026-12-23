@@ -1,5 +1,6 @@
 "use client";
 
+import { StoreBackdrop } from "./store-backdrop";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -122,8 +123,12 @@ export function Header({ products = [], categories }: HeaderProps) {
           - Desktop bottom row: Home and category links
           - Mobile: Menu | Logo | Wishlist | Cart
          ======================================================== */}
+      {/* page video, plus the silk behind this header */}
+      <StoreBackdrop />
+
       <header
         ref={headerRef}
+        data-store-header
         onMouseLeave={() => setSelectedMegaCategoryId(null)}
         data-theme="dark"
         className="sticky top-0 z-40"
@@ -148,6 +153,7 @@ export function Header({ products = [], categories }: HeaderProps) {
               <Link href="/" className="flex items-center shrink-0 py-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  data-brand-logo
                   src="/praha-luxe-logo.png"
                   alt="Praha Luxe"
                   className="h-14 sm:h-16 w-auto object-contain select-none pointer-events-none"
@@ -181,6 +187,7 @@ export function Header({ products = [], categories }: HeaderProps) {
             <Link href="/" className="flex items-center shrink-0 group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
+                data-brand-logo
                 src="/praha-luxe-logo.png"
                 alt="Praha Luxe"
                 className="h-16 xl:h-[72px] w-auto object-contain select-none pointer-events-none transition-transform group-hover:scale-[1.02]"

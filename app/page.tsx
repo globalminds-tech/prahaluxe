@@ -1,6 +1,8 @@
+import { RoyalIntro } from "@/components/store/royal/royal-intro";
+import { RoyalHero } from "@/components/store/royal/royal-hero";
 import { RoyalCategories } from "@/components/store/royal/royal-categories";
 import { LiveProducts, hasTag } from "@/components/store/royal/live-products";
-import { VideoBackdrop } from "@/components/store/video-backdrop";
+import { ScrollEffects } from "@/components/effects/scroll-effects";
 import { SectionDivider } from "@/components/store/royal/section-divider";
 import { RoyalFooter } from "@/components/store/royal/royal-footer";
 import { Header } from "@/components/store/header";
@@ -11,6 +13,7 @@ import { Money } from "@/core/domain/value-objects/money";
 import { CategoryRepository } from "@/infrastructure/categories/category-repository";
 import { container } from "@/infrastructure/di/container";
 import { TestimonialVideosSection } from "@/components/store/testimonial-videos-section";
+import { heroBannerRepository } from "@/infrastructure/hero-banner/hero-banner-repository";
 import { testimonialRepository } from "@/infrastructure/testimonials/testimonial-repository";
 
 export const instant = false;
@@ -26,6 +29,7 @@ export default async function HomePage() {
   let storeProducts: StoreProductData[] = [];
   const categoryRepo = new CategoryRepository();
   const categories = await categoryRepo.list();
+  const heroBanner = await heroBannerRepository.get().catch(() => null);
   const testimonials = await testimonialRepository.listActive().catch(() => []);
 
   try {
@@ -66,17 +70,20 @@ export default async function HomePage() {
 
   return (
     <div className="home-video isolate min-h-screen flex flex-col bg-black text-[#F5E9CC] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
+      <ScrollEffects />
+
+      {/* Opening curtains */}
+      <RoyalIntro />
+
       {/* 1. STORE HEADER */}
       <Header products={storeProducts} categories={categories} />
 
-      <VideoBackdrop
-        src="/home-theme.mp4"
-        poster="/home-theme-poster.jpg"
-        dim="bg-black/40"
-      />
       <main className="flex-1">
         {/* Royal black-and-gold stage: a centred column, as in the reference video */}
         <div className="royal-stage">
+          {/* 2. HERO: the banner uploaded in admin */}
+          <RoyalHero banner={heroBanner} />
+
           <div className="royal-sides">
             {/* 3. SHOP BY CATEGORY */}
             <RoyalCategories categories={categories} />
