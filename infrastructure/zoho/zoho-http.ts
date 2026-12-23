@@ -56,8 +56,7 @@ export class ZohoHttpClient {
 
     // 1. Handle token expiration (401) with 1 retry
     if (res.status === 401 && attempt < 2) {
-      // Force refresh token and retry
-      await this.tokenProvider.getAccessToken(true);
+      // The retry itself asks for a fresh token; Zoho limits how often one can be issued, so don't ask twice.
       return this.request(path, options, attempt + 1);
     }
 
