@@ -44,7 +44,6 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
     links: [
       ["Our Story", "/about"],
       ["Collections", "/collections"],
-      ["Store Locator", "/contact"],
       ["Contact Us", "/contact"],
     ],
   },
@@ -57,18 +56,9 @@ const COLUMNS: { title: string; links: [string, string][] }[] = [
       ["FAQs", "/contact"],
     ],
   },
-  {
-    title: "Policies",
-    links: [
-      ["Terms & Conditions", "/policies?tab=disclaimers"],
-      ["Privacy Policy", "/policies?tab=disclaimers"],
-      ["Return Policy", "/policies?tab=returns"],
-      ["Shipping Policy", "/policies?tab=shipping"],
-    ],
-  },
 ];
 
-/** Compact closing panel: logo, four link columns, social icons and the copyright line. */
+/** Compact closing panel: logo, three link columns, social icons and the copyright line. */
 export function RoyalFooter() {
   return (
     <footer aria-label="Praha Luxe footer" className="royal-foot">
