@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice">
+<defs>
+<filter id="s" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="t" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="1600" height="420" fill="#FBF1E2"/>
+<g filter="url(#s)">
+<path d="M-60 150C120 130 230 20 470 -40L250 -40C150 20 60 60 -60 70Z" fill="#DCC6A4" opacity=".8"/>
+<path d="M-60 250C170 230 300 90 620 -40L520 -40C290 60 150 160 -60 190Z" fill="#E4D0B0" opacity=".75"/>
+<path d="M-60 340C200 320 330 200 560 120C380 260 180 380 -60 420Z" fill="#E9D8BC" opacity=".6"/>
+<path d="M-60 120C110 110 240 0 370 -40L330 -40C190 40 80 140 -60 160Z" fill="#FFFCF5"/>
+<path d="M880 -40C1040 90 1190 40 1320 90C1450 140 1520 190 1660 170L1660 100C1520 130 1440 50 1310 30C1180 10 1060 40 980 -40Z" fill="#DEC9A8" opacity=".75"/>
+<path d="M1040 -40C1160 30 1300 -10 1420 60C1500 105 1580 90 1660 60L1660 -40Z" fill="#E6D3B5" opacity=".8"/>
+<path d="M940 30C1090 150 1210 80 1350 160C1460 220 1560 260 1660 240L1660 290C1540 310 1430 250 1330 200C1200 140 1070 200 940 30Z" fill="#E8D7BA" opacity=".7"/>
+<path d="M900 -20C1040 130 1200 40 1340 120C1470 195 1560 215 1660 195L1660 220C1540 240 1450 200 1330 145C1190 80 1040 150 900 -20Z" fill="#FFFCF5"/>
+</g>
+<g filter="url(#t)" fill="none" stroke="#FFFDF8" stroke-width="7" opacity=".85">
+<path d="M-40 215C180 195 300 70 560 -30"/>
+<path d="M1000 -20C1130 70 1260 10 1390 80C1490 135 1560 140 1640 120"/>
+</g>
+</svg>

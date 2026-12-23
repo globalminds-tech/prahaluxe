@@ -23,7 +23,7 @@ export function StoreBackdrop() {
       if (backdrop.current) backdrop.current.style.height = `${bottom}px`;
       if (!main) return;
       const hidden = bottom - main.getBoundingClientRect().top;
-      main.style.clipPath = hidden > 0 ? `inset(${hidden}px 0 0 0)` : "";
+      main.style.clipPath = hidden > 0 ? `inset(${hidden}px -100vw -100vw -100vw)` : "";
     };
     clip();
     window.addEventListener("scroll", clip, { passive: true });

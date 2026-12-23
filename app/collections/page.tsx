@@ -167,12 +167,12 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
   const initialPaginated = filtered.slice(startIndex, startIndex + limit);
 
   return (
-    <div className="min-h-screen flex flex-col bg-black text-[#F5E9CC] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-black text-[#F5E9CC] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
       {/* 1. Header */}
       <Header products={storeProducts} categories={repoCategories} />
 
       {/* 2. Main Collections View */}
-      <main className="flex-1 container mx-auto overflow-x-clip px-4 sm:px-6 pb-20">
+      <main className="flex-1 container mx-auto px-4 sm:px-6 pb-20">
         <CollectionsView
           initialProducts={initialPaginated}
           initialPagination={{

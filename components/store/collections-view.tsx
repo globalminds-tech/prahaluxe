@@ -166,23 +166,8 @@ export function CollectionsView({
 
   return (
     <div className="space-y-6 sm:space-y-8" ref={resultsRef}>
-      {/* Header banner: gold floral corners, title, then the filters */}
-      <div className="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-black pt-5 pb-8 sm:pt-7 sm:pb-10">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/collections/corner-left.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 hidden h-[190px] w-auto mix-blend-lighten sm:block lg:h-[230px]"
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/collections/corner-right.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-0 hidden h-[200px] w-auto mix-blend-lighten sm:block lg:h-[260px]"
-        />
-
+      {/* Cream satin banner: title, filters and the lotus divider */}
+      <div className="collections-banner relative left-1/2 w-screen -translate-x-1/2 overflow-hidden pt-5 pb-6 sm:pt-7 sm:pb-8">
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6">
           <div className="relative mx-auto max-w-[620px] text-center">
             <div className="relative px-6 pb-4 pt-4 sm:pt-6">
@@ -328,24 +313,27 @@ export function CollectionsView({
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Gold lotus divider above the results */}
-      <div className="flex items-center gap-3" aria-hidden="true">
-        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#F7D174]/70" />
-        <svg
-          viewBox="0 0 32 20"
-          className="h-5 w-8 text-[#F7D174] shrink-0"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.1"
+        {/* Gold lotus divider above the results */}
+        <div
+          className="collections-divider mx-auto mt-9 flex max-w-6xl items-center gap-3 px-4"
           aria-hidden="true"
         >
-          <path d="M16 2c2.4 3 3.4 6 0 10-3.4-4-2.4-7 0-10Z" />
-          <path d="M16 12C12 11 9 8 8 5c3 .4 6 3 8 7Zm0 0c4-1 7-4 8-7-3 .4-6 3-8 7Z" />
-          <path d="M16 14c-4 .4-8-1-11-4 4-.8 8 .4 11 4Zm0 0c4 .4 8-1 11-4-4-.8-8 .4-11 4Z" />
-        </svg>
-        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#F7D174]/70" />
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#F7D174]/70" />
+          <svg
+            viewBox="0 0 32 20"
+            className="h-5 w-8 text-[#F7D174] shrink-0"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.1"
+            aria-hidden="true"
+          >
+            <path d="M16 2c2.4 3 3.4 6 0 10-3.4-4-2.4-7 0-10Z" />
+            <path d="M16 12C12 11 9 8 8 5c3 .4 6 3 8 7Zm0 0c4-1 7-4 8-7-3 .4-6 3-8 7Z" />
+            <path d="M16 14c-4 .4-8-1-11-4 4-.8 8 .4 11 4Zm0 0c4 .4 8-1 11-4-4-.8-8 .4-11 4Z" />
+          </svg>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-[#F7D174]/70" />
+        </div>
       </div>
 
       {/* Results Header and Total Count */}

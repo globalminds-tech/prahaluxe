@@ -314,7 +314,6 @@ header[data-admin-header] [data-admin-badge] svg {
   border-color: rgba(198, 167, 120, 0.35);
 }
 
-
 header[data-admin-header] .gold-quote {
   background: none;
   -webkit-text-fill-color: #f7d174;
@@ -1731,6 +1730,7 @@ html:has(.home-video) body {
   }
   .cat-row {
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     padding: 8px 16px;
   }
@@ -1810,4 +1810,86 @@ body:has([data-store-backdrop]) header[data-theme="dark"] {
   .royal-foot {
     padding-bottom: 76px;
   }
+}
+
+/* Collections: cream satin banner with black lettering and trim */
+.collections-banner {
+  background: #fbf1e2 url("/collections/cream-silk.svg") top center / cover no-repeat;
+}
+.collections-banner h2 {
+  background: none !important;
+  color: #0f0c08 !important;
+  -webkit-text-fill-color: #0f0c08 !important;
+  filter: none !important;
+  text-shadow: none !important;
+  animation: none !important;
+}
+.collections-banner p {
+  color: #2a2115 !important;
+}
+.collections-banner span.h-px {
+  background-image: linear-gradient(to right, transparent, #000000) !important;
+}
+.collections-banner span.h-px:last-child {
+  background-image: linear-gradient(to left, transparent, #000000) !important;
+}
+.collections-banner svg {
+  color: #14100a !important;
+}
+.collections-banner svg.h-5.w-8 {
+  color: #000000 !important;
+}
+.collections-banner input,
+.collections-banner button[data-slot="select-trigger"] {
+  background: rgba(255, 250, 240, 0.75) !important;
+  border: 1.5px solid #000000 !important;
+  color: #14100a !important;
+}
+.collections-banner button[data-slot="select-trigger"] * {
+  color: #14100a !important;
+}
+.collections-banner input::placeholder {
+  color: #2a2115 !important;
+}
+.collections-banner button[title="Reset filters"] {
+  color: #14100a !important;
+}
+.collections-banner button[title="Reset filters"]:hover {
+  background: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Black and ivory: anything filled with the accent colour takes black lettering */
+:is(
+.bg-\[\#C6A778\],
+.bg-\[\#B5945B\],
+.bg-\[\#F7D174\],
+.bg-\[\#E2B85C\],
+.bg-\[\#9E7D45\],
+.hover\:bg-\[\#C6A778\]:hover,
+.hover\:bg-\[\#B5945B\]:hover,
+.hover\:bg-\[\#F7D174\]:hover,
+.hover\:bg-\[\#E2B85C\]:hover,
+.hover\:bg-\[\#9E7D45\]:hover
+),
+:is(
+.bg-\[\#C6A778\],
+.bg-\[\#B5945B\],
+.bg-\[\#F7D174\],
+.bg-\[\#E2B85C\],
+.bg-\[\#9E7D45\],
+.hover\:bg-\[\#C6A778\]:hover,
+.hover\:bg-\[\#B5945B\]:hover,
+.hover\:bg-\[\#F7D174\]:hover,
+.hover\:bg-\[\#E2B85C\]:hover,
+.hover\:bg-\[\#9E7D45\]:hover
+)
+  :is(span, svg) {
+  color: #000000 !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Offer cards: ivory title over the photo */
+.bg-neutral-900 > .text-white,
+.bg-neutral-900 > .text-white * {
+  color: #fbf1e2 !important;
 }
