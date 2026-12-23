@@ -102,16 +102,23 @@ export default async function HomePage() {
     tag: string,
     focus: Collection["focus"],
     ...fallback: ((p: StoreProductData) => boolean)[]
-  ): Collection => ({
-    title,
-    cta,
-    href: storeProducts.some(tagged(tag))
-      ? `/collections?tag=${tag}`
-      : "/collections?category=Saree",
-    image: photo(tagged(tag), ...fallback),
-    focus:
-      storeProducts.some(tagged(tag)) && tag !== "bridal" ? undefined : focus,
-  });
+  ): Collection => {
+    const hasTagged = storeProducts.some(tagged(tag));
+    const image = photo(tagged(tag), ...fallback);
+    // with nothing tagged yet, open the category of the product in the picture
+    const category = storeProducts.find((p) => p.primaryImageUrl === image)?.category;
+    return {
+      title,
+      cta,
+      href: hasTagged
+        ? `/collections?tag=${tag}`
+        : category
+          ? `/collections?category=${encodeURIComponent(category)}`
+          : "/collections",
+      image,
+      focus: hasTagged && tag !== "bridal" ? undefined : focus,
+    };
+  };
   const named = (word: RegExp) => (p: StoreProductData) => word.test(p.name);
   const collections: Collection[] = [
     collection("Bridal", "Collection", "bridal", { at: "50% 8%", zoom: 1.2 }),
