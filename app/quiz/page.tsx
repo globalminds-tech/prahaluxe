@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function SareeQuizPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#050505]">
+    <div className="store-page min-h-screen flex flex-col">
       <Header />
       <main className="grow py-4 sm:py-6 px-3 sm:px-6 flex flex-col justify-center">
         {/* Compact, elegant luxury masthead */}

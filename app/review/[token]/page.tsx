@@ -64,7 +64,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
 
   if (!payload) {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
+      <div className="store-page min-h-screen flex flex-col">
         <Header products={storeProducts} />
         <main className="flex-1 py-16 px-4">
           <div className="container max-w-md mx-auto text-center space-y-4">
@@ -94,7 +94,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
   const existingReview = await container.reviewRepository().findByInvoiceAndSku(payload.invoiceId, sku);
   if (existingReview) {
     return (
-      <div className="min-h-screen flex flex-col bg-background">
+      <div className="store-page min-h-screen flex flex-col">
         <Header products={storeProducts} />
         <main className="flex-1 py-16 px-4">
           <div className="container max-w-md mx-auto text-center space-y-4">
@@ -128,7 +128,7 @@ export default async function ReviewPage({ params }: ReviewPageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="store-page min-h-screen flex flex-col">
       <Header products={storeProducts} />
       <main className="flex-1 py-12 px-4 sm:px-6">
         <div className="container max-w-4xl mx-auto">

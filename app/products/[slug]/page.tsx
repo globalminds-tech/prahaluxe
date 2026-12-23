@@ -162,7 +162,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     .slice(0, 8);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="store-page min-h-screen flex flex-col">
       <Header products={allProducts} />
 
       <script

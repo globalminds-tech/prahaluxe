@@ -108,7 +108,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="store-page min-h-screen flex flex-col">
       <Header products={storeProducts} />
 
       <main className="flex-1 space-y-10 pb-16">

@@ -49,7 +49,7 @@ export default async function WishlistPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-[#E8C77B]">
+    <div className="store-page min-h-screen flex flex-col">
       <Header products={storeProducts} />
       <main className="flex-1 container mx-auto px-4 sm:px-6 py-10 md:py-16">
         <WishlistClient products={storeProducts} />

@@ -1,0 +1,1196 @@
+/*
+ * Store design: black, warm ivory and champagne gold, with an embossed floral texture on the ivory.
+ * postcss-ivory.cjs leaves this file alone, so the gold here stays gold.
+ */
+.lux,
+header[data-store-header],
+.lux-foot {
+  --black: #080808;
+  --ivory: #f5efe3;
+  --gold: #c6a15b;
+  --on-dark: #f8f6f0;
+  --on-light: #171717;
+  --radius: 14px;
+  --curve: clamp(16px, 2.6vw, 42px);
+}
+.lux {
+  background: var(--black);
+  color: var(--on-light);
+  overflow-x: clip;
+}
+.lux ul,
+.lux-foot ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lux-wrap {
+  width: min(1240px, 100% - 32px);
+  margin-inline: auto;
+}
+.lux-ivory {
+  background: var(--ivory) url("/textures/ivory-floral.svg");
+  color: var(--on-light);
+}
+.lux-black {
+  background: var(--black);
+  color: var(--on-dark);
+}
+.lux-block {
+  padding: clamp(28px, 4vw, 52px) 0;
+}
+
+/* Headings: serif between two gold feathered lines */
+.lux-title {
+  text-align: center;
+  margin-bottom: clamp(18px, 2.4vw, 30px);
+}
+.lux-title h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.lux-title h2::before,
+.lux-title h2::after {
+  content: "";
+  width: clamp(28px, 6vw, 80px);
+  height: 8px;
+  flex: none;
+  background: linear-gradient(90deg, transparent, var(--gold)) center / 100%
+    1.5px no-repeat;
+}
+.lux-title h2::after {
+  transform: scaleX(-1);
+}
+.lux-title p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.lux-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--on-dark);
+  border: 1px solid var(--gold);
+  font-weight: 600;
+  font-size: 14px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.lux-btn:hover {
+  background: var(--gold);
+  color: var(--black);
+}
+.lux-btn svg {
+  width: 17px;
+  height: 17px;
+}
+.lux-btn-line {
+  background: transparent;
+  color: var(--gold);
+}
+
+/* Header: solid black, champagne gold for hover and the active link */
+:root:root header[data-theme="luxe"] {
+  background: var(--black) !important;
+  border-bottom: 0 !important;
+}
+/* The curved gold edge hangs just below the header, over the top of the banner */
+:root header[data-store-header]::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: var(--curve);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V24C970 13 945 6 915 6C845 6 800 36 700 36H300C200 36 155 6 85 6C55 6 30 13 0 24Z' fill='%23080808'/%3E%3Cpath d='M0 24C30 13 55 6 85 6C155 6 200 36 300 36H700C800 36 845 6 915 6C945 6 970 13 1000 24' fill='none' stroke='%23c6a15b' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+:root header[data-store-header] > div.h-px {
+  display: none;
+}
+/* Category links carry a small drop-down arrow; icons are gold */
+:root header[data-store-header] nav a:not(:first-child)::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 3px 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  rotate: 45deg;
+}
+:root:root:root:root
+  header[data-store-header]
+  div.justify-end
+  > div
+  > :is(a, button)
+  svg {
+  color: var(--gold) !important;
+}
+:root header[data-store-header] > div.relative.z-10 {
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+/*
+ * Colours of the links and icons in the header bar, stated outright so they never fall back
+ * to the dark text colour meant for light backgrounds. Drop-down panels keep their own.
+ */
+:root:root
+  header[data-store-header]
+  :is(
+    nav a,
+    div.justify-between button,
+    div.justify-end > div > a,
+    div.justify-end > div > button,
+    div[class*="lg:grid"] > div:first-child > a
+  ),
+:root:root
+  header[data-store-header]
+  :is(
+    nav a,
+    div.justify-between button,
+    div.justify-end > div > a,
+    div.justify-end > div > button,
+    div[class*="lg:grid"] > div:first-child > a
+  )
+  svg {
+  color: var(--on-dark) !important;
+  opacity: 1 !important;
+}
+:root:root
+  header[data-store-header]
+  :is(
+    nav a,
+    div.justify-between button,
+    div.justify-end > div > a,
+    div.justify-end > div > button,
+    div[class*="lg:grid"] > div:first-child > a
+  ):hover,
+:root:root
+  header[data-store-header]
+  :is(
+    nav a,
+    div.justify-between button,
+    div.justify-end > div > a,
+    div.justify-end > div > button,
+    div[class*="lg:grid"] > div:first-child > a
+  ):hover
+  svg {
+  color: var(--gold) !important;
+  background-color: transparent !important;
+}
+:root:root:root:root header[data-store-header] nav a.text-\[\#9E7D45\] {
+  color: var(--gold) !important;
+  box-shadow: 0 5px 0 -3px var(--gold) !important;
+}
+:root:root header[data-store-header] div.justify-end span.absolute {
+  background: var(--gold) !important;
+  color: var(--black) !important;
+}
+
+:root header[data-store-header] .praha-search-field {
+  background: transparent !important;
+  border: 1px solid var(--gold) !important;
+  box-shadow: none !important;
+}
+:root header[data-store-header] .praha-search-field :is(input, svg) {
+  background: transparent !important;
+  color: var(--on-dark) !important;
+}
+:root:root header[data-theme="luxe"] .praha-search-field input::placeholder {
+  color: rgba(248, 246, 240, 0.72) !important;
+  -webkit-text-fill-color: rgba(248, 246, 240, 0.72) !important;
+  opacity: 1 !important;
+}
+
+/* Every other store page sits on the same textured ivory */
+body:has(header[data-theme="luxe"]) {
+  background: #f5efe3 url("/textures/ivory-floral.svg");
+  color: #171717;
+}
+
+/*
+ * Store pages were first drawn in ivory on black. On the ivory theme their text, panels and
+ * buttons are turned around here, so they match the home page.
+ */
+.store-page
+  .text-\[\#E2B85C\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#E8C77B\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#F2E8D5\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#F7D174\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#F5E9CC\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#FAF7F0\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#FFFDF9\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#E8DFD3\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#C9A45C\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#B0A292\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#D9B25A\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#F3D999\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#e2b85c\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#e8c77b\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#f2e8d5\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#f7d174\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#f5e9cc\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#faf7f0\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#fffdf9\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#e8dfd3\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#c9a45c\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#b0a292\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#d9b25a\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-\[\#f3d999\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-white:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-neutral-200:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-neutral-300:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .text-neutral-400:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  [class*=" text-[#E2B85C]/"]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  [class*=" text-[#E8C77B]/"]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  [class*=" text-[#F2E8D5]/"]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  [class*=" text-white/"]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ) {
+  color: #171717 !important;
+}
+.store-page
+  .bg-\[\#0f0f0f\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#161310\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#050505\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#0a0a0a\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#111111\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#141414\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#1a1a1a\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-neutral-900:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-neutral-950:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ) {
+  background-color: #fbf7ee !important;
+}
+.store-page [class*="border-[#2a2a2a]"]:not(.lux-foot *) {
+  border-color: rgba(198, 161, 91, 0.55) !important;
+}
+/* filled buttons are black with ivory lettering, as on the home page */
+.store-page
+  .bg-\[\#E2B85C\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#D9B25A\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#C9A45C\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ),
+.store-page
+  .bg-\[\#e2b85c\]:not(.lux-foot *):not([class*="bg-black/"] *):not(
+    button[class*="bg-black"] *
+  ) {
+  background-color: #080808 !important;
+  color: #f8f6f0 !important;
+}
+.store-page.store-page.store-page .bg-\[\#E2B85C\] *,
+.store-page.store-page.store-page .bg-\[\#D9B25A\] *,
+.store-page.store-page.store-page .bg-\[\#C9A45C\] *,
+.store-page.store-page.store-page .bg-\[\#e2b85c\] * {
+  color: #f8f6f0 !important;
+}
+
+/* gradient lettering made for black pages is solid on ivory */
+.store-page .gold-text:not(.lux-foot *) {
+  background: none !important;
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+  text-shadow: none !important;
+}
+
+/* the old warm greys would vanish into the ivory, so they are a soft black */
+.store-page
+  .text-\[\#6D5B45\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#9E7D45\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#B5945B\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#4A3D34\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#8C6D37\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#6B5A4A\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#8B7E66\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#C6A778\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#B0A292\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#A89878\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#7A6A55\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-\[\#5C4D3C\]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#6D5B45]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#9E7D45]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#B5945B]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#4A3D34]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#8C6D37]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#6B5A4A]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#8B7E66]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#C6A778]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#B0A292]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#A89878]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#7A6A55]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  [class*=" text-[#5C4D3C]/"]:not(.lux-foot *):not(header[data-store-header] *),
+.store-page
+  .text-muted-foreground:not(.lux-foot *):not(header[data-store-header] *) {
+  color: #4a4a4a !important;
+}
+
+/* amber lettering on offer cards is dark on ivory */
+.store-page
+  h3:is(.text-amber-200, [class*="group-hover:text-amber-200"]):not(
+    .lux-foot *
+  ),
+.store-page [class*="border-border/40"][class*="text-primary"]:not(.lux-foot *),
+.store-page [class*="border-border/40"][class*="text-primary"] * {
+  color: #171717 !important;
+}
+
+/* the phone's bottom menu: ivory on black, gold for the current page */
+nav[aria-label="Mobile Bottom Navigation"] {
+  background: #080808 !important;
+  border-color: #c6a15b !important;
+}
+nav[aria-label="Mobile Bottom Navigation"] :is(a, button),
+nav[aria-label="Mobile Bottom Navigation"] :is(a, button) * {
+  color: #f8f6f0 !important;
+}
+nav[aria-label="Mobile Bottom Navigation"] a[aria-current="page"],
+nav[aria-label="Mobile Bottom Navigation"] a[aria-current="page"] * {
+  color: #c6a15b !important;
+}
+/* form boxes need an edge to be seen on ivory */
+.store-page
+  :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    textarea,
+    [data-slot="select-trigger"]
+  ):not(header *) {
+  border: 1px solid rgba(8, 8, 8, 0.35) !important;
+  background-color: #fffdf8 !important;
+  color: #171717 !important;
+}
+
+.store-page select {
+  border: 1px solid rgba(8, 8, 8, 0.35) !important;
+  border-radius: 12px;
+  background-color: #fffdf8 !important;
+  color: #171717 !important;
+}
+.store-page.store-page :is(input, textarea):not(header *)::placeholder {
+  color: #6b6b6b !important;
+  -webkit-text-fill-color: #6b6b6b !important;
+  opacity: 1 !important;
+}
+.store-page.store-page.store-page button[type="submit"]:not(header *),
+.store-page.store-page.store-page button[type="submit"]:not(header *) * {
+  background-color: #080808 !important;
+  color: #f8f6f0 !important;
+}
+
+/* Hero */
+.lux-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--ivory);
+}
+.lux-slide {
+  position: relative;
+  height: clamp(360px, 40vw, 520px);
+}
+.lux-slide-silk {
+  background: var(--ivory) url("/collections/cream-silk.svg") center / cover;
+}
+.lux-hero-copy {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 52%;
+  padding-left: 4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.lux-eyebrow {
+  margin: 0;
+  letter-spacing: 0.45em;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.lux-hero-copy h1 {
+  margin: 6px 0 0;
+  font-size: clamp(34px, 5.4vw, 70px);
+  line-height: 0.98;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--on-light);
+}
+.lux-rule {
+  color: var(--gold);
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lux-rule::before,
+.lux-rule::after {
+  content: "";
+  width: 70px;
+  height: 1px;
+  background: var(--gold);
+}
+.lux-hero-sub {
+  margin: 0 0 20px;
+  font-style: italic;
+  font-size: clamp(15px, 1.5vw, 20px);
+}
+.lux-hero-photo {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 58%;
+  object-fit: cover;
+  object-position: 60% 20%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%);
+  mask-image: linear-gradient(90deg, transparent, #000 26%);
+}
+/* The strip behind the header curve: the top edge of the banner, mirrored so it joins seamlessly */
+.lux-hero-reach {
+  height: var(--curve);
+  background-position: top center;
+  background-size: 100% auto;
+  transform: scaleY(-1);
+  /* close the hairline where the two meet at fractional widths */
+  margin-bottom: -1px;
+}
+.lux-slide-silk {
+  margin-top: var(--curve);
+}
+.lux-hero-banner,
+.lux-hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Promise bar, overlapping the foot of the hero */
+.lux-trust-row {
+  position: relative;
+  z-index: 4;
+}
+.lux-trust {
+  position: relative;
+  margin-top: -22px !important;
+  display: flex;
+  justify-content: space-between;
+  background: var(--ivory);
+  border: 1px solid rgba(198, 161, 91, 0.6);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  padding: 12px 20px !important;
+}
+.lux-trust li {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.lux-trust li + li {
+  border-left: 1px solid rgba(198, 161, 91, 0.45);
+}
+.lux-trust a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.lux-trust svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* Category cards */
+.lux-cats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 20px);
+}
+.lux-cat {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.03;
+  filter: drop-shadow(0 6px 10px rgba(90, 66, 24, 0.14));
+  transition: translate 0.2s;
+}
+.lux-cat:hover {
+  translate: 0 -4px;
+}
+.lux-cat-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  clip-path: url(#lux-arch);
+  background: #fbf5e9;
+}
+.lux-cat-art {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #e9dfcb;
+}
+.lux-cat-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.lux-cat-name {
+  flex: 0 0 20%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: clamp(14px, 1.3vw, 17px);
+}
+.lux-cat-name svg {
+  width: 17px;
+  height: 17px;
+}
+/* the thin gold line following the arch */
+.lux-cat-edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.lux-cat-edge path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Featured collections: a slim band of four framed cards, each a name beside a portrait */
+.lux-featured {
+  background: var(--black);
+  color: var(--on-dark);
+  padding-bottom: 26px;
+}
+.lux-wave {
+  display: block;
+  width: 100%;
+  height: clamp(26px, 3vw, 44px);
+}
+.lux-wave-fill {
+  fill: var(--ivory);
+}
+.lux-wave-edge {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+.lux-featured .lux-wrap {
+  width: min(1640px, 100% - clamp(28px, 8vw, 150px));
+}
+.lux-featured .lux-title {
+  position: relative;
+  margin: clamp(-26px, -1.6vw, -12px) 0 16px;
+}
+.lux-featured .lux-title h2 {
+  gap: 16px;
+  font-size: clamp(21px, 2.3vw, 32px);
+  font-weight: 500;
+}
+.lux-featured .lux-title h2::before,
+.lux-featured .lux-title h2::after {
+  width: clamp(34px, 7vw, 120px);
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' x2='100'%3E%3Cstop offset='0' stop-color='%23c6a15b' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23c6a15b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 7L100 5.5V8.5Z' fill='url(%23g)'/%3E%3Cpath d='M94 1L104 7L94 13L98 7ZM106 1L120 7L106 13L110 7Z' fill='%23c6a15b'/%3E%3C/svg%3E")
+    right center / auto 14px no-repeat;
+}
+.lux-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+}
+.lux-col {
+  position: relative;
+  display: block;
+  aspect-ratio: 2.15 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(198, 161, 91, 0.85);
+  border-radius: 16px;
+  background: #0b0806;
+}
+.lux-col img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 62%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 14%;
+  filter: brightness(0.92);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%);
+  mask-image: linear-gradient(90deg, transparent, #000 48%);
+  transition: scale 0.4s;
+}
+.lux-col:hover img {
+  scale: 1.05;
+}
+.lux-col-text {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 60%;
+  padding-left: clamp(14px, 1.6vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.lux-col-text strong {
+  font-size: clamp(19px, 1.9vw, 25px);
+  font-weight: 500;
+  color: #e5c583;
+  line-height: 1.1;
+}
+.lux-col-text span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.lux-col-text svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* New arrivals: one card template built around the store's product card */
+.lux-head-row {
+  position: relative;
+}
+.lux-viewall {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+}
+.lux-viewall svg {
+  width: 14px;
+  height: 14px;
+}
+.lux-products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 22px);
+}
+.lux-card > div {
+  border: 1px solid rgba(198, 161, 91, 0.75) !important;
+  border-radius: var(--radius);
+  background: #fbf7ee !important;
+  padding: 6px !important;
+}
+.lux-card > div > div:first-child {
+  border: 0 !important;
+  border-radius: 10px;
+}
+.lux-card > div > div:last-child {
+  padding: 8px 6px 4px;
+}
+.lux.lux .lux-card > div > div:last-child :is(a, span, button, svg) {
+  color: var(--on-light) !important;
+}
+.lux.lux .lux-card span.rounded-full {
+  background: var(--gold) !important;
+  color: var(--black) !important;
+}
+
+/* Our story */
+.lux-story {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  min-height: 300px;
+  border-block: 1px solid var(--gold);
+}
+.lux-story-copy {
+  background: var(--black);
+  color: var(--on-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px clamp(20px, 5vw, 72px);
+}
+.lux-story-copy h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.4vw, 44px);
+  color: var(--gold);
+}
+.lux-story-copy p {
+  margin: 0;
+  max-width: 34ch;
+  line-height: 1.6;
+}
+.lux-story-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  object-fit: cover;
+  background: var(--black);
+}
+
+/* Customer experiences */
+.lux-exp {
+  padding: clamp(24px, 3.4vw, 44px) 0;
+}
+.lux-exp-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.2fr;
+  align-items: center;
+  gap: 28px;
+}
+.lux-exp-title {
+  margin: 0;
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.05;
+  font-weight: 600;
+}
+.lux-exp-title::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--gold);
+}
+.lux-exp-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.lux-round {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--black);
+  cursor: pointer;
+}
+.lux-quote {
+  flex: 1;
+  max-width: 420px;
+  margin: 0;
+  padding: 20px 24px;
+  background: #fbf7ee;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+}
+.lux-quote svg {
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+}
+.lux-quote blockquote {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+.lux-quote figcaption {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.lux-exp-video {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--black);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+}
+
+/* Footer */
+.lux-foot {
+  padding: 34px 0 16px;
+  border-top: 1px solid var(--gold);
+}
+.lux-foot-grid {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(3, 1fr) 1fr;
+  gap: 24px;
+}
+.lux-foot-logo img {
+  width: 150px;
+  max-width: 100%;
+}
+.lux-foot-col {
+  border-left: 1px solid rgba(198, 161, 91, 0.45);
+  padding-left: 24px;
+  font-size: 13px;
+}
+.lux-foot-col h3 {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 15px;
+}
+.lux-foot-col li {
+  margin-block: 5px;
+}
+.lux-foot a:hover {
+  color: var(--gold);
+}
+.lux-social {
+  display: flex;
+  gap: 10px;
+}
+.lux-social a {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+.lux-social svg {
+  width: 17px;
+  height: 17px;
+}
+.lux-foot-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(198, 161, 91, 0.45);
+  font-size: 12px;
+}
+.lux-foot-base span:last-child {
+  display: flex;
+  gap: 24px;
+}
+
+/* Featured collections and Our Story take a large share of the page */
+.lux-featured {
+  padding-bottom: clamp(36px, 5vw, 80px);
+}
+.lux-featured .lux-wrap {
+  width: min(1800px, 100% - clamp(24px, 4vw, 80px));
+}
+.lux-featured .lux-title {
+  margin-bottom: clamp(22px, 2.6vw, 40px);
+}
+.lux-featured .lux-title h2 {
+  font-size: clamp(28px, 3.4vw, 52px);
+}
+.lux-col {
+  aspect-ratio: 1.3 / 1;
+}
+.lux-col img {
+  width: 76%;
+}
+.lux-col-text {
+  padding-left: clamp(16px, 2vw, 34px);
+  gap: 8px;
+  font-size: clamp(14px, 1.15vw, 19px);
+}
+.lux-col-text strong {
+  font-size: clamp(24px, 2.5vw, 44px);
+}
+.lux-story {
+  grid-template-columns: 1fr 1fr;
+  height: 400px;
+}
+/* the words fill their half, centred */
+.lux-story-copy {
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+  padding: 28px clamp(20px, 4vw, 64px);
+}
+.lux-story-copy h2 {
+  font-size: clamp(32px, 3.8vw, 52px);
+}
+.lux-story-copy p {
+  font-size: clamp(15px, 1.35vw, 19px);
+}
+.lux-story-copy .lux-btn {
+  padding: 12px 30px;
+  font-size: 14px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .lux-trust {
+    flex-wrap: wrap;
+    border-radius: var(--radius);
+    row-gap: 12px;
+  }
+  .lux-trust li {
+    flex: 1 0 33%;
+    border-left: 0 !important;
+  }
+  .lux-cats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .lux-cats li {
+    width: calc((100% - 40px) / 3);
+  }
+  .lux-cols,
+  .lux-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lux-exp-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .lux-exp-title::after {
+    margin-inline: auto;
+  }
+  .lux-exp-video {
+    max-width: 460px;
+    margin-inline: auto;
+  }
+  .lux-foot-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .lux-foot-logo {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .lux-slide {
+    height: 440px;
+  }
+  .lux-hero-copy {
+    width: 100%;
+    padding: 16px 16px 0;
+    height: 62%;
+  }
+  .lux-hero-photo {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 44%;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%);
+    mask-image: linear-gradient(180deg, transparent, #000 35%);
+  }
+  .lux-hero-sub {
+    margin-bottom: 12px;
+  }
+  .lux-trust li {
+    flex-basis: 50%;
+  }
+  .lux-trust li:last-child {
+    flex-basis: 100%;
+  }
+  .lux-trust a {
+    font-size: 12px;
+  }
+  .lux-cats li {
+    width: calc(50% - 8px);
+  }
+  .lux-cols {
+    grid-template-columns: 1fr;
+  }
+  .lux-viewall {
+    position: static;
+    display: flex;
+    justify-content: center;
+    width: max-content;
+    margin: -10px auto 16px;
+  }
+  .lux-story {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .lux-story-photo {
+    height: 320px;
+  }
+  .lux-col {
+    aspect-ratio: 1.25 / 1;
+  }
+  .lux-foot {
+    padding-bottom: 84px;
+  }
+  .lux-foot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lux-foot-col {
+    border-left: 0;
+    padding-left: 0;
+  }
+}

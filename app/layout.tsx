@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
+import "@/components/store/home/home-luxe.css";
 
 const inter = Inter({ variable: "--font-sans", subsets: ["latin"] });
 const bodoni = Bodoni_Moda({

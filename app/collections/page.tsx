@@ -167,7 +167,7 @@ export default async function CollectionsPage({ searchParams }: CollectionsPageP
   const initialPaginated = filtered.slice(startIndex, startIndex + limit);
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-black text-[#F5E9CC] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
+    <div className="store-page min-h-screen flex flex-col overflow-x-clip">
       {/* 1. Header */}
       <Header products={storeProducts} categories={repoCategories} />
 

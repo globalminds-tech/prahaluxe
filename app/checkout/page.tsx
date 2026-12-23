@@ -51,7 +51,7 @@ export default async function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="store-page min-h-screen flex flex-col">
       <Header products={storeProducts} />
       <main className="flex-1 py-4 sm:py-8">
         <CheckoutView products={storeProducts} />

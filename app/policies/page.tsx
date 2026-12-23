@@ -23,7 +23,7 @@ export default async function PoliciesPage({ searchParams }: PoliciesPageProps) 
     : "shipping";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F0] text-[#E8C77B]">
+    <div className="store-page min-h-screen flex flex-col">
       <Header />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 py-8 sm:py-12 max-w-4xl space-y-8">

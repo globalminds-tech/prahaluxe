@@ -1,4 +1,3 @@
-import { VideoBackdrop } from "@/components/store/video-backdrop";
 import { Header } from "@/components/store/header";
 import { Footer } from "@/components/store/footer";
 import { AboutInteractive } from "@/components/store/about-interactive";
@@ -11,8 +10,7 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div data-neutral="" className="min-h-screen flex flex-col isolate bg-black text-[#1C1712] selection:bg-[#C6A778]/25 selection:text-[#1C1712] antialiased">
-      <VideoBackdrop />
+    <div className="store-page min-h-screen flex flex-col isolate antialiased">
       <Header />
       <AboutInteractive />
       <Footer />

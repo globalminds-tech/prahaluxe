@@ -1,6 +1,5 @@
 "use client";
 
-import { StoreBackdrop } from "./store-backdrop";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -123,14 +122,11 @@ export function Header({ products = [], categories }: HeaderProps) {
           - Desktop bottom row: Home and category links
           - Mobile: Menu | Logo | Wishlist | Cart
          ======================================================== */}
-      {/* page video, plus the silk behind this header */}
-      <StoreBackdrop />
-
       <header
         ref={headerRef}
         data-store-header
         onMouseLeave={() => setSelectedMegaCategoryId(null)}
-        data-theme="dark"
+        data-theme="luxe"
         className="sticky top-0 z-40"
         style={{
           background:

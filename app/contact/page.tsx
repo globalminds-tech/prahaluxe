@@ -1,4 +1,3 @@
-import { VideoBackdrop } from "@/components/store/video-backdrop";
 import { connection } from "next/server";
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "@/components/store/header";
@@ -26,8 +25,7 @@ export default async function ContactPage() {
   const categories = await categoryRepo.list().catch(() => []);
 
   return (
-    <div data-neutral="" className="min-h-screen flex flex-col isolate bg-black text-[#1C1712] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
-      <VideoBackdrop />
+    <div className="store-page min-h-screen flex flex-col isolate">
       <Header categories={categories} />
 
       <main className="flex-1 flex items-center border-b border-[#D8CEBE]">

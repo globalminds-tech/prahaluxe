@@ -1,18 +1,24 @@
 import { RoyalIntro } from "@/components/store/royal/royal-intro";
-import { RoyalHero } from "@/components/store/royal/royal-hero";
-import { RoyalCategories } from "@/components/store/royal/royal-categories";
-import { LiveProducts, hasTag } from "@/components/store/royal/live-products";
+import { hasTag } from "@/components/store/royal/live-products";
 import { ScrollEffects } from "@/components/effects/scroll-effects";
-import { SectionDivider } from "@/components/store/royal/section-divider";
-import { RoyalFooter } from "@/components/store/royal/royal-footer";
 import { Header } from "@/components/store/header";
+import { HomeHero } from "@/components/store/home/home-hero";
+import { HomeExperiences } from "@/components/store/home/home-experiences";
+import {
+  CategoryGrid,
+  CollectionGrid,
+  HomeFooter,
+  NewArrivals,
+  OurStory,
+  TrustBar,
+  type Collection,
+} from "@/components/store/home/home-sections";
 import type { StoreProductData } from "@/components/store/product-card";
 import { connection } from "next/server";
 import { productSlug } from "@/core/domain/entities/product";
 import { Money } from "@/core/domain/value-objects/money";
 import { CategoryRepository } from "@/infrastructure/categories/category-repository";
 import { container } from "@/infrastructure/di/container";
-import { TestimonialVideosSection } from "@/components/store/testimonial-videos-section";
 import { heroBannerRepository } from "@/infrastructure/hero-banner/hero-banner-repository";
 import { testimonialRepository } from "@/infrastructure/testimonials/testimonial-repository";
 
@@ -62,81 +68,113 @@ export default async function HomePage() {
     console.error("Storefront error loading products:", err);
   }
 
-  const pick = (word: string) => {
-    const tagged = storeProducts.filter((p) => hasTag(p, word));
-    return tagged.length > 0 ? tagged : storeProducts;
+  // Photographs for the hero and the collection cards come from the catalogue itself
+  const used = new Set<string>();
+  const photo = (...tests: ((p: StoreProductData) => boolean)[]) => {
+    for (const test of tests) {
+      const hit = storeProducts.find(
+        (p) => p.primaryImageUrl && !used.has(p.id) && test(p),
+      );
+      if (hit) {
+        used.add(hit.id);
+        return hit.primaryImageUrl;
+      }
+    }
+    return null;
   };
-  const bridalProducts = storeProducts.filter((p) => hasTag(p, "bridal"));
+  const inCategory = (name: string) => (p: StoreProductData) =>
+    (p.category ?? "").toLowerCase().includes(name);
+  const tagged = (word: string) => (p: StoreProductData) => hasTag(p, word);
+
+  // the hero needs a catalogue photo only when admin has no banner
+  const bannerSrc = heroBanner?.imageUrl?.trim();
+  const heroPhoto = bannerSrc
+    ? null
+    : photo(
+        (p) => inCategory("saree")(p) && hasTag(p, "featured"),
+        inCategory("saree"),
+      );
+  // Four fixed cards. Tagging a product with the card's name in admin puts its photo on the
+  // card and lists it on the page the card opens.
+  const collection = (
+    title: string,
+    cta: string,
+    tag: string,
+    focus: Collection["focus"],
+    ...fallback: ((p: StoreProductData) => boolean)[]
+  ): Collection => ({
+    title,
+    cta,
+    href: storeProducts.some(tagged(tag))
+      ? `/collections?tag=${tag}`
+      : "/collections?category=Saree",
+    image: photo(tagged(tag), ...fallback),
+    focus:
+      storeProducts.some(tagged(tag)) && tag !== "bridal" ? undefined : focus,
+  });
+  const named = (word: RegExp) => (p: StoreProductData) => word.test(p.name);
+  const collections: Collection[] = [
+    collection("Bridal", "Collection", "bridal", { at: "50% 8%", zoom: 1.2 }),
+    collection(
+      "Festive",
+      "Collection",
+      "festive",
+      { at: "50% 6%", zoom: 1.15 },
+      named(/lehang/i),
+    ),
+    collection(
+      "Traditional",
+      "Collection",
+      "traditional",
+      { at: "72% 6%", zoom: 1.25 },
+      named(/silk/i),
+      inCategory("saree"),
+    ),
+    collection(
+      "Everyday",
+      "Elegance",
+      "everyday",
+      { at: "58% 22%", zoom: 1.2 },
+      named(/anarkali/i),
+      inCategory("kurta"),
+    ),
+  ];
+
+  const fresh = storeProducts.filter((p) => hasTag(p, "newarrival"));
 
   return (
-    <div className="home-video isolate min-h-screen flex flex-col bg-black text-[#F5E9CC] selection:bg-[#C6A778]/25 selection:text-[#1C1712]">
+    <div className="lux min-h-screen flex flex-col">
       <ScrollEffects />
 
       {/* Opening curtains */}
       <RoyalIntro />
 
-      {/* 1. STORE HEADER */}
       <Header products={storeProducts} categories={categories} />
 
       <main className="flex-1">
-        {/* Royal black-and-gold stage: a centred column, as in the reference video */}
-        <div className="royal-stage">
-          {/* 2. HERO: the banner uploaded in admin */}
-          <RoyalHero banner={heroBanner} />
-
-          <div className="royal-sides">
-            {/* 3. SHOP BY CATEGORY */}
-            <RoyalCategories categories={categories} />
+        <HomeHero
+          photo={heroPhoto}
+          banner={
+            bannerSrc
+              ? {
+                  src: bannerSrc,
+                  alt: heroBanner?.title || "Praha Luxe banner",
+                  href: heroBanner?.primaryCtaLink || "/collections",
+                }
+              : null
+          }
+        />
+        <div className="lux-ivory lux-trust-row">
+          <div className="lux-wrap">
+            <TrustBar />
           </div>
-
-          <SectionDivider />
-
-          {/* 4. FEATURED COLLECTIONS */}
-          <LiveProducts
-            label="Featured collections"
-            title="Featured Collections"
-            subtitle="Explore our handpicked collections for every special occasion."
-            products={pick("featured")}
-            href="/collections"
-            cta="View All Collections"
-          />
-
-          <SectionDivider />
-
-          {/* 5. NEW ARRIVALS */}
-          <LiveProducts
-            label="New arrivals"
-            title="New Arrivals"
-            subtitle="Fresh additions to our exclusive collection."
-            products={pick("newarrival")}
-            href="/collections?tag=new_arrival"
-            cta="View All New Arrivals"
-          />
-
-          <SectionDivider />
-
-          {/* 6. SEASONAL HIGHLIGHTS (bridal campaign) */}
-          <LiveProducts
-            label="Bridal collection"
-            title="Bridal Collection"
-            subtitle="Exquisite ensembles for your most special day."
-            products={bridalProducts}
-            href="/collections?tag=bridal"
-            cta="Explore Bridal Collection"
-          />
-
-          <SectionDivider />
-
-          {/* 8. CLIENT STORIES: video testimonials */}
-          <div id="client-stories">
-            <TestimonialVideosSection testimonials={testimonials} />
-          </div>
-
-          <SectionDivider />
-
-          {/* 9. FOOTER */}
-          <RoyalFooter />
         </div>
+        <CategoryGrid categories={categories} />
+        <CollectionGrid items={collections} />
+        <NewArrivals products={fresh.length > 0 ? fresh : storeProducts} />
+        <OurStory />
+        <HomeExperiences stories={testimonials} />
+        <HomeFooter />
       </main>
     </div>
   );

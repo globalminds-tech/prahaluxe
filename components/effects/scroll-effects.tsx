@@ -9,6 +9,10 @@ import { useEffect, useRef } from "react";
 
 /** Section titles and cards that fly in from the sides when they are scrolled into view. */
 const FLY_IN = [
+  ".lux-title",
+  ".lux-cat",
+  ".lux-col",
+  ".lux-card",
   ".cat-title",
   ".royal-ptitle-flow",
   "#client-stories .text-center",

@@ -55,6 +55,8 @@ function convert(value) {
 const plugin = () => ({
   postcssPlugin: "ivory-theme",
   OnceExit(root) {
+    // the home page design keeps its champagne gold
+    if (/home-luxe\.css/.test(root.source?.input?.file ?? "")) return;
     root.walkDecls((decl) => {
       if (decl.value.includes("url(\"data:")) return;
       const next = convert(decl.value);

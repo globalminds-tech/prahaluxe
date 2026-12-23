@@ -123,7 +123,7 @@ export default async function CampaignOffersPage({ params }: PageProps) {
   const bannerImg = campaign.bannerImageUrl;
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-[#E8C77B] selection:bg-primary/20 selection:text-primary">
+    <div className="store-page min-h-screen flex flex-col">
       <Header products={allProducts} />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">

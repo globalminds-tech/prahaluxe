@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+  <defs>
+    <g id="f" fill="none" stroke-width="1.4">
+      <path d="M0-30c9 9 9 19 0 30-9-11-9-21 0-30ZM0 30c-9-9-9-19 0-30 9 11 9 21 0 30ZM-30 0c9-9 19-9 30 0-11 9-21 9-30 0ZM30 0c-9 9-19 9-30 0 11-9 21-9 30 0Z"/>
+      <path d="M-19-19c11 1 17 7 19 19-12-2-18-8-19-19ZM19-19c-1 11-7 17-19 19 2-12 8-18 19-19ZM19 19c-11-1-17-7-19-19 12 2 18 8 19 19ZM-19 19c1-11 7-17 19-19-2 12-8 18-19 19Z"/>
+      <circle r="4"/>
+    </g>
+  </defs>
+  <g stroke="#ffffff" opacity=".75"><use href="#f" x="46" y="46"/><use href="#f" x="136" y="136"/></g>
+  <g stroke="#b9975a" opacity=".10"><use href="#f" x="45" y="45"/><use href="#f" x="135" y="135"/></g>
+</svg>
