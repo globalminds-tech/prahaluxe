@@ -1767,8 +1767,9 @@ body:has([data-store-backdrop]) header[data-theme="dark"] {
   position: absolute;
   left: 0;
   right: 0;
-  top: -70px;
-  height: 260px;
+  top: -150px;
+  height: 420px;
+  filter: brightness(1.35);
 }
 .store-header-backdrop .royal-foot-corner {
   top: 6px;

@@ -57,7 +57,8 @@ export function StoreBackdrop() {
       >
         {/* taller than the header, so the folds keep the same soft shape as in the footer */}
         <div className="store-header-silk">
-          <Silk color="#000000" intro={false} />
+          {/* turned a little, so whole folds cross the short header as they do the footer */}
+          <Silk color="#000000" intro={false} rotation={0.4} />
         </div>
         <i className="royal-foot-corner royal-foot-corner-l" />
         <i className="royal-foot-corner royal-foot-corner-r" />
