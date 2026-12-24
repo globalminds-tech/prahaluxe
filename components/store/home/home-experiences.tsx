@@ -1,12 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { TestimonialVideo } from "@/core/domain/entities/testimonial";
 
 /** Customer Experiences: heading and the customer's video. */
 export function HomeExperiences({ stories }: { stories: TestimonialVideo[] }) {
   const [index, setIndex] = useState(0);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // plays by itself while on screen; browsers only allow that without sound
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    el.muted = true;
+    const seen = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) el.play().catch(() => {});
+        else el.pause();
+      },
+      { threshold: 0.35 },
+    );
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [index, stories.length]);
+
   if (stories.length === 0) return null;
   const story = stories[index % stories.length];
   const go = (step: number) =>
@@ -50,7 +68,10 @@ export function HomeExperiences({ stories }: { stories: TestimonialVideo[] }) {
           key={story.id}
           className="lux-exp-video"
           src={`${story.videoUrl}#t=0.5`}
+          ref={video}
           controls
+          muted
+          loop
           playsInline
           preload="metadata"
         />

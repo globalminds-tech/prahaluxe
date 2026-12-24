@@ -1,5 +1,6 @@
 import "server-only";
 import fs from "fs";
+import os from "os";
 import path from "path";
 import { unstable_cache } from "next/cache";
 import { env, requireEnv } from "../config/env";
@@ -19,7 +20,10 @@ interface DiskCacheData {
   cachedAt: number;
 }
 
-const DISK_CACHE_FILE = path.join(process.cwd(), ".next", "cache", "zoho-oauth-token.json");
+// Vercel only lets a function write to the temporary folder
+const DISK_CACHE_FILE = process.env.VERCEL
+  ? path.join(os.tmpdir(), "zoho-oauth-token.json")
+  : path.join(process.cwd(), ".next", "cache", "zoho-oauth-token.json");
 
 function readDiskCache(): DiskCacheData | null {
   try {
@@ -198,7 +202,9 @@ export class ZohoTokenProvider {
             config.ZOHO_CLIENT_SECRET,
             ZOHO_ACCOUNTS_URL,
           );
-        } catch {
+        } catch (cacheErr) {
+          // Zoho refusing us is not a cache problem: asking again only lengthens the block
+          if (/too many requests|Access Denied/i.test(String(cacheErr))) throw cacheErr;
           // Fallback to direct fetch if Next.js unstable_cache is unavailable
           result = await fetchZohoOAuthToken(
             config.ZOHO_REFRESH_TOKEN,

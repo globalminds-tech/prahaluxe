@@ -20,7 +20,7 @@ export default async function AdminLoginPage() {
       className="min-h-screen flex flex-col justify-center items-center px-4 py-12 relative overflow-hidden"
       style={{
         background:
-          "radial-gradient(circle at 50% 20%, rgba(247, 209, 116, 0.12) 0%, #000 60%)",
+          "radial-gradient(ellipse max(44rem, 42vw) 115% at 50% 8%, #e4d8c2 0%, #aaa08f 26%, #5a554c 52%, #1c1a17 76%, #000 100%)",
       }}
     >
       {/* Decorative ambient background motifs */}
@@ -38,7 +38,7 @@ export default async function AdminLoginPage() {
       <div className="w-full max-w-md flex items-center justify-between mb-6 relative z-10">
         <ReturnToStoreLink />
 
-        <div className="flex items-center gap-1.5 text-xs text-[#30251F]/80 font-mono bg-[#111111]/8 px-3 py-1.5 rounded-full border border-[#1C1712]/20 shadow-2xs">
+        <div className="flex items-center gap-1.5 text-xs text-[#30251F]/80 font-mono bg-[#111111]/8 px-3 py-1.5 rounded-full border border-[#1C1712]/20 shadow-2xs" style={{ background: "#0d0d0d" }}>
           <Shield className="h-3.5 w-3.5 text-[#1C1712]" />
           <span className="font-medium">Super Admin Portal</span>
         </div>
