@@ -200,7 +200,9 @@ html[data-intro-done] .praha-hero-playing {
 .praha-curtain-left::after {
   left: 0;
   width: var(--trim);
-  background: url("/intro/trim.png") 0 0 / var(--trim) auto repeat-y;
+  background:
+    url("/intro/trim.png?v=2") 0 0 / var(--trim) auto repeat-y,
+    linear-gradient(90deg, #030303 84%, transparent 84%);
 }
 
 .praha-curtain-right::before {
@@ -211,7 +213,9 @@ html[data-intro-done] .praha-hero-playing {
 .praha-curtain-right::after {
   right: 0;
   width: var(--trim);
-  background: url("/intro/trim.png") 0 0 / var(--trim) auto repeat-y;
+  background:
+    url("/intro/trim.png?v=2") 0 0 / var(--trim) auto repeat-y,
+    linear-gradient(90deg, #030303 84%, transparent 84%);
   transform: scaleX(-1);
 }
 

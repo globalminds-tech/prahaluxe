@@ -1,22 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { TestimonialVideo } from "@/core/domain/entities/testimonial";
 
-type Story = TestimonialVideo & {
-  customerName?: string | null;
-  location?: string | null;
-};
-
-/** Customer Experiences: heading, the customer's words, and their video. */
-export function HomeExperiences({ stories }: { stories: Story[] }) {
+/** Customer Experiences: heading and the customer's video. */
+export function HomeExperiences({ stories }: { stories: TestimonialVideo[] }) {
   const [index, setIndex] = useState(0);
   if (stories.length === 0) return null;
   const story = stories[index % stories.length];
   const go = (step: number) =>
     setIndex((i) => (i + step + stories.length) % stories.length);
-  const who = [story.customerName, story.location].filter(Boolean).join(", ");
 
   return (
     <section
@@ -31,8 +25,8 @@ export function HomeExperiences({ stories }: { stories: Story[] }) {
           Experiences
         </h2>
 
-        <div className="lux-exp-mid">
-          {stories.length > 1 && (
+        {stories.length > 1 && (
+          <div className="lux-exp-mid">
             <button
               type="button"
               className="lux-round"
@@ -41,17 +35,6 @@ export function HomeExperiences({ stories }: { stories: Story[] }) {
             >
               <ChevronLeft aria-hidden="true" />
             </button>
-          )}
-          <figure className="lux-quote">
-            <Quote aria-hidden="true" />
-            <blockquote>
-              {story.caption
-                ? story.caption
-                : "Watch this moment shared with Praha Luxe."}
-            </blockquote>
-            {who && <figcaption>– {who}</figcaption>}
-          </figure>
-          {stories.length > 1 && (
             <button
               type="button"
               className="lux-round"
@@ -60,8 +43,8 @@ export function HomeExperiences({ stories }: { stories: Story[] }) {
             >
               <ChevronRight aria-hidden="true" />
             </button>
-          )}
-        </div>
+          </div>
+        )}
 
         <video
           key={story.id}

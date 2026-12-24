@@ -2,12 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-/** The curtains hang, are tied back, hold, then leave the screen (seconds). */
+/** The curtains hang closed, then open and leave the screen in one movement (seconds). */
 export const TIE_AT = 1.2;
-const TIE_FOR = 1.4;
-const LEAVE_AT = 3.4;
-const LEAVE_FOR = 1.1;
-export const CURTAIN_FOR = LEAVE_AT + LEAVE_FOR;
+const OPEN_FOR = 2.6;
+export const CURTAIN_FOR = TIE_AT + OPEN_FOR;
 /** Height of the tie-back, as a share of the screen. */
 const TIE_Y = 0.68;
 
@@ -17,24 +15,27 @@ const smooth = (t: number) => {
 };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
-/** How much the tassels swing: not at all while closed, fully once it is opening. */
+/** Not at all while the curtains are closed, fully once they are opening. */
 const floating = (time: number) => smooth((time - TIE_AT) / 0.5);
 
 /** Distance of a curtain's inner edge from its side of the screen, as a share of the width. */
 function edgeAt(v: number, side: number, time: number) {
-  const tie = smooth((time - TIE_AT) / TIE_FOR);
-  const leave = smooth((time - LEAVE_AT) / LEAVE_FOR);
-  const tied =
+  const open = smooth((time - TIE_AT) / OPEN_FOR);
+  const swept =
     v < TIE_Y
       ? 0.12 + 0.265 * (1 - Math.pow(Math.max(0, v) / TIE_Y, 1.9))
       : 0.12 + (v - TIE_Y) * 0.25;
-  return mix(mix(0.5, tied, tie), -0.12, leave);
+  // a curve from closed to gone that leans through the swept shape, so it never stops there
+  return (
+    (1 - open) * (1 - open) * 0.5 +
+    2 * open * (1 - open) * swept -
+    open * open * 0.12
+  );
 }
 
 type Art = {
   velvet: HTMLImageElement;
-  border: HTMLImageElement;
-  tassel: HTMLImageElement;
+  trim: HTMLImageElement;
   tie: HTMLImageElement;
 };
 
@@ -92,10 +93,17 @@ function drawCurtain(
     return;
   }
 
-  // the design lies along the screen's own side, and only moves once the cloth has left it
-  const inset = art.border.height * scale * 0.85 - 6 * scale;
-  const trim = (y: number) => Math.min(x(y), inset);
-  drawBorder(ctx, art.border, trim, -20, height + 20, scale);
+  // the design is the same still picture, in the same place, as the one the page arrives with
+  // (.praha-curtain-panel in globals.css). It goes off the side together with the curtain, keeping its shape
+  const tileW = 104 * 0.85 * scale;
+  const tileH = (tileW * art.trim.height) / art.trim.width;
+  // as on the live site: it stays put until the cloth reaches it, then leaves at the same speed
+  const reach = x(height * 0.4) - tileW * 0.84;
+  const shift = Math.max(-tileW, Math.min(0, reach));
+  ctx.fillStyle = "#030303";
+  ctx.fillRect(shift - 2, 0, tileW * 0.84 + 2, height);
+  for (let y = 0; y < height; y += tileH)
+    ctx.drawImage(art.trim, shift, y, tileW, tileH);
 
   // a thread of light along the edge, so it stands clear of the dark parts of the page
   ctx.save();
@@ -109,27 +117,8 @@ function drawCurtain(
   ctx.stroke();
   ctx.restore();
 
-  // small tassels hanging from the edge
-  const tw = art.tassel.width * 0.85 * scale;
-  const th = art.tassel.height * 0.85 * scale;
-  let i = 0;
-  for (let y = 30 * scale; y < height - 10; y += 46 * scale, i++) {
-    ctx.save();
-    // inside its own curtain, so the two rows sit side by side when closed
-    ctx.translate(trim(y) - tw * 0.4, y);
-    const trail =
-      (x(y) - edgeAt(y / height, side, time - 0.12) * width) / width;
-    ctx.rotate(
-      0.16 * floating(time) * Math.sin(time * 3 + i * 0.7 + side) +
-        Math.max(-0.7, Math.min(0.7, trail * 7)),
-    );
-    ctx.drawImage(art.tassel, -tw / 2, -2, tw, th);
-    ctx.restore();
-  }
-
   // the tassel tie that holds it back
-  const tied =
-    smooth((time - TIE_AT - 0.5) / 0.6) * (1 - smooth((time - LEAVE_AT) / 0.6));
+  const tied = smooth((time - TIE_AT - 0.4) / 0.6);
   if (tied > 0) {
     const y = TIE_Y * height;
     const h = Math.min(height * 0.3, 300 * scale);
@@ -143,49 +132,9 @@ function drawCurtain(
   }
 }
 
-/** The gold border laid along a curve, a few pixels at a time. */
-function drawBorder(
-  ctx: CanvasRenderingContext2D,
-  border: HTMLImageElement,
-  x: (y: number) => number,
-  from: number,
-  to: number,
-  scale: number,
-) {
-  const h = border.height * scale * 0.85;
-  const step = 4;
-  let along = 0;
-  for (let y = from; y < to; y += step) {
-    const dx = x(y + step) - x(y);
-    const length = Math.hypot(dx, step);
-    const size = length / (scale * 0.85);
-    // there and back along the artwork, so it repeats without a seam
-    const at = along % (2 * (border.width - size));
-    const sx = at < border.width - size ? at : 2 * (border.width - size) - at;
-    along += size;
-    ctx.save();
-    ctx.translate(x(y), y);
-    ctx.rotate(Math.atan2(step, dx));
-    // turned over, so the gold edge sits on the edge and the scrolls reach into the velvet
-    ctx.scale(1, -1);
-    ctx.drawImage(
-      border,
-      Math.max(0, sx),
-      0,
-      size,
-      border.height,
-      0,
-      -(h - 6 * scale),
-      length + 1.2,
-      h,
-    );
-    ctx.restore();
-  }
-}
-
 /**
- * The opening curtains: black velvet with a gold border and tassels. The cloth hangs smooth; only
- * the tassels swing, while the curtains are tied back in a sweep and drawn off the screen. `onStart` fires with the first picture.
+ * The opening curtains: black velvet with a still gold border down each side of the screen. The
+ * cloth is gathered and drawn off in one movement. `onStart` fires with the first picture.
  */
 export function VelvetCurtain({ onStart }: { onStart: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -206,12 +155,11 @@ export function VelvetCurtain({ onStart }: { onStart: () => void }) {
 
     Promise.all([
       load("/curtain-black.webp"),
-      load("/intro/border.png"),
-      load("/intro/tassel.png"),
+      load("/intro/trim.png?v=2"),
       load("/intro/tie.png"),
-    ]).then(([velvet, border, tassel, tie]) => {
+    ]).then(([velvet, trim, tie]) => {
       if (gone) return;
-      const art = { velvet, border, tassel, tie };
+      const art = { velvet, trim, tie };
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
       let start = 0;
 

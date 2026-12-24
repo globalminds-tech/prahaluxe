@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Silk from "./silk/Silk";
+import { DeferredSilk } from "./silk/DeferredSilk";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -138,7 +138,7 @@ export function Header({ products = [], categories }: HeaderProps) {
         <div className="lux-head-silk" aria-hidden="true">
           {/* taller than the header and turned a little, so whole folds cross it */}
           <div>
-            <Silk color="#000000" intro={false} rotation={0.4} />
+            <DeferredSilk color="#000000" intro={false} rotation={0.4} />
           </div>
         </div>
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8 xl:px-12">

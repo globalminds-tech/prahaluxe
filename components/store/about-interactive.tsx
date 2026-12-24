@@ -13,7 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-type StoryTabKey = "story" | "smitha" | "sridevi";
+type StoryTabKey = "story" | "smitha";
 
 const STORY_TABS: {
   key: StoryTabKey;
@@ -37,14 +37,6 @@ const STORY_TABS: {
     title: "A strong operational & boutique foundation",
     description:
       "Smitha brings her experience from the logistics industry alongside hands-on experience managing a boutique, giving PRAHA LUXE precision, reliability, and an eye for timeless craftsmanship.",
-  },
-  {
-    key: "sridevi",
-    label: "Sridevi Sriram",
-    eyebrow: "Co-Founder · Creative & Marketing",
-    title: "Blending culture, people & contemporary trends",
-    description:
-      "A teacher-turned-entrepreneur with a rich background in marketing and education, Sridevi pairs creativity with a deep understanding of style, culture, and what makes every customer feel celebrated.",
   },
 ];
 
@@ -97,7 +89,7 @@ export function AboutInteractive() {
   };
 
   return (
-    <main className="flex-1 relative overflow-hidden pt-4 sm:pt-5 pb-6 sm:pb-8">
+    <main className="flex-1 relative overflow-hidden pt-[calc(clamp(16px,2.6vw,42px)+1rem)] pb-6 sm:pb-8">
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[640px] bg-gradient-to-b from-[#C6A778]/12 via-[#B5945B]/5 to-transparent rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-4 sm:px-6 md:px-8 max-w-6xl relative z-10 space-y-5">

@@ -19,9 +19,7 @@ export function RoyalIntro() {
   // fetch the curtain artwork with the page, so it is there to be seen first
   for (const art of [
     "/curtain-black.webp",
-    "/intro/trim.png",
-    "/intro/border.png",
-    "/intro/tassel.png",
+    "/intro/trim.png?v=2",
     "/intro/tie.png",
   ])
     preload(art, { as: "image", fetchPriority: "high" });
