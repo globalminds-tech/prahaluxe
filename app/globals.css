@@ -171,31 +171,60 @@ html[data-intro-done] .praha-hero-playing {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.5%;
-  background-color: #000000;
-  background-image: url("/curtain-black.webp");
-  background-size: 200% 100%;
+  width: 50%;
+  --trim: clamp(84px, 9.8vw, 133px);
   will-change: transform;
 }
 
 .praha-curtain-left {
   left: 0;
-  background-position: left center;
-  box-shadow: 2vw 0 5vw rgba(0, 0, 0, 0.85);
+}
+
+/* the same velvet and trim the moving curtains start with */
+.praha-curtain-panel::before,
+.praha-curtain-panel::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.praha-curtain-panel::before {
+  left: 0;
+  right: 0;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.52), rgba(0, 0, 0, 0.52)),
+    #000 url("/curtain-black.webp") 2.1% 0 / 209.3% 100%;
+}
+
+.praha-curtain-left::after {
+  left: 0;
+  width: var(--trim);
+  background: url("/intro/trim.png") 0 0 / var(--trim) auto repeat-y;
+}
+
+.praha-curtain-right::before {
+  background-position: 0 0, 97.9% 0;
+  transform: scaleX(-1);
+}
+
+.praha-curtain-right::after {
+  right: 0;
+  width: var(--trim);
+  background: url("/intro/trim.png") 0 0 / var(--trim) auto repeat-y;
+  transform: scaleX(-1);
 }
 
 .praha-curtain-right {
   right: 0;
-  background-position: right center;
-  box-shadow: -2vw 0 5vw rgba(0, 0, 0, 0.85);
 }
 
 .praha-hero-playing .praha-curtain-left {
-  animation: prahaCurtainLeft 1.75s cubic-bezier(0.76, 0, 0.24, 1) 1.65s forwards;
+  animation: prahaCurtainLeft 1.75s cubic-bezier(0.76, 0, 0.24, 1) 12s forwards;
 }
 
 .praha-hero-playing .praha-curtain-right {
-  animation: prahaCurtainRight 1.75s cubic-bezier(0.76, 0, 0.24, 1) 1.65s forwards;
+  animation: prahaCurtainRight 1.75s cubic-bezier(0.76, 0, 0.24, 1) 12s forwards;
 }
 
 .praha-hero-playing .praha-intro-logo {

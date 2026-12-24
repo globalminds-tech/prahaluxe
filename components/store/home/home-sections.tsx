@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Silk from "../silk/Silk";
 import {
   ArrowRight,
   Award,
@@ -281,6 +282,10 @@ const FOOTER = [
 export function HomeFooter() {
   return (
     <footer aria-label="Praha Luxe footer" className="lux-black lux-foot">
+      {/* moving black silk behind the footer */}
+      <div className="lux-foot-silk" aria-hidden="true">
+        <Silk color="#000000" intro={false} />
+      </div>
       <div className="lux-wrap lux-foot-grid">
         <Link href="/" className="lux-foot-logo">
           {/* eslint-disable-next-line @next/next/no-img-element */}

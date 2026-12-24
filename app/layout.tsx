@@ -66,8 +66,10 @@ export const viewport: Viewport = {
 
 // The opening curtain plays every time the home page is loaded afresh (not when moving to it from another page).
 const introScript = `(function(){var d=document.documentElement;
-function done(){d.setAttribute("data-intro-done","")}
-if(location.pathname!=="/")done();else setTimeout(done,3600)})()`;
+function done(){d.setAttribute("data-intro-done","");d.removeAttribute("data-logo-flying")}
+// a reload would otherwise come back scrolled down, with the curtains opening on the footer
+if(location.pathname==="/"){history.scrollRestoration="manual";scrollTo(0,0);addEventListener("pagehide",function(){history.scrollRestoration="manual"})}
+if(location.pathname!=="/")done();else setTimeout(done,15000)})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
