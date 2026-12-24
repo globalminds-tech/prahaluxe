@@ -304,7 +304,7 @@ export function CategoryManager({ initialCategories }: CategoryManagerProps) {
                   )}
 
                   <div className="absolute top-1.5 right-1.5 flex flex-col items-end gap-1">
-                    <Badge className="bg-[#FFFCF5]/95 text-[#30251F] text-[9px] font-mono border border-[#D5CCBB] backdrop-blur-xs px-1.5 py-0 shadow-2xs">
+                    <Badge className="bg-[#FFFCF5]/95 text-[#30251F] text-[9px] font-mono border border-[#D5CCBB] backdrop-blur-xs px-1.5 py-0 shadow-2xs" style={{ color: "#111111" }}>
                       {cat.slug}
                     </Badge>
                     {cat.parentId && (

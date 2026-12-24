@@ -6,12 +6,11 @@ import { HomeHero } from "@/components/store/home/home-hero";
 import { HomeExperiences } from "@/components/store/home/home-experiences";
 import {
   CategoryGrid,
-  CollectionGrid,
   HomeFooter,
   NewArrivals,
   OurStory,
   TrustBar,
-  type Collection,
+  TagSection,
 } from "@/components/store/home/home-sections";
 import type { StoreProductData } from "@/components/store/product-card";
 import { connection } from "next/server";
@@ -21,6 +20,44 @@ import { CategoryRepository } from "@/infrastructure/categories/category-reposit
 import { container } from "@/infrastructure/di/container";
 import { heroBannerRepository } from "@/infrastructure/hero-banner/hero-banner-repository";
 import { testimonialRepository } from "@/infrastructure/testimonials/testimonial-repository";
+
+/** The preset tags' order on the homepage; tags typed in admin follow, by name. */
+const TAG_ORDER = [
+  "featured",
+  "bestseller",
+  "bridal",
+  "handcrafted",
+  "limitededition",
+];
+
+/** A homepage section for every tag in use. New arrivals have their own band above. */
+function sectionsByTag(products: StoreProductData[]) {
+  const byTag = new Map<
+    string,
+    { tag: string; title: string; products: StoreProductData[] }
+  >();
+  for (const product of products) {
+    for (const tag of product.tags) {
+      const key = tag.replace(/[^a-z0-9]/gi, "").toLowerCase();
+      if (!key || key.startsWith("newarrival")) continue;
+      const section = byTag.get(key) ?? {
+        tag,
+        title: tag
+          .replace(/[_-]+/g, " ")
+          .trim()
+          .replace(/\b\w/g, (c) => c.toUpperCase()),
+        products: [],
+      };
+      if (!section.products.includes(product)) section.products.push(product);
+      byTag.set(key, section);
+    }
+  }
+  const rank = (key: string) =>
+    TAG_ORDER.includes(key) ? TAG_ORDER.indexOf(key) : TAG_ORDER.length;
+  return [...byTag]
+    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b))
+    .map(([, section]) => section);
+}
 
 export const instant = false;
 
@@ -68,86 +105,19 @@ export default async function HomePage() {
     console.error("Storefront error loading products:", err);
   }
 
-  // Photographs for the hero and the collection cards come from the catalogue itself
-  const used = new Set<string>();
-  const photo = (...tests: ((p: StoreProductData) => boolean)[]) => {
-    for (const test of tests) {
-      const hit = storeProducts.find(
-        (p) => p.primaryImageUrl && !used.has(p.id) && test(p),
-      );
-      if (hit) {
-        used.add(hit.id);
-        return hit.primaryImageUrl;
-      }
-    }
-    return null;
-  };
-  const inCategory = (name: string) => (p: StoreProductData) =>
-    (p.category ?? "").toLowerCase().includes(name);
-  const tagged = (word: string) => (p: StoreProductData) => hasTag(p, word);
-
   // the hero needs a catalogue photo only when admin has no banner
   const bannerSrc = heroBanner?.imageUrl?.trim();
+  const sarees = storeProducts.filter(
+    (p) =>
+      p.primaryImageUrl && (p.category ?? "").toLowerCase().includes("saree"),
+  );
   const heroPhoto = bannerSrc
     ? null
-    : photo(
-        (p) => inCategory("saree")(p) && hasTag(p, "featured"),
-        inCategory("saree"),
-      );
-  // Four fixed cards. Tagging a product with the card's name in admin puts its photo on the
-  // card and lists it on the page the card opens.
-  const collection = (
-    title: string,
-    cta: string,
-    tag: string,
-    focus: Collection["focus"],
-    ...fallback: ((p: StoreProductData) => boolean)[]
-  ): Collection => {
-    const hasTagged = storeProducts.some(tagged(tag));
-    const image = photo(tagged(tag), ...fallback);
-    // with nothing tagged yet, open the category of the product in the picture
-    const category = storeProducts.find((p) => p.primaryImageUrl === image)?.category;
-    return {
-      title,
-      cta,
-      href: hasTagged
-        ? `/collections?tag=${tag}`
-        : category
-          ? `/collections?category=${encodeURIComponent(category)}`
-          : "/collections",
-      image,
-      focus: hasTagged && tag !== "bridal" ? undefined : focus,
-    };
-  };
-  const named = (word: RegExp) => (p: StoreProductData) => word.test(p.name);
-  const collections: Collection[] = [
-    collection("Bridal", "Collection", "bridal", { at: "50% 8%", zoom: 1.2 }),
-    collection(
-      "Festive",
-      "Collection",
-      "festive",
-      { at: "50% 6%", zoom: 1.15 },
-      named(/lehang/i),
-    ),
-    collection(
-      "Traditional",
-      "Collection",
-      "traditional",
-      { at: "72% 6%", zoom: 1.25 },
-      named(/silk/i),
-      inCategory("saree"),
-    ),
-    collection(
-      "Everyday",
-      "Elegance",
-      "everyday",
-      { at: "58% 22%", zoom: 1.2 },
-      named(/anarkali/i),
-      inCategory("kurta"),
-    ),
-  ];
+    : ((sarees.find((p) => hasTag(p, "featured")) ?? sarees[0])
+        ?.primaryImageUrl ?? null);
 
   const fresh = storeProducts.filter((p) => hasTag(p, "newarrival"));
+  const tagSections = sectionsByTag(storeProducts);
 
   return (
     <div className="lux min-h-screen flex flex-col">
@@ -177,8 +147,10 @@ export default async function HomePage() {
           </div>
         </div>
         <CategoryGrid categories={categories} />
-        <CollectionGrid items={collections} />
         <NewArrivals products={fresh.length > 0 ? fresh : storeProducts} />
+        {tagSections.map((section) => (
+          <TagSection key={section.tag} {...section} />
+        ))}
         <OurStory />
         <HomeExperiences stories={testimonials} />
         <HomeFooter />

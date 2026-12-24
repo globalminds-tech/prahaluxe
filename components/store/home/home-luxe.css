@@ -1196,3 +1196,13 @@ nav[aria-label="Mobile Bottom Navigation"] a[aria-current="page"] * {
   z-index: -1;
   pointer-events: none;
 }
+
+/* Wishlist heart on a product photo: the theme's recolouring made it ivory on ivory */
+:root:root .wish-heart {
+  background: #fff !important;
+  color: #111 !important;
+  border: 1px solid #c6a15b !important;
+}
+:root:root .wish-heart[aria-label^="Remove"] {
+  color: #dc2626 !important;
+}

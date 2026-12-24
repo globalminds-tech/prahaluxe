@@ -141,18 +141,32 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
   );
 }
 
-export interface Collection {
-  title: string;
-  cta: string;
-  href: string;
-  image: string | null;
-  /** Where the face sits in the photo, and how far to close in on it. */
-  focus?: { at: string; zoom: number };
+/** New arrivals, on the black band. */
+export function NewArrivals({ products }: { products: StoreProductData[] }) {
+  return (
+    <PhotoBand
+      title="New Arrivals"
+      href="/collections?tag=new_arrival"
+      products={products}
+    />
+  );
 }
 
-export function CollectionGrid({ items }: { items: Collection[] }) {
+/** Tall photo cards on the black band. */
+function PhotoBand({
+  title,
+  href,
+  products,
+}: {
+  title: string;
+  href: string;
+  products: StoreProductData[];
+}) {
+  const items = products.slice(0, 4);
+  if (items.length === 0) return null;
+
   return (
-    <section aria-label="Featured collections" className="lux-featured">
+    <section aria-label={title} className="lux-featured">
       {/* the curved gold edge, raised in the middle to carry the heading */}
       <svg
         className="lux-wave"
@@ -170,56 +184,61 @@ export function CollectionGrid({ items }: { items: Collection[] }) {
         />
       </svg>
       <div className="lux-wrap">
-        <SectionTitle title="Featured Collections" />
+        <SectionTitle title={title} />
         <ul className="lux-cols">
-          {items.map((item) => (
-            <li key={item.title}>
-              <Link href={item.href} className="lux-col">
-                {item.image && (
+          {items.map((p) => (
+            <li key={p.id}>
+              <Link href={`/products/${p.slug}`} className="lux-col">
+                {p.primaryImageUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={item.image}
-                    alt=""
-                    loading="lazy"
-                    style={
-                      item.focus && {
-                        objectPosition: item.focus.at,
-                        transformOrigin: item.focus.at,
-                        transform: `scale(${item.focus.zoom})`,
-                      }
-                    }
-                  />
+                  <img src={p.primaryImageUrl} alt="" loading="lazy" />
                 )}
                 <span className="lux-col-text">
-                  <strong className="font-serif">{item.title}</strong>
+                  <strong className="font-serif">{p.name}</strong>
                   <span>
-                    {item.cta} <ArrowRight aria-hidden="true" />
+                    Shop Now <ArrowRight aria-hidden="true" />
                   </span>
                 </span>
               </Link>
             </li>
           ))}
         </ul>
+        <p style={{ marginTop: 18, textAlign: "center" }}>
+          <Link href={href} style={{ color: "#f5efe3" }}>
+            View All
+          </Link>
+        </p>
       </div>
     </section>
   );
 }
 
-export function NewArrivals({ products }: { products: StoreProductData[] }) {
-  const items = products.slice(0, 4);
-  if (items.length === 0) return null;
+/** One row for a product tag chosen in admin. */
+export function TagSection({
+  title,
+  tag,
+  products,
+}: {
+  title: string;
+  tag: string;
+  products: StoreProductData[];
+}) {
+  const href = `/collections?tag=${encodeURIComponent(tag)}`;
+  if (tag.replace(/[^a-z0-9]/gi, "").toLowerCase() === "bestseller") {
+    return <PhotoBand title={title} href={href} products={products} />;
+  }
 
   return (
-    <section aria-label="New arrivals" className="lux-ivory lux-block">
+    <section aria-label={title} className="lux-ivory lux-block">
       <div className="lux-wrap">
         <div className="lux-head-row">
-          <SectionTitle title="New Arrivals" />
-          <Link href="/collections?tag=new_arrival" className="lux-viewall">
+          <SectionTitle title={title} />
+          <Link href={href} className="lux-viewall">
             View All <ArrowRight aria-hidden="true" />
           </Link>
         </div>
         <ul className="lux-products">
-          {items.map((p) => (
+          {products.slice(0, 4).map((p) => (
             <li key={p.id} className="lux-card">
               <ProductCard product={p} />
             </li>

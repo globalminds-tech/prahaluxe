@@ -134,7 +134,7 @@ export function ProductCard({ product, darkSurface = false }: ProductCardProps) 
           type="button"
           onClick={handleToggleWishlist}
           aria-label={isFavorited ? "Remove from wishlist" : "Add to wishlist"}
-          className={`absolute top-2 right-2 z-10 h-7 w-7 sm:h-8 sm:w-8 rounded-full flex items-center justify-center transition-all ${
+          className={`wish-heart absolute top-2 right-2 z-10 h-7 w-7 sm:h-8 sm:w-8 rounded-full flex items-center justify-center transition-all ${
             isFavorited
               ? "bg-[#FFFDF8]/95 text-red-500 shadow-sm border border-[#D8CEBE]"
               : "bg-[#FFFDF8]/90 text-[#9E7D45] hover:bg-[#FFFDF8] hover:text-[#1C1712] border border-[#D8CEBE]/80 shadow-xs backdrop-blur-xs"
