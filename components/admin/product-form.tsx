@@ -78,6 +78,7 @@ interface ProductFormProps {
   availableCategories?: Category[];
   availableVendors?: Array<{ id: string; name: string }>;
   hideCostPriceAndVendor?: boolean;
+  existingTags?: string[];
 }
 
 const COMMON_TAGS = ["featured", "new_arrival", "bestseller", "bridal", "handcrafted", "limited_edition"];
@@ -156,6 +157,7 @@ export function ProductForm({
   availableCategories = [],
   availableVendors = [],
   hideCostPriceAndVendor = false,
+  existingTags = [],
 }: ProductFormProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -194,6 +196,14 @@ export function ProductForm({
   // Tags State
   const [tags, setTags] = useState<string[]>(initialData?.tags ?? []);
   const [customTagInput, setCustomTagInput] = useState("");
+
+  // Preset tags, tags other products already use, and this product's own
+  const tagKey = (tag: string) => tag.replace(/[^a-z0-9]/gi, "").toLowerCase();
+  const tagChoices = new Map(COMMON_TAGS.map((tag) => [tagKey(tag), tag]));
+  for (const tag of existingTags) {
+    if (!tagChoices.has(tagKey(tag))) tagChoices.set(tagKey(tag), tag);
+  }
+  for (const tag of tags) tagChoices.set(tagKey(tag), tag);
 
   // Saree Quiz Attributes State
   const [fabric, setFabric] = useState(initialData?.attributes?.fabric ?? "");
@@ -997,12 +1007,12 @@ export function ProductForm({
             <CardHeader className="pb-3">
               <CardTitle className="text-base font-semibold">Display Tags</CardTitle>
               <CardDescription>
-                Tag products for homepage spotlights, new arrivals section, and curated collections.
+                Each selected tag shows the product in that homepage section. Click a selected tag (×) to remove it, then save.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex flex-wrap gap-2">
-                {COMMON_TAGS.map((tag) => {
+                {[...tagChoices.values()].map((tag) => {
                   const selected = tags.includes(tag);
                   return (
                     <button
@@ -1017,6 +1027,7 @@ export function ProductForm({
                     >
                       {selected ? <Check className="h-3 w-3" /> : <Plus className="h-3 w-3 text-muted-foreground" />}
                       <span className="capitalize">{tag.replace(/_/g, " ")}</span>
+                      {selected && <X className="h-3 w-3" aria-label="Remove tag" />}
                     </button>
                   );
                 })}

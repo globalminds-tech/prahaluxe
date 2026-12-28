@@ -13,10 +13,15 @@ export const metadata: Metadata = {
 
 export default async function NewProductPage() {
   await connection();
-  const [categories, vendors, session] = await Promise.all([
+  const [categories, vendors, session, existingTags] = await Promise.all([
     categoryRepository.list(),
     container.getVendors(),
     container.adminAuth.getCurrentSession(),
+    container
+      .listProducts()
+      .execute({})
+      .then((products) => [...new Set(products.flatMap((p) => p.tags))])
+      .catch(() => [] as string[]),
   ]);
 
   const isManager = session?.role === "manager" || Boolean(session?.hideZohoBooks);
@@ -29,6 +34,7 @@ export default async function NewProductPage() {
         availableCategories={categories}
         availableVendors={vendors}
         hideCostPriceAndVendor={isManager}
+        existingTags={existingTags}
       />
     </div>
   );

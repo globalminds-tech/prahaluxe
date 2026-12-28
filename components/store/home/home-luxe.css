@@ -1206,3 +1206,19 @@ nav[aria-label="Mobile Bottom Navigation"] a[aria-current="page"] * {
 :root:root .wish-heart[aria-label^="Remove"] {
   color: #dc2626 !important;
 }
+
+/* The former black sections on the category section's ivory; curve, arrows and cards stay */
+.lux.lux .lux-featured,
+.lux.lux .lux-story-copy {
+  background: var(--ivory);
+  color: var(--on-light);
+}
+.lux.lux .lux-featured .lux-title h2,
+.lux.lux .lux-featured .lux-viewall-center,
+.lux.lux .lux-story-copy :is(h2, p) {
+  color: var(--on-light);
+}
+/* the photo cards stay dark, so their lettering stays light */
+.lux.lux .lux-featured .lux-col {
+  color: var(--on-dark);
+}

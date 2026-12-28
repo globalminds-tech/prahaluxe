@@ -148,8 +148,9 @@ export default async function HomePage() {
         </div>
         <CategoryGrid categories={categories} />
         <NewArrivals products={fresh.length > 0 ? fresh : storeProducts} />
-        {tagSections.map((section) => (
-          <TagSection key={section.tag} {...section} />
+        {/* rows take turns: photo cards after product cards */}
+        {tagSections.map((section, i) => (
+          <TagSection key={section.tag} {...section} dark={i % 2 === 1} />
         ))}
         <OurStory />
         <HomeExperiences stories={testimonials} />

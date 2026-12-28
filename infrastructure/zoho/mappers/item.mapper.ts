@@ -337,7 +337,8 @@ export class ZohoItemMapper {
       });
     }
 
-    if (props.tags && props.tags.length > 0) {
+    // an empty list is sent on update too, so removing the last tag clears it in Zoho
+    if (props.tags && (props.tags.length > 0 || isUpdate)) {
       customFields.push({
         api_name: "cf_display_tags",
         value: props.tags.join(", "),

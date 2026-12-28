@@ -204,7 +204,7 @@ function PhotoBand({
           ))}
         </ul>
         <p style={{ marginTop: 18, textAlign: "center" }}>
-          <Link href={href} style={{ color: "#f5efe3" }}>
+          <Link href={href} className="lux-viewall-center">
             View All
           </Link>
         </p>
@@ -218,13 +218,15 @@ export function TagSection({
   title,
   tag,
   products,
+  dark,
 }: {
   title: string;
   tag: string;
   products: StoreProductData[];
+  dark: boolean;
 }) {
   const href = `/collections?tag=${encodeURIComponent(tag)}`;
-  if (tag.replace(/[^a-z0-9]/gi, "").toLowerCase() === "bestseller") {
+  if (dark) {
     return <PhotoBand title={title} href={href} products={products} />;
   }
 
