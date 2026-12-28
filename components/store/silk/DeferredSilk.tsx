@@ -1,17 +1,35 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState, type ComponentProps } from "react";
+import { useEffect, useRef, useState, type ComponentProps } from "react";
 import type Silk from "./Silk";
 
 const LazySilk = dynamic(() => import("./Silk"), { ssr: false });
 
 /**
  * The moving silk, started only once the page has loaded (and the opening curtain has gone), so
- * its shader never competes with the content. The black header or footer shows until then.
+ * its shader never competes with the content, and only when it is near the screen. The black
+ * header or footer shows until then.
  */
 export function DeferredSilk(props: ComponentProps<typeof Silk>) {
   const [ready, setReady] = useState(false);
+  const [near, setNear] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        observer.disconnect();
+      },
+      { rootMargin: "300px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -40,5 +58,9 @@ export function DeferredSilk(props: ComponentProps<typeof Silk>) {
   }, []);
 
   // one pixel per CSS pixel is plenty for soft folds, and a quarter of the work on a phone
-  return ready ? <LazySilk {...props} dpr={1} /> : null;
+  return (
+    <div ref={box} style={{ width: "100%", height: "100%" }}>
+      {ready && near ? <LazySilk {...props} dpr={1} /> : null}
+    </div>
+  );
 }

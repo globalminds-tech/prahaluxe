@@ -1,4 +1,4 @@
-/* Silk background from React Bits (https://reactbits.dev), unmodified apart from this header.
+/* Silk background from React Bits (https://reactbits.dev), changed only to compile its shaders without blocking the page.
 MIT + Commons Clause License Condition v1.0
 
 Copyright (c) 2026 David Haz
@@ -281,9 +281,8 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
-  gl.deleteShader(shader);
-  return null;
+  // asking for the status here would wait for the compiler; a failure shows up in `linked`
+  return shader;
 };
 
 const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | null => {
@@ -297,17 +296,30 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    gl.deleteProgram(program);
-    return null;
+  return { program, uniforms: {} };
+};
+
+/** Resolves once the driver has finished with the programs, without blocking meanwhile. */
+const linked = async (gl: WebGL2RenderingContext, programs: Program[]) => {
+  const parallel = gl.getExtension('KHR_parallel_shader_compile');
+  while (
+    parallel &&
+    !gl.isContextLost() &&
+    !programs.every(p => gl.getProgramParameter(p.program, parallel.COMPLETION_STATUS_KHR))
+  ) {
+    await new Promise(resolve => setTimeout(resolve, 50));
   }
+  return programs.every(p => gl.getProgramParameter(p.program, gl.LINK_STATUS));
+};
+
+const readUniforms = (gl: WebGL2RenderingContext, { program, uniforms: into }: Program) => {
   const uniforms: Uniforms = {};
   const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(program, i);
     if (info) uniforms[info.name.replace(/\[0\]$/, '')] = gl.getUniformLocation(program, info.name);
   }
-  return { program, uniforms };
+  Object.assign(into, uniforms);
 };
 
 const Silk = ({
@@ -377,6 +389,8 @@ const Silk = ({
     const fieldProgram = link(gl, FIELD);
     const compositeProgram = link(gl, COMPOSITE);
     if (!fieldProgram || !compositeProgram) return undefined;
+    let ready = false;
+    let disposed = false;
 
     const buffer = gl.createBuffer();
     const vao = gl.createVertexArray();
@@ -462,6 +476,7 @@ const Silk = ({
     };
 
     const render = () => {
+      if (!ready) return;
       const s = settingsRef.current;
       const unfold = ease(state.intro);
       const presence = 1 - Math.pow(1 - state.intro, 3);
@@ -507,7 +522,7 @@ const Silk = ({
 
     const frame = (now: number) => {
       raf = 0;
-      if (!visible || document.hidden) return;
+      if (!ready || !visible || document.hidden) return;
       const s = settingsRef.current;
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
@@ -638,6 +653,16 @@ const Silk = ({
     document.addEventListener('visibilitychange', onVisibility);
     resize();
 
+    void linked(gl, [fieldProgram, compositeProgram]).then(ok => {
+      if (!ok || disposed) return;
+      readUniforms(gl, fieldProgram);
+      readUniforms(gl, compositeProgram);
+      ready = true;
+      last = 0;
+      render();
+      wake();
+    });
+
     let lastDpr = settingsRef.current.dpr;
     wakeRef.current = () => {
       const s = settingsRef.current;
@@ -651,6 +676,7 @@ const Silk = ({
     };
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       resizeObserver.disconnect();
