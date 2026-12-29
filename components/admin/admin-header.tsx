@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BarChart3,
   ExternalLink,
   Layers,
   LogOut,
@@ -53,6 +54,8 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
     { label: "Reviews", href: "/admin/reviews", exact: false, icon: Star },
     { label: "Testimonials", href: "/admin/testimonials", exact: false, icon: Video },
     { label: "Shipping", href: "/admin/shipping", exact: false, icon: Truck },
+    // Sales figures: not for the restricted manager, the same as Zoho Books
+    ...(hideZohoBooks ? [] : [{ label: "Analytics", href: "/admin/analytics", exact: false, icon: BarChart3 }]),
   ];
 
   // Mobile Drawer gets all items including quick Add Product

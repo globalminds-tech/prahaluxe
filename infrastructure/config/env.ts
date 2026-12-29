@@ -26,6 +26,8 @@ const envSchema = z.object({
   ZOHO_API_DOMAIN: emptyToUndefined(z.string().url().default("https://www.zohoapis.in")),
   ZOHO_ACCOUNTS_URL: emptyToUndefined(z.string().url().default("https://accounts.zoho.in")),
   ZOHO_ORG_ID: optionalString,
+  // Zoho Analytics dashboard shown in the admin console (its private embed URL)
+  ZOHO_ANALYTICS_EMBED_URL: optionalString,
 
   // Cloudflare R2
   R2_ACCOUNT_ID: optionalString,

@@ -179,6 +179,7 @@ export const container = {
   // Admin & System
   adminAuth: AdminAuthService,
   getZohoOrgId: () => env().ZOHO_ORG_ID,
+  getZohoAnalyticsEmbedUrl: () => env().ZOHO_ANALYTICS_EMBED_URL,
   getCronSecret: () => env().CRON_SECRET,
   getRazorpayKeyId: () => env().RAZORPAY_KEY_ID,
   getRazorpayWebhookSecret: () => env().RAZORPAY_WEBHOOK_SECRET,
