@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Only a Zoho Analytics address is ever framed. */
+/** Only a Zoho Analytics address is ever linked. */
 function zohoAnalyticsUrl(value: string | undefined): string | null {
   if (!value || !URL.canParse(value)) return null;
   const url = new URL(value);
@@ -28,38 +28,30 @@ export default async function AdminAnalyticsPage() {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-serif text-2xl font-bold text-[#1C1712]">Analytics</h1>
-        {src && (
+      <h1 className="font-serif text-2xl font-bold text-[#1C1712]">Analytics</h1>
+
+      {src ? (
+        <div className="rounded-xl border border-[#D5CCBB] bg-[#FFFCF5] p-6 text-sm text-[#30251F] space-y-4">
+          <p>
+            The sales dashboard opens in Zoho Analytics, in a new tab. Zoho asks you to sign in, and only people the
+            view is shared with can see it.
+          </p>
           <a
             href={src}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-[#30251F]/80 hover:text-[#1C1712]"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#111111] px-4 py-2.5 font-medium text-white hover:bg-[#111111]/85"
           >
-            Open in Zoho Analytics
-            <ExternalLink className="h-3.5 w-3.5" />
+            Open dashboard
+            <ExternalLink className="h-4 w-4" />
           </a>
-        )}
-      </div>
-
-      {src ? (
-        <>
-          <p className="text-sm text-[#30251F]/70">
-            If the dashboard stays blank, sign in to Zoho in this browser, or use the link above.
-          </p>
-          <iframe
-            src={src}
-            title="Zoho Analytics dashboard"
-            className="w-full h-[75vh] min-h-[520px] rounded-xl border border-[#D5CCBB] bg-white"
-          />
-        </>
+        </div>
       ) : (
         <div className="rounded-xl border border-[#D5CCBB] bg-[#FFFCF5] p-6 text-sm text-[#30251F] space-y-3">
           <p className="font-semibold">The dashboard is not connected yet.</p>
           <ol className="list-decimal pl-5 space-y-1">
             <li>In Zoho Analytics, add the Zoho Books connector and open your dashboard.</li>
-            <li>Choose Publish, then Embed, and copy the address that requires a login.</li>
+            <li>Share the view with each admin&apos;s Zoho account, and copy its address (the one that asks for a sign-in).</li>
             <li>
               Set it as <code className="font-mono">ZOHO_ANALYTICS_EMBED_URL</code> and restart or redeploy the site.
             </li>

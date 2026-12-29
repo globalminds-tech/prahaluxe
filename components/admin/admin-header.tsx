@@ -116,9 +116,6 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                 alt="Praha Luxe"
                 className="h-14 xl:h-16 2xl:h-18 w-auto object-contain select-none pointer-events-none drop-shadow-sm transition-transform group-hover:scale-[1.02]"
               />
-              <span className="hidden 2xl:inline font-serif text-2xl font-bold tracking-wide text-[#1C1712] leading-none whitespace-nowrap">
-                PRAHA LUXE
-              </span>
             </Link>
 
             {/* Desktop Navigation: 5 Section Tabs */}
@@ -178,7 +175,7 @@ export function AdminHeader({ adminEmail, hideZohoBooks = false }: AdminHeaderPr
                   variant: "ghost",
                   size: "sm",
                   className:
-                    "hidden 2xl:inline-flex gap-1.5 text-xs text-[#30251F]/70 hover:text-[#1C1712] hover:bg-[#111111]/8 rounded-lg",
+                    "hidden 2xl:inline-flex max-[1439px]:hidden gap-1.5 text-xs text-[#30251F]/70 hover:text-[#1C1712] hover:bg-[#111111]/8 rounded-lg",
                 })}
               >
                 <span>Zoho Books</span>
