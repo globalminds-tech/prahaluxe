@@ -11,12 +11,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** Only a Zoho Analytics address is ever linked. */
+/** Only a Zoho Analytics address is ever shown. */
 function zohoAnalyticsUrl(value: string | undefined): string | null {
   if (!value || !URL.canParse(value)) return null;
   const url = new URL(value);
   const isZoho = /^analytics\.zoho\.(in|com|eu|com\.au|jp|sa|com\.cn)$/.test(url.hostname);
   return url.protocol === "https:" && isZoho ? url.href : null;
+}
+
+/**
+ * A Private Link carries its key after the view number, and opens without a Zoho sign-in, so it can be
+ * framed. A sign-in address cannot (the Zoho session does not reach a frame), so it gets a button.
+ */
+function isPrivateLink(href: string): boolean {
+  return /^\/open-view\/\d+\/[^/]+\/?$/.test(new URL(href).pathname);
 }
 
 export default async function AdminAnalyticsPage() {
@@ -30,7 +38,15 @@ export default async function AdminAnalyticsPage() {
     <section className="space-y-4">
       <h1 className="font-serif text-2xl font-bold text-[#1C1712]">Analytics</h1>
 
-      {src ? (
+      {src && isPrivateLink(src) ? (
+        // no-referrer: the console's address is not sent to Zoho
+        <iframe
+          src={src}
+          title="Zoho Analytics dashboard"
+          referrerPolicy="no-referrer"
+          className="w-full h-[75vh] min-h-[520px] rounded-xl border border-[#D5CCBB] bg-white"
+        />
+      ) : src ? (
         <div className="rounded-xl border border-[#D5CCBB] bg-[#FFFCF5] p-6 text-sm text-[#30251F] space-y-4">
           <p>
             The sales dashboard opens in Zoho Analytics, in a new tab. Zoho asks you to sign in, and only people the
@@ -51,7 +67,10 @@ export default async function AdminAnalyticsPage() {
           <p className="font-semibold">The dashboard is not connected yet.</p>
           <ol className="list-decimal pl-5 space-y-1">
             <li>In Zoho Analytics, add the Zoho Books connector and open your dashboard.</li>
-            <li>Share the view with each admin&apos;s Zoho account, and copy its address (the one that asks for a sign-in).</li>
+            <li>
+              Choose Publish, then Private Link, to show it on this page (keep that link secret). A sign-in address
+              gives a button that opens it in Zoho.
+            </li>
             <li>
               Set it as <code className="font-mono">ZOHO_ANALYTICS_EMBED_URL</code> and restart or redeploy the site.
             </li>
