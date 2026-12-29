@@ -1222,3 +1222,16 @@ nav[aria-label="Mobile Bottom Navigation"] a[aria-current="page"] * {
 .lux.lux .lux-featured .lux-col {
   color: var(--on-dark);
 }
+
+/* Home film: a wide banner, with its own 4:3 cut for phones; shown whole, never cropped */
+.lux-hero-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1920 / 608;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .lux-hero-video {
+    aspect-ratio: 4 / 3;
+  }
+}

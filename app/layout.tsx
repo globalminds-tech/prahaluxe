@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { GoldCursor } from "@/components/store/gold-cursor";
 import { Bodoni_Moda, Cinzel, Cormorant_Garamond, Geist_Mono, Great_Vibes, Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster richColors position="top-center" />
+          <GoldCursor />
         </ThemeProvider>
       </body>
     </html>

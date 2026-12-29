@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
+/** The home page film. Set to null to go back to the banner uploaded in admin. */
+const HERO_VIDEO: { src: string; phone: string; poster: string } | null = {
+  src: "/hero-banner.mp4?v=8",
+  phone: "/hero-banner-mobile.mp4?v=8", // 4:3 cut, so the lettering stays readable on a phone
+  poster: "/hero-banner-poster.jpg?v=8",
+};
+
 /**
  * Hero: the banner uploaded in admin, shown whole (those banners carry their own lettering).
  * With no banner, an ivory silk layout with a saree photograph and live text takes its place.
@@ -12,6 +19,34 @@ export function HomeHero({
   photo: string | null;
   banner: { src: string; alt: string; href: string } | null;
 }) {
+  if (HERO_VIDEO) {
+    const label = banner?.alt || "Praha Luxe: sarees, ethnic wear and fusion collections";
+    return (
+      <section aria-label={label} className="lux-hero">
+        <h1 className="sr-only">{label}</h1>
+        <div
+          className="lux-hero-reach"
+          style={{ backgroundImage: `url("${HERO_VIDEO.poster}")` }}
+          aria-hidden="true"
+        />
+        <Link href={banner?.href || "/collections"} className="lux-hero-banner">
+          <video
+            className="lux-hero-video"
+            poster={HERO_VIDEO.poster}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+          >
+            <source src={HERO_VIDEO.phone} media="(max-width: 640px)" />
+            <source src={HERO_VIDEO.src} />
+          </video>
+        </Link>
+      </section>
+    );
+  }
+
   if (banner) {
     return (
       <section aria-label={banner.alt} className="lux-hero">

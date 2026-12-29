@@ -2034,3 +2034,67 @@ body:has(.admin-shell) [class*="bg-black/"],
 body:has(.admin-shell) [class*="bg-black/"] * {
   color: #fbf1e2 !important;
 }
+
+/* Store cursor: the gold portrait; it sparkles over anything that can be clicked. Admin keeps the normal one. */
+html:not(:has(.admin-shell, [data-admin-header])) {
+  cursor: url("/cursor.png") 12 4, auto;
+}
+html:not(:has(.admin-shell, [data-admin-header]))
+  :is(a[href], button:not(:disabled), [role="button"], summary, select, label[for], input[type="submit"], input[type="checkbox"], input[type="radio"], .cursor-pointer) {
+  cursor: url("/cursor-hover.png") 12 4, pointer !important;
+}
+html:not(:has(.admin-shell, [data-admin-header]))
+  :is(input:not([type="submit"], [type="button"], [type="checkbox"], [type="radio"], [type="range"]), textarea) {
+  cursor: text;
+}
+
+/* The moving cursor (components/store/gold-cursor.tsx); the pictures above are the fallback until it runs */
+.gold-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  width: 28px;
+  height: 46px;
+  pointer-events: none;
+  opacity: 0;
+}
+.gold-cursor[data-on] {
+  opacity: 1;
+}
+.gold-cursor img {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+}
+.gold-cursor-drop {
+  transform-origin: 16.4px 34.9px;
+}
+.gold-cursor[data-hover] .gold-cursor-drop {
+  animation: gold-drop-swing 0.8s ease-in-out infinite;
+}
+.gold-cursor-spark {
+  position: absolute;
+  left: -10px;
+  top: 14px;
+  width: 14px;
+  height: 14px;
+  background: #e2a81e;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  opacity: 0;
+}
+.gold-cursor[data-hover] .gold-cursor-spark {
+  animation: gold-spark 1s ease-in-out infinite;
+}
+@keyframes gold-drop-swing {
+  0%, 100% { transform: rotate(24deg); }
+  50% { transform: rotate(-24deg); }
+}
+@keyframes gold-spark {
+  0%, 100% { opacity: 0.35; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+html[data-gold-cursor][data-gold-cursor][data-gold-cursor] * {
+  cursor: none !important;
+}
+
