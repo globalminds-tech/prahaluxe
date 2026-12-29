@@ -3,9 +3,9 @@ import { ArrowRight } from "lucide-react";
 
 /** The home page film. Set to null to go back to the banner uploaded in admin. */
 const HERO_VIDEO: { src: string; phone: string; poster: string } | null = {
-  src: "/hero-banner.mp4?v=8",
-  phone: "/hero-banner-mobile.mp4?v=8", // 4:3 cut, so the lettering stays readable on a phone
-  poster: "/hero-banner-poster.jpg?v=8",
+  src: "/hero-banner.mp4?v=10",
+  phone: "/hero-banner-mobile.mp4?v=10", // 4:3 cut, so the lettering stays readable on a phone
+  poster: "/hero-banner-poster.jpg?v=10",
 };
 
 /**
